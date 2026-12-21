@@ -180,6 +180,7 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 | **Escenario B** (Sin Camboya) | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$195 | **\$6,201 USD** (~\$123,710 MXN) | \$2,067 USD |
 | **Escenario C** (6 Dest. vía LAX) | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$303 | **\$6,020 USD** (~\$120,099 MXN) | **\$2,007 USD** |
 | **Escenario D** (6 Dest. Final CNX) | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$303 | **\$6,695 USD** (~\$133,565 MXN) | \$2,232 USD |
+| **Escenario E** (+Disneyland LAX) | **6 + Disney** | \$3,840 | \$1,392 (5) | \$1,275 | \$303 (+ \$717 Disney) | **\$7,527 USD** (~\$150,164 MXN) | \$2,509 USD |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
 
@@ -197,6 +198,20 @@ Basado en el **Escenario A** (6 destinos, 19 noches, boleto único protegido), p
   4. `DMK → HKT` (Thai AirAsia / VietJet directo 1h 25m · \$45 + \$20 = \$65/p)
   5. `HKT → CNX` (Thai AirAsia / VietJet directo 2h 05m · \$65 + \$20 = \$85/p · *Directo de la playa a Chiang Mai*)
 - **Regreso internacional desde Chiang Mai (`CNX`):** Conexión directa internacional con **EVA Air (vía Taipéi `TPE`)** o **Korean Air (vía Seúl `ICN`)** hacia LAX/MEX, o vía Bangkok (`BKK`) en código compartido Star Alliance (puede variar ±\$40–\$60 USD/persona según fecha).
+
+---
+
+## 11. Escenario E (5ª Opción): 6 Destinos + 1 Día en Disneyland California (vía LAX)
+
+Basado en el **Escenario A** (6 destinos), agregando **1 día completo en Disneyland Park (Anaheim)** aprovechando el paso por Los Ángeles (`LAX`) y ajustando **Bangkok de 4 a 3 noches** para conservar exactamente las 19 noches totales:
+
+- **¿Por qué a la IDA (sábado 17 de julio) y no al regreso?**
+  - Solo hay **1 hora de diferencia con CDMX (cero jet lag)**: disfrutan el parque con energía al 100%, dejan maletas en el hotel y esa misma noche (~23:30) abordan el vuelo transpacífico `LAX → Asia` para dormir 14 horas en el avión.
+- **Hospedaje en Anaheim (1 noche, viernes 16 jul):** [Alamo Inn and Suites - Convention Center](https://www.booking.com/searchresults.html?ss=Alamo+Inn+and+Suites+Anaheim) (**9.0/10** en Booking.com, a 15 min caminando de Disneyland, habitación con **2 camas Queen** para los 3 adultos, ~**\$165 USD/noche** en julio; alternativa: *Travelodge Inn & Suites on Disneyland Dr*, 8.0/10, ~\$160 USD/noche).
+- **Costo adicional Disneyland (3 adultos):**
+  - 3 boletos oficiales *1-Day Single Park* en verano (Tier 4–6: \$189–\$224 USD; cotizado en **Tier 5 = \$199 USD × 3 = \$597 USD**) + traslados redondos UberXL `LAX ↔ Anaheim` (~\$120 USD) = **\$717 USD** + diferencial neto de hotel (+\$165 Anaheim − \$65 noche en Bangkok = +\$100 USD) = **+\$817 USD total** sobre Escenario A → **\$7,527 USD** (~\$150,164 MXN).
+- **Super Tip de Ahorro:** Si combinan este **Escenario E** con el vuelo posicionado **Ultra-Económico vía LAX (\$1,050/p)** en el simulador, el viaje completo con **6 destinos en Asia + Disneyland** baja a **\$6,837 USD** (~\$136,398 MXN) — ¡solo **+\$127 USD** más que el Escenario A sin Disney!
+
 
 
 

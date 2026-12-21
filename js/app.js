@@ -35,6 +35,15 @@
         itinerary: sc.itinerary
       };
     }
+    if (scenarioId === "six-cities-disney") {
+      return {
+        meta: sc,
+        destinations: sc.destinations,
+        internalFlights: TRIP_DATA.internalFlights,
+        visas: TRIP_DATA.visas,
+        itinerary: sc.itinerary
+      };
+    }
     return {
       meta: sc,
       destinations: TRIP_DATA.destinations,
@@ -78,19 +87,22 @@
     hotelMarkers = {};
 
     const active = getActiveData();
-    const routeCoords = active.destinations.map((d) => d.coords);
+    const mapDestinations = active.destinations.filter((d) => !d.excludeFromAsiaMap);
+    const routeCoords = mapDestinations.map((d) => d.coords);
 
     const lineColorMap = {
       "six-cities": "#38bdf8",
       "five-cities": "#10b981",
       "six-cities-ultra": "#f59e0b",
-      "six-cities-cnx-end": "#818cf8"
+      "six-cities-cnx-end": "#818cf8",
+      "six-cities-disney": "#f43f5e"
     };
     const pinColorMap = {
       "six-cities": "#0284c7",
       "five-cities": "#059669",
       "six-cities-ultra": "#d97706",
-      "six-cities-cnx-end": "#6366f1"
+      "six-cities-cnx-end": "#6366f1",
+      "six-cities-disney": "#e11d48"
     };
 
     // Línea secuencial principal
@@ -102,7 +114,7 @@
     }).addTo(routeLayerGroup);
 
     // Marcadores de ciudad + marcadores diferenciados de hotel
-    active.destinations.forEach((dest) => {
+    mapDestinations.forEach((dest) => {
       const cityIcon = L.divIcon({
         className: "custom-city-pin",
         html: `<div style="
@@ -171,7 +183,7 @@
           <div class="city-stop-card ${isActive}" data-city="${d.id}">
             <div class="stop-top">
               <div class="stop-title">
-                <span class="stop-num">${d.order}</span>
+                <span class="stop-num">${d.order === 0 ? "🎢" : d.order}</span>
                 <span>${d.city}</span>
               </div>
               <span class="stop-nights">${d.nights} noches</span>
@@ -238,8 +250,10 @@
     );
     const visasTotalUsd = visasPerPersonUsd * n;
 
+    const extraActivityUsd = active.meta.extraActivityUsd || 0;
+
     const grandTotalUsd =
-      intlTotalUsd + internalTotalUsd + hotelsTotalUsd + visasTotalUsd;
+      intlTotalUsd + internalTotalUsd + hotelsTotalUsd + visasTotalUsd + extraActivityUsd;
 
     return {
       intlFlight,
@@ -250,10 +264,12 @@
       hotelsSplitTotalUsd,
       roomSavingsUsd: hotelsSplitTotalUsd - hotelsTripleTotalUsd,
       visasTotalUsd,
+      extraActivityUsd,
+      extraActivityLabel: active.meta.extraActivityLabel || "",
       grandTotalUsd,
       perPersonUsd: grandTotalUsd / n,
       internalCount: active.internalFlights.length,
-      destCount: active.destinations.length
+      destCount: active.destinations.filter((d) => !d.excludeFromAsiaMap).length
     };
   }
 
@@ -266,8 +282,10 @@
     const bFive = computeBudget("five-cities", baseProtectedFlight);
     const bUltra = computeBudget("six-cities-ultra", "lax-hack");
     const bCnx = computeBudget("six-cities-cnx-end", baseProtectedFlight);
+    const bDisney = computeBudget("six-cities-disney", baseProtectedFlight);
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
+    const diffDisneyUsd = bDisney.grandTotalUsd - bSix.grandTotalUsd;
     const n = TRIP_DATA.meta.travelers;
 
     // Actualizar pestañas del Scenario Switcher y Hero
@@ -277,6 +295,7 @@
     document.getElementById("tab-ultra-total").textContent = fmtUsd(bUltra.grandTotalUsd);
     document.getElementById("tab-ultra-savings").textContent = fmtUsd(diffUltraUsd);
     document.getElementById("tab-cnx-total").textContent = fmtUsd(bCnx.grandTotalUsd);
+    document.getElementById("tab-disney-total").textContent = fmtUsd(bDisney.grandTotalUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -363,6 +382,13 @@
       { label: `Hospedaje (${state.roomMode === "triple" ? "Triple" : "Doble + Senc."})`, usd: b.hotelsTotalUsd, color: "#f59e0b" },
       { label: "Visas y Trámites Oficiales", usd: b.visasTotalUsd, color: "#10b981" }
     ];
+    if (b.extraActivityUsd > 0) {
+      rows.push({
+        label: b.extraActivityLabel,
+        usd: b.extraActivityUsd,
+        color: "#f43f5e"
+      });
+    }
 
     document.getElementById("dist-bar").innerHTML = rows
       .map((r) => {
@@ -408,18 +434,21 @@
         </tr>
       `;
 
-    // Comparativa Directa de los 4 Escenarios (A vs B vs C vs D)
+    // Comparativa Directa de los 5 Escenarios (A vs B vs C vs D vs E)
     const extraDest = TRIP_DATA.scenarios["five-cities"].extraDestSavingsUsd;
     const cmpBox = document.getElementById("scenario-compare-box");
     if (cmpBox) {
       let reasonsList = TRIP_DATA.scenarios["five-cities"].whyThisCut;
-      let cmpSubtitle = "Comparativa de los 4 Escenarios (Ahorro, Ritmo y Orden de Cierre)";
+      let cmpSubtitle = "Comparativa de los 5 Escenarios (Ahorro, Ritmo, Cierre y Disneyland)";
       if (state.scenarioId === "six-cities-ultra") {
         reasonsList = TRIP_DATA.scenarios["six-cities-ultra"].howItWorks;
         cmpSubtitle = "Cómo funciona el Escenario C (Posicionamiento vía LAX · 6 Destinos)";
       } else if (state.scenarioId === "six-cities-cnx-end") {
         reasonsList = TRIP_DATA.scenarios["six-cities-cnx-end"].highlightsNote;
         cmpSubtitle = "Ventajas del Escenario D (Cierre en Chiang Mai después de Phuket)";
+      } else if (state.scenarioId === "six-cities-disney") {
+        reasonsList = TRIP_DATA.scenarios["six-cities-disney"].disneyNotes;
+        cmpSubtitle = "Logística del Escenario E (6 Destinos + 1 Día en Disneyland California)";
       }
 
       cmpBox.innerHTML = `
@@ -429,24 +458,29 @@
         </div>
         <div class="compare-grid">
           <div class="compare-metric">
-            <div class="label">Escenario A · 6 Destinos (Original)</div>
+            <div class="label">Escenario A · 6 Destinos</div>
             <div class="val mono">${fmtUsd(bSix.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · Salida por KUL</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · Salida KUL</div>
           </div>
           <div class="compare-metric">
-            <div class="label">Escenario B · 5 Destinos (Sin Camboya)</div>
+            <div class="label">Escenario B · 5 Destinos</div>
             <div class="val mono" style="color:var(--accent-emerald);">${fmtUsd(bFive.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · -${fmtUsd(diffFiveUsd)} (+$${extraDest} Angkor)</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · Sin Camboya</div>
           </div>
           <div class="compare-metric" style="border-color: rgba(245, 158, 11, 0.45);">
-            <div class="label">Escenario C · 6 Destinos (Vuelo LAX)</div>
+            <div class="label">Escenario C · 6 Dest. (LAX)</div>
             <div class="val mono" style="color:var(--accent-amber);">${fmtUsd(bUltra.grandTotalUsd)}</div>
             <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bUltra.grandTotalUsd)} · Ahorra ${fmtUsd(diffUltraUsd)}</div>
           </div>
           <div class="compare-metric" style="border-color: rgba(129, 140, 248, 0.45);">
-            <div class="label">Escenario D · 6 Destinos (Final CNX)</div>
+            <div class="label">Escenario D · Final CNX</div>
             <div class="val mono" style="color:var(--accent-indigo);">${fmtUsd(bCnx.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bCnx.grandTotalUsd)} · Chiang Mai post-playa</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bCnx.grandTotalUsd)} · Post-playa</div>
+          </div>
+          <div class="compare-metric" style="border-color: rgba(244, 63, 94, 0.45);">
+            <div class="label">Escenario E · +Disneyland</div>
+            <div class="val mono" style="color:var(--accent-rose);">${fmtUsd(bDisney.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bDisney.grandTotalUsd)} · +${fmtUsd(diffDisneyUsd)} vs A</div>
           </div>
         </div>
         <ul class="compare-reasons">
@@ -620,7 +654,7 @@
       { id: "flight", label: "✈️ Vuelos Int." },
       ...active.destinations.map((d) => ({
         id: d.id,
-        label: `${d.order}. ${d.city.split(" (")[0]}`
+        label: d.order === 0 ? "🎢 Disneyland" : `${d.order}. ${d.city.split(" (")[0]}`
       }))
     ];
 
