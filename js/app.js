@@ -1,0 +1,749 @@
+// Lógica interactiva del Dashboard Sudeste Asiático 2027
+
+(function () {
+  const state = {
+    roomMode: "triple", // "triple" | "split"
+    intlFlightId: "us-hub",
+    bagMode: "20kg", // "20kg" | "carryon"
+    fxRate: TRIP_DATA.meta.defaultExchangeRate,
+    itineraryFilter: "all",
+    activeCityId: "sgn"
+  };
+
+  let map;
+  const hotelMarkers = {};
+
+  // Utilidades de formato
+  const fmtUsd = (n) =>
+    "$" + Math.round(n).toLocaleString("en-US") + " USD";
+
+  const fmtMxn = (usd) =>
+    "$" + Math.round(usd * state.fxRate).toLocaleString("es-MX") + " MXN";
+
+  // 1. Inicializar Mapa Leaflet (Dark Matter)
+  function initMap() {
+    map = L.map("route-map", {
+      center: [12.0, 102.0],
+      zoom: 5,
+      scrollWheelZoom: true
+    });
+
+    L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      {
+        attribution: "&copy; OpenStreetMap &copy; CARTO",
+        subdomains: "abcd",
+        maxZoom: 19
+      }
+    ).addTo(map);
+
+    const routeCoords = TRIP_DATA.destinations.map((d) => d.coords);
+
+    // Línea secuencial principal
+    L.polyline(routeCoords, {
+      color: "#38bdf8",
+      weight: 3,
+      opacity: 0.85,
+      dashArray: "8, 8"
+    }).addTo(map);
+
+    // Marcadores de ciudad + marcadores diferenciados de hotel
+    TRIP_DATA.destinations.forEach((dest) => {
+      // Marcador numerado de ciudad
+      const cityIcon = L.divIcon({
+        className: "custom-city-pin",
+        html: `<div style="
+          width:26px;height:26px;border-radius:50%;
+          background:#0284c7;color:#fff;font-weight:700;font-size:12px;
+          display:grid;place-items:center;border:2px solid #e0f2fe;
+          box-shadow:0 0 12px rgba(56,189,248,0.75);
+        ">${dest.order}</div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+
+      L.marker(dest.coords, { icon: cityIcon })
+        .addTo(map)
+        .bindTooltip(`${dest.order}. ${dest.city} (${dest.nights} noches)`, {
+          direction: "top",
+          offset: [0, -10]
+        });
+
+      // Marcador diferenciado de hotel propuesto
+      const hotelIcon = L.divIcon({
+        className: "custom-hotel-pin",
+        html: `<div style="
+          width:28px;height:28px;border-radius:8px;
+          background:#f59e0b;color:#0f172a;font-size:14px;
+          display:grid;place-items:center;border:2px solid #fef3c7;
+          box-shadow:0 0 12px rgba(245,158,11,0.75);
+        ">🏨</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      const h = dest.hotel;
+      const popupHtml = `
+        <div class="popup-title">🏨 ${h.name}</div>
+        <div class="popup-city">${dest.order}. ${dest.city}, ${dest.country} · ${dest.dates} (${dest.nights} noches)</div>
+        <div class="popup-row"><strong>Zona:</strong> ${h.zone}</div>
+        <div class="popup-row"><strong>Calificación:</strong> ★ ${h.rating}/10 (${h.platform})</div>
+        <div class="popup-row"><strong>Hab. Triple:</strong> ${fmtUsd(h.triplePriceNightUsd)}/noche (Total: ${fmtUsd(h.triplePriceNightUsd * dest.nights)})</div>
+        <div class="popup-row"><strong>Doble + Sencilla:</strong> ${fmtUsd(h.doublePlusSingleNightUsd)}/noche</div>
+        <div class="popup-row"><strong>Configuración:</strong> ${h.roomConfig}</div>
+        <a class="popup-link" href="${h.url}" target="_blank" rel="noopener noreferrer">Ver hotel en Booking.com ↗</a>
+      `;
+
+      const marker = L.marker(dest.hotelCoords, { icon: hotelIcon })
+        .addTo(map)
+        .bindPopup(popupHtml, { maxWidth: 290 });
+
+      hotelMarkers[dest.id] = marker;
+    });
+
+    map.fitBounds(L.latLngBounds(routeCoords).pad(0.18));
+  }
+
+  // 2. Renderizar Lista Lateral del Mapa
+  function renderRouteSidebar() {
+    const el = document.getElementById("route-sidebar");
+    el.innerHTML = TRIP_DATA.destinations
+      .map((d) => {
+        const nightly =
+          state.roomMode === "triple"
+            ? d.hotel.triplePriceNightUsd
+            : d.hotel.doublePlusSingleNightUsd;
+        const isActive = d.id === state.activeCityId ? "active" : "";
+        return `
+          <div class="city-stop-card ${isActive}" data-city="${d.id}">
+            <div class="stop-top">
+              <div class="stop-title">
+                <span class="stop-num">${d.order}</span>
+                <span>${d.city}</span>
+              </div>
+              <span class="stop-nights">${d.nights} noches</span>
+            </div>
+            <div class="stop-meta">
+              <span>${d.country} (${d.airport})</span>
+              <span>${d.dates}</span>
+            </div>
+            <div class="stop-hotel">
+              <span>🏨 ${d.hotel.name} · <strong>${fmtUsd(nightly)}/n</strong></span>
+              <span class="rating-badge">★ ${d.hotel.rating}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    el.querySelectorAll(".city-stop-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.dataset.city;
+        state.activeCityId = id;
+        const dest = TRIP_DATA.destinations.find((x) => x.id === id);
+        if (dest && map) {
+          map.flyTo(dest.hotelCoords, 12, { duration: 0.9 });
+          setTimeout(() => {
+            if (hotelMarkers[id]) hotelMarkers[id].openPopup();
+          }, 900);
+        }
+        renderRouteSidebar();
+      });
+    });
+  }
+
+  // 3. Cálculos del Presupuesto
+  function computeBudget() {
+    const n = TRIP_DATA.meta.travelers;
+    const intlFlight = TRIP_DATA.internationalFlights.find(
+      (f) => f.id === state.intlFlightId
+    );
+    const intlTotalUsd = intlFlight.pricePerPersonUsd * n;
+
+    const internalPerPersonUsd = TRIP_DATA.internalFlights.reduce((acc, f) => {
+      const bag = state.bagMode === "20kg" ? f.baggage20kgUsd : 0;
+      return acc + f.basePriceUsd + bag;
+    }, 0);
+    const internalTotalUsd = internalPerPersonUsd * n;
+
+    const hotelsTripleTotalUsd = TRIP_DATA.destinations.reduce(
+      (acc, d) => acc + d.hotel.triplePriceNightUsd * d.nights,
+      0
+    );
+    const hotelsSplitTotalUsd = TRIP_DATA.destinations.reduce(
+      (acc, d) => acc + d.hotel.doublePlusSingleNightUsd * d.nights,
+      0
+    );
+    const hotelsTotalUsd =
+      state.roomMode === "triple" ? hotelsTripleTotalUsd : hotelsSplitTotalUsd;
+
+    const visasPerPersonUsd = TRIP_DATA.visas.reduce(
+      (acc, v) => acc + v.costUsd,
+      0
+    );
+    const visasTotalUsd = visasPerPersonUsd * n;
+
+    const grandTotalUsd =
+      intlTotalUsd + internalTotalUsd + hotelsTotalUsd + visasTotalUsd;
+
+    return {
+      intlFlight,
+      intlTotalUsd,
+      internalTotalUsd,
+      hotelsTotalUsd,
+      hotelsTripleTotalUsd,
+      hotelsSplitTotalUsd,
+      roomSavingsUsd: hotelsSplitTotalUsd - hotelsTripleTotalUsd,
+      visasTotalUsd,
+      grandTotalUsd,
+      perPersonUsd: grandTotalUsd / n
+    };
+  }
+
+  // 4. Renderizar Presupuesto y Tablas Dinámicas
+  function renderBudget() {
+    const b = computeBudget();
+    const n = TRIP_DATA.meta.travelers;
+
+    // Hero KPIs
+    document.getElementById("hero-total-usd").textContent = fmtUsd(b.grandTotalUsd);
+    document.getElementById("hero-total-mxn").textContent = "~" + fmtMxn(b.grandTotalUsd);
+    document.getElementById("hero-pp-usd").textContent = fmtUsd(b.perPersonUsd);
+    document.getElementById("hero-config-label").textContent =
+      `${state.roomMode === "triple" ? "Hab. Triple" : "Doble + Sencilla"} · ${b.intlFlight.layoverHub.split(" ")[0]}`;
+
+    // Notas dinámicas
+    const savingsText =
+      state.roomMode === "triple"
+        ? `Ahorro activo: ${fmtUsd(b.roomSavingsUsd)} (~${fmtMxn(b.roomSavingsUsd)}) vs. Doble + Sencilla.`
+        : `Sobrecosto vs. Triple: +${fmtUsd(b.roomSavingsUsd)} (+${fmtMxn(b.roomSavingsUsd)}) en 19 noches.`;
+    document.getElementById("room-savings-note").textContent = savingsText;
+    document.getElementById("savings-pill").textContent =
+      `Ahorro Triple: ${fmtUsd(b.roomSavingsUsd)}`;
+    document.getElementById("flight-layover-note").textContent =
+      b.intlFlight.layoverVisaNote;
+
+    const bagDiffPp = TRIP_DATA.internalFlights.reduce(
+      (acc, f) => acc + f.baggage20kgUsd,
+      0
+    );
+    document.getElementById("bag-savings-note").textContent =
+      state.bagMode === "20kg"
+        ? `Incluye maleta documentada 20 kg en tramos low-cost (+${fmtUsd(bagDiffPp)}/persona).`
+        : `Solo equipaje de mano 7 kg en low-cost: ahorran ${fmtUsd(bagDiffPp * n)} en total.`;
+
+    // KPI Cards
+    const kpis = [
+      {
+        title: "Total 3 Adultos",
+        usd: b.grandTotalUsd,
+        note: "Vuelos + 19 noches + Visas",
+        highlight: true
+      },
+      {
+        title: "Costo por Persona",
+        usd: b.perPersonUsd,
+        note: "Base individual estimada",
+        highlight: true
+      },
+      {
+        title: "Vuelos (Int. + Internos)",
+        usd: b.intlTotalUsd + b.internalTotalUsd,
+        note: `${fmtUsd((b.intlTotalUsd + b.internalTotalUsd) / n)} / persona`,
+        highlight: false
+      },
+      {
+        title: "Hospedaje (19 Noches)",
+        usd: b.hotelsTotalUsd,
+        note: `${state.roomMode === "triple" ? "1 Hab. Triple" : "1 Doble + 1 Sencilla"} · ${fmtUsd(b.hotelsTotalUsd / 19)}/noche prom.`,
+        highlight: false
+      }
+    ];
+
+    document.getElementById("kpi-grid").innerHTML = kpis
+      .map(
+        (k) => `
+        <div class="kpi-card ${k.highlight ? "highlight" : ""}">
+          <div class="kpi-title">${k.title}</div>
+          <div class="kpi-usd mono">${fmtUsd(k.usd)}</div>
+          <div class="kpi-mxn mono">${fmtMxn(k.usd)}</div>
+          <div class="kpi-note">${k.note}</div>
+        </div>
+      `
+      )
+      .join("");
+
+    // Stacked Bar
+    const rows = [
+      { label: "Vuelos Internacionales", usd: b.intlTotalUsd, color: "#38bdf8" },
+      { label: "Vuelos Internos (5 tramos)", usd: b.internalTotalUsd, color: "#818cf8" },
+      { label: `Hospedaje (${state.roomMode === "triple" ? "Triple" : "Doble + Senc."})`, usd: b.hotelsTotalUsd, color: "#f59e0b" },
+      { label: "Visas y Trámites Oficiales", usd: b.visasTotalUsd, color: "#10b981" }
+    ];
+
+    document.getElementById("dist-bar").innerHTML = rows
+      .map((r) => {
+        const pct = (r.usd / b.grandTotalUsd) * 100;
+        return `<div class="dist-seg" style="width:${pct.toFixed(1)}%;background:${r.color};" title="${r.label}: ${pct.toFixed(1)}%"></div>`;
+      })
+      .join("");
+
+    document.getElementById("dist-legend").innerHTML = rows
+      .map((r) => {
+        const pct = ((r.usd / b.grandTotalUsd) * 100).toFixed(1);
+        return `<span class="legend-item"><span class="dot" style="background:${r.color};"></span>${r.label}: <strong>${pct}%</strong></span>`;
+      })
+      .join("");
+
+    // Budget Table
+    const tableBody = document.getElementById("budget-table-body");
+    tableBody.innerHTML =
+      rows
+        .map((r) => {
+          const pp = r.usd / n;
+          const pct = ((r.usd / b.grandTotalUsd) * 100).toFixed(1);
+          return `
+            <tr>
+              <td><span class="dot" style="background:${r.color};margin-right:8px;"></span><strong>${r.label}</strong></td>
+              <td class="mono">${fmtUsd(pp)}</td>
+              <td class="mono">${fmtMxn(pp)}</td>
+              <td class="mono"><strong>${fmtUsd(r.usd)}</strong></td>
+              <td class="mono">${fmtMxn(r.usd)}</td>
+              <td class="mono">${pct}%</td>
+            </tr>
+          `;
+        })
+        .join("") +
+      `
+        <tr style="background: rgba(56, 189, 248, 0.08); font-weight: 700;">
+          <td>TOTAL CONSOLIDADO BASE</td>
+          <td class="mono">${fmtUsd(b.perPersonUsd)}</td>
+          <td class="mono">${fmtMxn(b.perPersonUsd)}</td>
+          <td class="mono" style="color:var(--accent-cyan);">${fmtUsd(b.grandTotalUsd)}</td>
+          <td class="mono" style="color:var(--accent-emerald);">${fmtMxn(b.grandTotalUsd)}</td>
+          <td class="mono">100%</td>
+        </tr>
+      `;
+
+    renderIntlFlightsTable();
+    renderLayoverGuides();
+    renderRouteSidebar();
+  }
+
+  // 5. Tablas de Vuelos y Hoteles
+  function renderIntlFlightsSelect() {
+    const sel = document.getElementById("select-intl-flight");
+    sel.innerHTML = TRIP_DATA.internationalFlights
+      .map(
+        (f) =>
+          `<option value="${f.id}">${f.name} (${fmtUsd(f.pricePerPersonUsd)}/p)</option>`
+      )
+      .join("");
+    sel.value = state.intlFlightId;
+  }
+
+  function renderIntlFlightsTable() {
+    const n = TRIP_DATA.meta.travelers;
+    const body = document.getElementById("intl-flights-body");
+    body.innerHTML = TRIP_DATA.internationalFlights
+      .map((f) => {
+        const selected = f.id === state.intlFlightId ? "selected" : "";
+        const usVisaBadge = f.requiresUsVisa
+          ? '<span class="badge badge-rose">Sí requiere</span>'
+          : '<span class="badge badge-emerald">No requiere</span>';
+        return `
+          <tr class="flight-option-row ${selected}" data-flight="${f.id}" style="cursor:pointer;">
+            <td>
+              <strong>${f.name}</strong><br/>
+              <span style="color:var(--text-secondary);font-size:0.78rem;">${f.airlines}</span><br/>
+              <span class="badge badge-cyan" style="margin-top:4px;">${f.badge}</span>
+            </td>
+            <td class="mono" style="font-size:0.78rem;">
+              Ida: ${f.routingOut}<br/>
+              Reg: ${f.routingBack}<br/>
+              <span style="color:var(--text-muted);">${f.duration}</span>
+            </td>
+            <td class="mono" style="font-size:0.8rem;color:var(--accent-amber);font-weight:600;">
+              ${f.layoverDuration}
+            </td>
+            <td>${usVisaBadge}</td>
+            <td style="font-size:0.8rem;color:var(--text-secondary);">
+              <strong style="color:var(--text-primary);">${f.layoverHub}:</strong> ${f.layoverStrategy}<br/>
+              <span style="color:var(--accent-emerald);">${f.layoverVisaNote}</span>
+            </td>
+            <td style="font-size:0.8rem;color:var(--text-secondary);">${f.baggage}</td>
+            <td class="mono"><strong>${fmtUsd(f.pricePerPersonUsd)}</strong></td>
+            <td class="mono"><strong>${fmtUsd(f.pricePerPersonUsd * n)}</strong></td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    body.querySelectorAll("tr").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        state.intlFlightId = tr.dataset.flight;
+        document.getElementById("select-intl-flight").value = state.intlFlightId;
+        renderBudget();
+      });
+    });
+  }
+
+  function renderLayoverGuides() {
+    const el = document.getElementById("layover-guides-grid");
+    if (!el || !TRIP_DATA.layoverGuides) return;
+    el.innerHTML = TRIP_DATA.layoverGuides
+      .map((g) => {
+        const isSelected = g.id === state.intlFlightId ? "active-flight" : "";
+        const visaBadgeClass = g.usVisa.startsWith("No")
+          ? "badge-emerald"
+          : "badge-rose";
+        return `
+          <article class="layover-card ${isSelected}" data-layover-flight="${g.id}" style="cursor:pointer;">
+            <div class="layover-head">
+              <div>
+                <h4>${g.hub}</h4>
+                <div class="layover-airline">${g.airline}</div>
+              </div>
+              <span class="badge ${visaBadgeClass}">${g.usVisa}</span>
+            </div>
+            <div class="layover-meta">
+              <div>⏱️ <strong>Duración de escala:</strong> ${g.durationWindow}</div>
+              <div>🕒 <strong>Tiempo útil en ciudad:</strong> ${g.usefulTime}</div>
+              <div>🛂 <strong>Ingreso mexicanos:</strong> ${g.entryRule}</div>
+              <div>🚆 <strong>Traslado aeropuerto–ciudad:</strong> ${g.transitToCity}</div>
+            </div>
+            <ul class="layover-list">
+              ${g.highlights.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+            <div class="layover-tip">💡 ${g.tip}</div>
+          </article>
+        `;
+      })
+      .join("");
+
+    el.querySelectorAll(".layover-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        state.intlFlightId = card.dataset.layoverFlight;
+        document.getElementById("select-intl-flight").value = state.intlFlightId;
+        renderBudget();
+      });
+    });
+  }
+
+  function renderInternalFlightsTable() {
+    document.getElementById("internal-flights-body").innerHTML =
+      TRIP_DATA.internalFlights
+        .map(
+          (f) => `
+          <tr>
+            <td class="mono">${f.order}</td>
+            <td style="white-space:nowrap;">${f.date}</td>
+            <td><strong>${f.from}</strong> → <strong>${f.to}</strong></td>
+            <td>${f.airlines}</td>
+            <td style="white-space:nowrap;">${f.suggestedTime}<br/><span style="color:var(--text-muted);font-size:0.76rem;">${f.duration}</span></td>
+            <td class="mono">${fmtUsd(f.basePriceUsd)}</td>
+            <td class="mono">${f.baggage20kgUsd === 0 ? "Incluida" : "+" + fmtUsd(f.baggage20kgUsd)}</td>
+            <td style="font-size:0.8rem;color:var(--text-secondary);">${f.notes}</td>
+          </tr>
+        `
+        )
+        .join("");
+  }
+
+  function renderHotelsTable() {
+    document.getElementById("hotels-table-body").innerHTML =
+      TRIP_DATA.destinations
+        .map((d) => {
+          const h = d.hotel;
+          const totalTriple = h.triplePriceNightUsd * d.nights;
+          const totalSplit = h.doublePlusSingleNightUsd * d.nights;
+          return `
+            <tr>
+              <td><strong>${d.order}. ${d.city}</strong><br/><span style="color:var(--text-muted);font-size:0.76rem;">${d.dates}</span></td>
+              <td class="mono">${d.nights}</td>
+              <td>
+                <strong>${h.name}</strong><br/>
+                <span style="color:var(--text-secondary);font-size:0.78rem;">${h.zone}</span><br/>
+                <span style="color:var(--text-muted);font-size:0.74rem;">${h.roomConfig}</span>
+              </td>
+              <td><span class="badge badge-emerald">★ ${h.rating}</span></td>
+              <td class="mono">${fmtUsd(h.triplePriceNightUsd)}</td>
+              <td class="mono" style="color:var(--accent-amber);"><strong>${fmtUsd(totalTriple)}</strong></td>
+              <td class="mono" style="color:var(--text-secondary);">${fmtUsd(totalSplit)}</td>
+              <td><a href="${h.url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:600;text-decoration:none;">Booking ↗</a></td>
+            </tr>
+          `;
+        })
+        .join("");
+  }
+
+  // 6. Itinerario Día por Día
+  function renderItinerary() {
+    const filters = [
+      { id: "all", label: "Todos (22 días)" },
+      { id: "flight", label: "✈️ Vuelos Int." },
+      ...TRIP_DATA.destinations.map((d) => ({
+        id: d.id,
+        label: `${d.order}. ${d.city.split(" (")[0]}`
+      }))
+    ];
+
+    const filterEl = document.getElementById("itinerary-filters");
+    filterEl.innerHTML = filters
+      .map(
+        (f) => `
+        <button type="button" class="filter-pill ${state.itineraryFilter === f.id ? "active" : ""}" data-filter="${f.id}">
+          ${f.label}
+        </button>
+      `
+      )
+      .join("");
+
+    filterEl.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.itineraryFilter = btn.dataset.filter;
+        renderItinerary();
+      });
+    });
+
+    const items =
+      state.itineraryFilter === "all"
+        ? TRIP_DATA.itinerary
+        : TRIP_DATA.itinerary.filter((i) => i.cityId === state.itineraryFilter);
+
+    document.getElementById("itinerary-timeline").innerHTML = items
+      .map(
+        (item) => `
+        <article class="day-card">
+          <div class="day-header">
+            <span class="day-num">Día ${item.day}</span>
+            <span class="day-date">${item.date}</span>
+          </div>
+          <div class="day-loc">${item.location}</div>
+          <div class="day-title">${item.title}</div>
+          <div class="day-transport">🚆 ${item.transport}</div>
+          <p class="day-details">${item.details}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  // 7. Visas y Ligas
+  function renderVisasAndLinks() {
+    const n = TRIP_DATA.meta.travelers;
+    document.getElementById("visas-table-body").innerHTML = TRIP_DATA.visas
+      .map(
+        (v) => `
+        <tr>
+          <td><strong>${v.country}</strong></td>
+          <td><span class="badge ${v.status === "free" ? "badge-emerald" : "badge-amber"}">${v.requirement}</span></td>
+          <td class="mono">${fmtUsd(v.costUsd)}</td>
+          <td class="mono"><strong>${fmtUsd(v.costUsd * n)}</strong></td>
+          <td style="font-size:0.8rem;color:var(--text-secondary);">${v.validity}<br/><span style="color:var(--text-muted);">${v.extraForm}</span></td>
+          <td><a href="${v.portalUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:600;text-decoration:none;">${v.portalName} ↗</a></td>
+        </tr>
+      `
+      )
+      .join("");
+
+    const linkGroups = [
+      { title: "🛂 Portales Oficiales de Visas y Migración", items: TRIP_DATA.links.visas },
+      { title: "✈️ Aerolíneas Sugeridas (Int. y Low-Cost)", items: TRIP_DATA.links.airlines },
+      { title: "🎟️ Entradas Oficiales y Recursos Clave", items: TRIP_DATA.links.attractions }
+    ];
+
+    document.getElementById("verified-links-grid").innerHTML = linkGroups
+      .map(
+        (g) => `
+        <div class="card">
+          <h4>${g.title}</h4>
+          <ul class="link-list">
+            ${g.items
+              .map(
+                (i) => `
+              <li>
+                <a href="${i.url}" target="_blank" rel="noopener noreferrer">
+                  <span>${i.label}</span>
+                  <span class="badge badge-indigo">${i.tag} ↗</span>
+                </a>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  // 8. Checklist Interactivo (localStorage) y Tips Prácticos
+  const CHECKLIST_STORAGE_KEY = "sea2027_checklist_v1";
+
+  function loadChecklistState() {
+    try {
+      return JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveChecklistState(obj) {
+    try {
+      localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(obj));
+    } catch {
+      // Ignorar si el navegador bloquea storage
+    }
+  }
+
+  function renderChecklistAndTips() {
+    const grid = document.getElementById("checklist-grid");
+    const tipsGrid = document.getElementById("practical-tips-grid");
+    if (!grid || !TRIP_DATA.checklistGroups) return;
+
+    const checkedMap = loadChecklistState();
+    let totalItems = 0;
+    let doneItems = 0;
+
+    grid.innerHTML = TRIP_DATA.checklistGroups
+      .map((g) => {
+        const itemsHtml = g.items
+          .map((item) => {
+            totalItems += 1;
+            const isChecked = Boolean(checkedMap[item.id]);
+            if (isChecked) doneItems += 1;
+            return `
+              <li class="checklist-item ${isChecked ? "done" : ""}">
+                <label>
+                  <input type="checkbox" data-chk-id="${item.id}" ${isChecked ? "checked" : ""} />
+                  <span>${item.text}</span>
+                </label>
+              </li>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="checklist-group">
+            <div class="checklist-group-head">
+              <div>
+                <h4>${g.phase}</h4>
+                <div class="checklist-window">${g.window}</div>
+              </div>
+              <span class="badge badge-indigo">${g.badge}</span>
+            </div>
+            <ul class="checklist-items">${itemsHtml}</ul>
+          </div>
+        `;
+      })
+      .join("");
+
+    const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+    document.getElementById("checklist-progress-badge").textContent =
+      `${doneItems} / ${totalItems} completados (${pct}%)`;
+    document.getElementById("checklist-progress-fill").style.width = `${pct}%`;
+
+    grid.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const mapState = loadChecklistState();
+        mapState[cb.dataset.chkId] = cb.checked;
+        saveChecklistState(mapState);
+        renderChecklistAndTips();
+      });
+    });
+
+    if (tipsGrid && TRIP_DATA.practicalTips) {
+      tipsGrid.innerHTML = TRIP_DATA.practicalTips
+        .map(
+          (t) => `
+          <article class="tip-card">
+            <h5><span>${t.icon}</span> ${t.title}</h5>
+            <p>${t.text}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+  }
+
+  // 9. Observaciones
+  function renderObservations() {
+    document.getElementById("observations-grid").innerHTML =
+      TRIP_DATA.observations
+        .map(
+          (o) => `
+          <div class="obs-card ${o.type}">
+            <h4>${o.title}</h4>
+            <p>${o.text}</p>
+          </div>
+        `
+        )
+        .join("");
+  }
+
+  // 9. Listeners de Controles
+  function bindControls() {
+    document.querySelectorAll("[data-room]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.roomMode = btn.dataset.room;
+        document.querySelectorAll("[data-room]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderBudget();
+      });
+    });
+
+    document.querySelectorAll("[data-bag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bagMode = btn.dataset.bag;
+        document.querySelectorAll("[data-bag]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderBudget();
+      });
+    });
+
+    document.getElementById("select-intl-flight").addEventListener("change", (e) => {
+      state.intlFlightId = e.target.value;
+      renderBudget();
+    });
+
+    document.getElementById("input-fx-rate").addEventListener("input", (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 10 && val <= 35) {
+        state.fxRate = val;
+        renderBudget();
+      }
+    });
+
+    const resetBtn = document.getElementById("btn-reset-checklist");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        saveChecklistState({});
+        renderChecklistAndTips();
+      });
+    }
+
+    // Resaltar link activo en navegación al hacer scroll
+    const navLinks = document.querySelectorAll(".nav-links a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.forEach((l) => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  }
+
+  // Boot
+  document.addEventListener("DOMContentLoaded", () => {
+    renderIntlFlightsSelect();
+    initMap();
+    renderInternalFlightsTable();
+    renderHotelsTable();
+    renderItinerary();
+    renderVisasAndLinks();
+    renderChecklistAndTips();
+    renderObservations();
+    bindControls();
+    renderBudget();
+  });
+})();
