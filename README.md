@@ -2,36 +2,58 @@
 
 Proyecto integral de planificación logística y financiera para el viaje familiar de **3 adultos** — **Víctor (58 años), Aurora (57 años) y Natalia (25 años)** — al Sudeste Asiático del **16 de julio al 5/6 de agosto de 2027**.
 
----
-
-## Resumen Rápido del Plan (1ª Iteración)
-
-- **Ruta Open-Jaw (sin retrocesos):** `CDMX (MEX) → Ciudad Ho Chi Minh (SGN) → Siem Reap (SAI) → Bangkok (BKK/DMK) → Chiang Mai (CNX) → Phuket (HKT) → Kuala Lumpur (KUL) → CDMX (MEX)`
-- **Duración:** 19 noches efectivas en destino (18 jul – 6 ago 2027 · 22 días totales).
-- **Distribución de noches:** Ho Chi Minh (3) · Siem Reap (3) · Bangkok (4) · Chiang Mai (3) · Phuket (3) · Kuala Lumpur (3).
-- **Presupuesto Base Más Económico** *(ref. 21 dic 2026 · `1 USD = 19.95 MXN` · **incluye Visa EE. UU. \$185/p = \$555 USD** en las rutas que la requieren)*:
-  - **Escenario A (6 Destinos · vía EE. UU.):** **\$7,265 USD** (~\$144,937 MXN) · *Si cambian a Turkish Airlines vía Estambul (sin visa EE. UU.), baja a **\$7,010 USD**!*
-  - **Escenario B (5 Destinos · Sin Camboya · vía EE. UU.):** **\$6,756 USD** (~\$134,782 MXN) · *Con Turkish Airlines sin visa EE. UU.: **\$6,501 USD**.*
-  - **Escenario C (6 Destinos · Vuelo Ultra-Económico vía LAX):** **\$6,575 USD** (~\$131,171 MXN · **\$2,192 USD/persona**) → menor costo con los 6 destinos + 3 visas EE. UU. vigentes 10 años.
-  - **Escenario D (6 Destinos · Final en Chiang Mai tras la Playa):** **\$7,250 USD** (~\$144,638 MXN) · *Con Turkish/ANA sin visa EE. UU.: \$6,995–\$7,205 USD.*
-  - **Escenario E (6 Destinos + 1 Día en Disneyland California vía LAX · Modo Económico):** **\$7,392 USD** (~\$147,470 MXN · **\$2,464 USD/persona**) → ¡solo **+\$127 USD** sobre el Escenario A vía EE. UU., incluyendo Disneyland + 3 visas americanas de 10 años!
-  - *En el dashboard web puedes alternar entre los 5 escenarios (A, B, C, D y E) y los vuelos con/sin visa de EE. UU. para ver el cálculo real al instante.*
+### Acceso Rápido en Línea
+- **Dashboard Interactivo en Vivo (GitHub Pages):** [https://vlarrea68.github.io/PichurronesEnAsia2027/](https://vlarrea68.github.io/PichurronesEnAsia2027/)
+- **Plan Ejecutivo Completo:** [`plan_viaje_sudeste_asiatico_2027.md`](./plan_viaje_sudeste_asiatico_2027.md)
+- **Checklist Cronológico y Notas Tácticas:** [`checklist_y_notas_viaje.md`](./checklist_y_notas_viaje.md)
 
 ---
 
-## Hallazgos y Ahorros Clave (Notas Importantes)
+## Resumen Rápido de los 5 Escenarios
+
+*(Fecha de consulta de referencia: 21 de diciembre de 2026 · Tipo de cambio: `1 USD = 19.95 MXN` · **Incluye Visa EE. UU. B1/B2 \$185 USD/p = \$555 USD** en las rutas que la requieren).*
+
+| Escenario | Ruta / Enfoque | Visa EE. UU. | Total 3 Adultos (Hab. Triple) | Por Persona |
+| :--- | :--- | :---: | :---: | :---: |
+| **Escenario A** *(vía EE. UU.)* | 6 Destinos · Salida KUL | \$555 | **\$7,265 USD** (~\$144,937 MXN) | \$2,422 USD |
+| **Escenario A** *(Turkish vía Estambul)* | 6 Destinos · Touristanbul gratis | **\$0** | **\$7,010 USD** (~\$139,850 MXN) | \$2,337 USD |
+| **Escenario B** *(Sin Camboya)* | 5 Destinos · Ritmo relajado | \$555 *(\$0 IST)* | **\$6,756 USD** *(\$6,501 vía IST)* | \$2,252 USD |
+| **Escenario C** *(Ultra-Económico LAX)* | 6 Destinos · 2 boletos vía LAX | \$555 | **\$6,575 USD** (~\$131,171 MXN) | **\$2,192 USD** |
+| **Escenario D** *(Final Chiang Mai)* | 6 Destinos · Cierre post-playa | \$555 *(\$0 IST)* | **\$7,250 USD** *(\$6,995 vía IST)* | \$2,417 USD |
+| **Escenario E** *(+Disneyland LAX)* | 6 Destinos + 1 día Disneyland | \$555 | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
+
+---
+
+## Hallazgos y Ahorros Clave
 
 1. **Ahorro de \$480 USD (~\$9,576 MXN) en visas de Tailandia:**  
-   Al visitar **Bangkok → Chiang Mai → Phuket** de manera consecutiva, se ingresa **una sola vez** a Tailandia (e-Visa de entrada única **\$40 USD/persona** vs. entrada múltiple **\$200 USD/persona**).
+   Agrupar **Bangkok, Chiang Mai y Phuket** de forma consecutiva permite entrar **una sola vez** a Tailandia (e-Visa entrada única **\$40 USD/p** vs. entrada múltiple **\$200 USD/p**).
 2. **Ahorro de \$703 USD (~\$14,025 MXN) en hospedaje:**  
-   Priorizar **1 habitación triple** (\$1,175 USD total) frente a **1 doble + 1 sencilla** (\$1,878 USD total) reduce 37% el gasto de hoteles en 19 noches.
-3. **¿Qué rutas requieren visa de EE. UU.?**  
-   **Solo la Opción 1 (United / EVA / Korean Air vía LAX/SFO)** requiere visa americana. Las otras **3 opciones NO pasan por EE. UU.**:
-   - **Turkish Airlines (`IST`):** Sin visa EE. UU. · **e-Visa de Turquía GRATIS (\$0 USD)** + **Touristanbul gratis** (escalas de 6–24h; típicas 8–14h).
-   - **ANA (`NRT`):** Sin visa EE. UU. · Vuelo directo `MEX → Tokio` · **Japón sin visa** hasta 90 días (escala diurna de ~7h 45m – 8h en ida).
-   - **Emirates (`BCN + DXB`):** Sin visa EE. UU. · **Dubái sin visa** (escala técnica 1h 45m en Barcelona + 9h 05m en Dubái o escala diurna en regreso).
+   Elegir **1 habitación triple** (\$1,175 USD) frente a **1 doble + 1 sencilla** (\$1,878 USD) ahorra 37% en 19 noches.
+3. **Impacto real de la Visa de EE. UU. (\$185 USD × 3 = \$555 USD, vigencia 10 años):**
+   - **Rutas SIN visa de EE. UU.:** **Turkish Airlines** (Estambul, e-Visa \$0 + Touristanbul gratis), **ANA** (Tokio directo, sin visa) y **Emirates** (Dubái, sin visa). Al sumar el costo de las 3 visas americanas, **Turkish Airlines (\$7,010 USD) y ANA (\$7,220 USD) salen más baratos que volar vía EE. UU. (\$7,265 USD)** en el Escenario A.
+   - **Rutas CON visa de EE. UU.:** **Escenario C** (posicionamiento `MEX↔LAX` + `LAX↔Asia`, **\$6,575 USD**) es el más económico con los 6 destinos, y **Escenario E** (**\$7,392 USD**) suma **1 día completo en Disneyland California** por solo **+\$127 USD** más que el Escenario A vía EE. UU.
 4. **Ajuste estratégico en Phuket (3 noches):**  
-   Julio y agosto son temporada de monzón en el Mar de Andamán. Dejar Phuket en **3 noches** (y pasar esa noche a Bangkok) mitiga el riesgo de lluvia/oleaje; conviene priorizar la **Bahía de Phang Nga** (aguas protegidas) y **Phuket Old Town**.
+   Julio y agosto son temporada de monzón en el Mar de Andamán; 3 noches permiten priorizar **Bahía de Phang Nga** (aguas protegidas) y **Phuket Old Town**.
+
+---
+
+## Directorio de Enlaces Oficiales Verificados
+
+### Migración y Visas (Pasaporte Mexicano)
+- **EE. UU. Visa B1/B2 (\$185 USD · 10 años):** [ais.usvisa-info.com/es-mx/niv](https://ais.usvisa-info.com/es-mx/niv) · [travel.state.gov](https://travel.state.gov)
+- **Vietnam e-Visa (\$25 USD):** [evisa.gov.vn](https://evisa.gov.vn)
+- **Camboya e-Visa (\$36 USD) + e-Arrival (Gratis):** [evisa.gov.kh](https://www.evisa.gov.kh) · [arrival.gov.kh](https://www.arrival.gov.kh)
+- **Tailandia e-Visa (\$40 USD) + TDAC (Gratis):** [thaievisa.go.th](https://www.thaievisa.go.th) · [tdac.immigration.go.th](https://tdac.immigration.go.th)
+- **Malasia (Sin visa) + MDAC (Gratis):** [imigresen-online.imi.gov.my/mdac/main](https://imigresen-online.imi.gov.my/mdac/main)
+- **Turquía e-Visa (\$0 USD mexicanos) + Touristanbul:** [evisa.gov.tr](https://www.evisa.gov.tr) · [Touristanbul](https://www.turkishairlines.com/en-int/flights/fly-different/touristanbul/)
+- **Japón (Sin visa) — Visit Japan Web:** [vjw.digital.go.jp](https://www.vjw.digital.go.jp)
+- **Guía del Viajero SRE México:** [guiadelviajero.sre.gob.mx](https://guiadelviajero.sre.gob.mx)
+
+### Aerolíneas y Entradas Oficiales
+- **Internacionales:** [ANA](https://www.ana.co.jp/en/mx/) · [Turkish Airlines](https://www.turkishairlines.com) · [Emirates](https://www.emirates.com/mx/spanish/) · [United](https://www.united.com) · [Philippine Airlines](https://www.philippineairlines.com) · [EVA Air](https://www.evaair.com) · [Korean Air](https://www.koreanair.com) · [Volaris](https://www.volaris.com)
+- **Low-Cost / Regionales Asia:** [AirAsia](https://www.airasia.com) · [VietJet Air](https://www.vietjetair.com) · [Cambodia Angkor Air](https://www.cambodiaangkorair.com)
+- **Entradas y Transporte Clave:** [Angkor Wat Oficial (\$62 USD 3 días)](https://tickets.angkorenterprise.gov.kh) · [Disneyland California Oficial](https://disneyland.disney.go.com) · [Torres Petronas Oficial](https://eticket.petronastwintowers.com.my) · [KLIA Ekspres](https://www.kliaekspres.com) · [Elephant Nature Park](https://www.elephantnaturepark.org)
 
 ---
 
@@ -39,31 +61,25 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 
 ```text
 PichurronesEnAsia2027/
-├── index.html                           # Dashboard Web Interactivo (Dark Mode + Mapa Leaflet + Simulador USD/MXN)
+├── index.html                           # Dashboard Web Interactivo (Dark Mode + 5 Escenarios + Mapa Leaflet)
 ├── css/
-│   └── styles.css                       # Estilos responsivos en modo oscuro, tablas y tarjetas de escalas
+│   └── styles.css                       # Estilos responsivos Dark Mode, selector de escenarios y checklist
 ├── js/
-│   ├── data.js                          # Datos estructurados (ruta, vuelos, escalas largas, hoteles, visas, ligas)
-│   └── app.js                           # Mapa Leaflet, simulador en vivo (Triple vs Doble+Sencilla, FX, equipaje)
-├── plan_viaje_sudeste_asiatico_2027.md  # Documento ejecutivo completo (tablas, presupuesto, visas, viabilidad)
-├── checklist_y_notas_viaje.md           # Checklist cronológico pre-viaje, guía táctica de escalas y notas 2ª iteración
-└── README.md                            # Portada del proyecto y resumen de notas clave
+│   ├── data.js                          # Datos estructurados (5 escenarios, vuelos, escalas, hoteles, visas, checklist)
+│   └── app.js                           # Mapa dinámico, simulador USD/MXN, Visa EE. UU. dinámica y localStorage
+├── plan_viaje_sudeste_asiatico_2027.md  # Documento ejecutivo completo (11 secciones y comparativa de escenarios)
+├── checklist_y_notas_viaje.md           # Checklist cronológico pre-viaje, escalas largas y tips prácticos
+└── README.md                            # Portada del proyecto y directorio de enlaces oficiales
 ```
 
 ---
 
-## Cómo Abrir el Dashboard Interactivo
+## Cómo Abrir el Dashboard en Local
 
-Puedes abrir [`index.html`](./index.html) directamente con doble clic en tu navegador, o levantarlo con un servidor local desde PowerShell:
+Puedes abrirlo en línea en [https://vlarrea68.github.io/PichurronesEnAsia2027/](https://vlarrea68.github.io/PichurronesEnAsia2027/), abrir [`index.html`](./index.html) directamente en tu navegador, o levantar un servidor local en PowerShell:
 
 ```powershell
 python -m http.server 8080
 ```
 
-Luego abre `http://localhost:8080` en tu navegador.
-
-### Funciones interactivas incluidas
-- **Mapa oscuro (Leaflet + CartoDB Dark Matter):** ruta numerada del 1 al 6 + pines dorados de hoteles con popups y zoom animado al hacer clic en cualquier ciudad.
-- **Simulador de presupuesto en vivo:** alterna entre **1 Habitación Triple vs. 1 Doble + 1 Sencilla**, selecciona cualquiera de las **4 opciones de vuelo internacional**, activa/desactiva **maleta de 20 kg** en vuelos *low-cost* y edita el **tipo de cambio MXN/USD**.
-- **Guía de Escalas Largas:** tiempos reales de conexión, estatus de visa EE. UU. y qué hacer sin pagar hotel en Estambul, Tokio, Dubái y Seúl.
-- **Itinerario día por día:** 22 días filtrables por destino y directorio de portales oficiales verificados.
+Luego visita `http://localhost:8080`.
