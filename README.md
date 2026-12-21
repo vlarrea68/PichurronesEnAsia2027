@@ -6,6 +6,9 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 - **Dashboard Interactivo en Vivo (GitHub Pages):** [https://vlarrea68.github.io/PichurronesEnAsia2027/](https://vlarrea68.github.io/PichurronesEnAsia2027/)
 - **Plan Ejecutivo Completo:** [`plan_viaje_sudeste_asiatico_2027.md`](./plan_viaje_sudeste_asiatico_2027.md)
 - **Checklist Cronológico y Notas Tácticas:** [`checklist_y_notas_viaje.md`](./checklist_y_notas_viaje.md)
+- **PDFs Ejecutivos por Escenario (`pdfs/`):**
+  - [Escenario A (6 Destinos Original)](./pdfs/Escenario_A_6_Destinos_Original.pdf) · [Escenario B (5 Destinos Sin Camboya)](./pdfs/Escenario_B_5_Destinos_Sin_Camboya.pdf) · [Escenario C (6 Destinos LAX)](./pdfs/Escenario_C_6_Destinos_Ultra_Economico_LAX.pdf) · [Escenario D (Final Chiang Mai)](./pdfs/Escenario_D_6_Destinos_Final_Chiang_Mai.pdf)
+  - [Escenario E (+Disneyland LAX)](./pdfs/Escenario_E_6_Destinos_Disneyland_LAX.pdf) · [Escenario F (Meta ≤\$6,500 Sin USA)](./pdfs/Escenario_F_Meta_6500_Sin_Visa_USA.pdf) · [Escenario G (6 Dest. Sin USA Compras)](./pdfs/Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf) · [Escenario H (Propuesta de Autor ✨)](./pdfs/Escenario_H_Propuesta_Autor_Antigravity.pdf)
 
 ---
 

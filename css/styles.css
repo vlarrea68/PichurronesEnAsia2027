@@ -253,6 +253,10 @@ body {
   z-index: 1;
 }
 
+#route-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(85%);
+}
+
 .map-legend {
   display: flex;
   gap: 1rem;
@@ -1249,6 +1253,26 @@ tbody tr:hover {
 .signature-videos a:hover {
   background: rgba(56, 189, 248, 0.22);
   color: #fff;
+}
+
+.pdf-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.22));
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pdf-download-btn:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(16, 185, 129, 0.35));
+  transform: translateY(-1px);
 }
 
 footer {

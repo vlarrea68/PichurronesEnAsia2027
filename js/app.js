@@ -97,10 +97,9 @@
     });
 
     L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        subdomains: "abcd",
+        attribution: "&copy; OpenStreetMap contributors",
         maxZoom: 19
       }
     ).addTo(map);
@@ -353,6 +352,20 @@
     document.getElementById("hero-summary").textContent = active.meta.summary;
     document.getElementById("hero-cities-count").textContent = active.meta.citiesCount;
     document.getElementById("hero-flights-sub").textContent = active.meta.flightsSub;
+    const pdfMap = {
+      "six-cities": "pdfs/Escenario_A_6_Destinos_Original.pdf",
+      "five-cities": "pdfs/Escenario_B_5_Destinos_Sin_Camboya.pdf",
+      "six-cities-ultra": "pdfs/Escenario_C_6_Destinos_Ultra_Economico_LAX.pdf",
+      "six-cities-cnx-end": "pdfs/Escenario_D_6_Destinos_Final_Chiang_Mai.pdf",
+      "six-cities-disney": "pdfs/Escenario_E_6_Destinos_Disneyland_LAX.pdf",
+      "budget-6500-no-us": "pdfs/Escenario_F_Meta_6500_Sin_Visa_USA.pdf",
+      "six-cities-no-us-smart-bag": "pdfs/Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf",
+      "antigravity-signature": "pdfs/Escenario_H_Propuesta_Autor_Antigravity.pdf"
+    };
+    const pdfBtn = document.getElementById("btn-download-pdf");
+    if (pdfBtn && pdfMap[state.scenarioId]) {
+      pdfBtn.href = pdfMap[state.scenarioId];
+    }
     document.getElementById("map-route-badge").textContent =
       `${b.destCount} Destinos · 0 Retrocesos`;
     document.getElementById("internal-flights-heading").textContent =
