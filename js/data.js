@@ -773,6 +773,135 @@ const TRIP_DATA = {
     }
   ],
 
+  destinationShowcase: {
+    lax: {
+      image: "assets/d-disneyland.jpg",
+      tagline: "Un día mágico en Disneyland California aprovechando el paso por LAX sin jet lag",
+      forAges: "Cero diferencia horaria fuerte con CDMX: energía al 100% para disfrutar atracciones clásicas, Star Wars: Galaxy's Edge y fuegos artificiales antes del vuelo nocturno.",
+      experiences: [
+        "Día completo en Disneyland Park desde apertura (08:00) con hotel a 15 min a pie.",
+        "Star Wars: Galaxy's Edge, Piratas del Caribe, Indiana Jones y desfile vespertino.",
+        "Fuegos artificiales sobre el castillo antes de recoger maletas y dormir 14h en el vuelo a Asia."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Disneyland California recorrido completo", url: "https://www.youtube.com/results?search_query=Disneyland+Park+California+4K+walking+tour+fireworks" },
+        { label: "▶ Ver video: Star Wars Galaxy's Edge Anaheim", url: "https://www.youtube.com/results?search_query=Disneyland+Star+Wars+Galaxys+Edge+4K+tour" }
+      ]
+    },
+    sgn: {
+      image: "assets/d-ho-chi-minh.jpg",
+      tagline: "Historia viva, arquitectura francesa, café con huevo y el Delta del Mekong",
+      forAges: "Ritmo ágil con traslados en Grab súper económicos (~$2–$3 USD): historia fascinante para Víctor y Aurora, cafés de diseño y vida nocturna segura para Natalia.",
+      experiences: [
+        "Palacio de la Reunificación, Oficina Central de Correos y Museo de Vestigios de la Guerra.",
+        "Excursión matutina en van con A/C a los históricos Túneles de Cu Chi (y Delta del Mekong en rutas de 4 noches).",
+        "Paseo nocturno por Nguyen Hue, Mercado Ben Thanh y gastronomía vietnamita (pho, banh mi y café con huevo)."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Ciudad Ho Chi Minh (Saigón) guía visual", url: "https://www.youtube.com/results?search_query=Ho+Chi+Minh+City+Saigon+Vietnam+4K+travel+guide" },
+        { label: "▶ Ver video: Túneles de Cu Chi y Delta del Mekong", url: "https://www.youtube.com/results?search_query=Cu+Chi+Tunnels+Mekong+Delta+day+trip+Ho+Chi+Minh+4K" }
+      ]
+    },
+    sai: {
+      image: "assets/d-siem-reap.jpg",
+      tagline: "El amanecer más icónico del Sudeste Asiático entre templos milenarios y selva",
+      forAges: "Recomendado recorrer Angkor en auto privado con A/C (~$35–40 USD/día entre los 3) con pausa de alberca al mediodía para disfrutarlo sin desgaste.",
+      experiences: [
+        "Amanecer inolvidable reflejado en el estanque de Angkor Wat (Pase oficial 3 días $62 USD).",
+        "Rostros gigantes de piedra en Bayon (Angkor Thom) y las raíces gigantes de Ta Prohm.",
+        "Templo rosado Banteay Srei y veladas relajadas en Old Market y Pub Street."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Amanecer en Angkor Wat y Ta Prohm", url: "https://www.youtube.com/results?search_query=Angkor+Wat+sunrise+Siem+Reap+Cambodia+4K+travel+guide" },
+        { label: "▶ Ver video: Siem Reap Pub Street y templos de Angkor", url: "https://www.youtube.com/results?search_query=Siem+Reap+Angkor+Thom+Bayon+Ta+Prohm+4K" }
+      ]
+    },
+    bkk: {
+      image: "assets/h-bangkok.jpg",
+      tagline: "Crucero nocturno frente a Wat Arun iluminado, templos reales y compras increíbles",
+      forAges: "Ideal para los 3: paseos en barco con brisa por el río Chao Phraya, Gran Palacio por la mañana y tardes climatizadas en ICONSIAM o compras en Pratunam.",
+      experiences: [
+        "Crucero nocturno con cena tailandesa navegando frente a Wat Arun iluminado en oro.",
+        "Gran Palacio, Wat Phra Kaew y el Buda Reclinado de Wat Pho + excursión a Ayutthaya.",
+        "Mercado flotante interior de ICONSIAM, Chinatown (Yaowarat) y ropa a súper precio en Pratunam / Platinum Mall."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Bangkok y Wat Arun al atardecer", url: "https://www.youtube.com/results?search_query=Bangkok+Chao+Phraya+River+Wat+Arun+sunset+4K+travel+guide" },
+        { label: "▶ Ver video: Comida y ICONSIAM Bangkok", url: "https://www.youtube.com/results?search_query=Bangkok+ICONSIAM+indoor+floating+market+tour+4K" }
+      ]
+    },
+    cnx: {
+      image: "assets/h-chiangmai.jpg",
+      tagline: "Montañas verdes, elefantes éticos, cocina orgánica, templos dorados y arte",
+      forAges: "El favorito intergeneracional: clima más fresco y templos con funicular para Víctor y Aurora + cafés, mercados nocturnos, santuario ético y estudio de tatuaje para Natalia.",
+      experiences: [
+        "Santuario Ético de Elefantes (Elephant Nature Park — observación respetuosa sin montar).",
+        "Templo Dorado Wat Phra That Doi Suthep (con funicular/elevador) y Ciudad Antigua.",
+        "Clase de cocina en granja orgánica, Sunday Walking Street, noche de Jazz y opción de Templo Blanco (Chiang Rai)."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=Chiang+Mai+Thailand+4K+travel+guide+Doi+Suthep+Elephant+Nature+Park" },
+        { label: "▶ Ver video 4K: Templo Blanco Chiang Rai", url: "https://www.youtube.com/results?search_query=Wat+Rong+Khun+White+Temple+Chiang+Rai+4K" }
+      ]
+    },
+    hkt: {
+      image: "assets/d-phuket.jpg",
+      tagline: "Acantilados esmeralda en Bahía de Phang Nga, arquitectura sino-portuguesa y playa",
+      forAges: "En julio–agosto priorizamos Bahía de Phang Nga (aguas calmas protegidas todo el año), miradores y el colorido Phuket Old Town con mercado dominical.",
+      experiences: [
+        "Excursión en barco por la Bahía de Phang Nga (Isla James Bond y cuevas marinas en kayak).",
+        "Caminata cultural por Thalang Road en Phuket Old Town y su famoso Mercado Dominical.",
+        "Tardes relajadas en Kata Beach, Templo Wat Chalong y atardecer en Cabo Promthep."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Bahía de Phang Nga y Phuket", url: "https://www.youtube.com/results?search_query=Phuket+Phang+Nga+Bay+Thailand+4K+travel+guide" },
+        { label: "▶ Ver video 4K: Phuket Old Town y Kata Beach", url: "https://www.youtube.com/results?search_query=Phuket+Old+Town+Sunday+Market+Kata+Beach+4K" }
+      ]
+    },
+    kul: {
+      image: "assets/d-kuala-lumpur.jpg",
+      tagline: "Torres Petronas iluminadas, Cuevas de Batu y la mejor comida callejera de Malasia",
+      forAges: "Ciudad moderna, económica y libre de visa para mexicanos: metro fácil, compras de calidad en Mercado Central y cenas inolvidables en Jalan Alor.",
+      experiences: [
+        "Torres Petronas (puente aéreo + mirador) y espectáculo nocturno gratuito de fuentes en KLCC Park.",
+        "Excursión matutina a las coloridas Cuevas de Batu (santuario hindú en montaña de piedra caliza).",
+        "Chinatown (Petaling Street), Mercado Central y gastronomía malaya/china/india en Jalan Alor."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Kuala Lumpur y Torres Petronas de noche", url: "https://www.youtube.com/results?search_query=Kuala+Lumpur+Petronas+Twin+Towers+night+4K+travel+guide" },
+        { label: "▶ Ver video 4K: Cuevas de Batu y Jalan Alor", url: "https://www.youtube.com/results?search_query=Batu+Caves+Jalan+Alor+Kuala+Lumpur+4K" }
+      ]
+    },
+    usm: {
+      image: "assets/h-kohsamui.jpg",
+      tagline: "Sol de verano garantizado en el Golfo de Tailandia + Parque Marino Ang Thong",
+      forAges: "Temporada seca y mar turquesa calmo en julio–agosto: ideal para disfrutar playa, snorkel y cenas frente al mar en Fisherman's Village (Bophut).",
+      experiences: [
+        "Excursión en barco cómodo al Parque Nacional Marino Ang Thong (42 islas y laguna Emerald Lake).",
+        "Atardeceres y cenas con pies en la arena en el malecón peatonal de Fisherman's Village.",
+        "Templo del Gran Buda, Wat Plai Laem y vuelos boutique con sala VIP de Bangkok Airways gratis."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Koh Samui y Fisherman's Village", url: "https://www.youtube.com/results?search_query=Koh+Samui+Thailand+Fishermans+Village+Bophut+4K+travel" },
+        { label: "▶ Ver video 4K: Parque Marino Ang Thong", url: "https://www.youtube.com/results?search_query=Ang+Thong+National+Marine+Park+Koh+Samui+4K" }
+      ]
+    },
+    sin: {
+      image: "assets/h-singapore.jpg",
+      tagline: "Gardens by the Bay, gastronomía Michelin accesible y la cascada de Jewel Changi",
+      forAges: "La ciudad más limpia, segura y climatizada de Asia: maravilla futurista para Natalia y máxima comodidad (metro impecable y sin visa) para Víctor y Aurora.",
+      experiences: [
+        "Gardens by the Bay (domos climatizados Cloud Forest y show gratuito Garden Rhapsody).",
+        "Marina Bay Sands, show nocturno Spectra y Hawker Centres con estrella Michelin ($4–$6 USD).",
+        "Cierre inolvidable en Jewel Changi Airport (cascada interior Rain Vortex de 40 m)."
+      ],
+      videos: [
+        { label: "▶ Ver video 4K: Singapur Gardens by the Bay y Marina Bay", url: "https://www.youtube.com/results?search_query=Singapore+Gardens+by+the+Bay+Supertree+Grove+light+show+4K" },
+        { label: "▶ Ver video 4K: Jewel Changi Airport Rain Vortex", url: "https://www.youtube.com/results?search_query=Jewel+Changi+Airport+Singapore+Rain+Vortex+4K" }
+      ]
+    }
+  },
+
   scenarios: {
     "six-cities": {
       id: "six-cities",

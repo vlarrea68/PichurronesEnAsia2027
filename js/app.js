@@ -582,19 +582,34 @@
   function renderSignatureShowcase() {
     const el = document.getElementById("signature-showcase");
     if (!el) return;
-    if (state.scenarioId !== "antigravity-signature") {
-      el.style.display = "none";
-      return;
-    }
-    const cards = TRIP_DATA.scenarios["antigravity-signature"].showcaseCards;
+    const active = getActiveData();
+    const isH = state.scenarioId === "antigravity-signature";
+    const cards = isH
+      ? TRIP_DATA.scenarios["antigravity-signature"].showcaseCards
+      : active.destinations
+          .map((d) => {
+            const meta = TRIP_DATA.destinationShowcase[d.id];
+            if (!meta) return null;
+            return {
+              city: `${d.order === 0 ? "🎢" : d.order + "."} ${d.city}`,
+              nights: `${d.nights} ${d.nights === 1 ? "Noche" : "Noches"} (${d.dates.replace(" 2027", "")})`,
+              image: meta.image,
+              tagline: meta.tagline,
+              forAges: meta.forAges,
+              experiences: meta.experiences,
+              videos: meta.videos
+            };
+          })
+          .filter(Boolean);
+
     el.style.display = "block";
     el.innerHTML = `
       <div class="section-header">
         <div>
-          <h3>✨ Galería de Experiencias de Autor — Escenario H (Fotos & Videos)</h3>
-          <p>Diseñado especialmente para Víctor (58), Aurora (57) y Natalia (25): ritmo disfrutable, clima seco en playa y experiencias memorables.</p>
+          <h3>📸 Galería Visual de Experiencias y Videos 4K — ${active.meta.shortLabel}</h3>
+          <p>Postales, experiencias seleccionadas para Víctor (58), Aurora (57) y Natalia (25) y videos en 4K en el orden exacto de este escenario.</p>
         </div>
-        <span class="badge badge-amber">1 Sola Visa ($120 USD) · Solo 3 Vuelos Internos</span>
+        <span class="badge badge-amber">${cards.length} Destinos con Fotos & Videos 4K</span>
       </div>
       <div class="signature-grid">
         ${cards
