@@ -161,3 +161,25 @@ Al evaluar qué destino conviene eliminar para maximizar el ahorro económico y 
 - **Vs. quitar Phuket:** Quitar Phuket solo ahorra **~\$145 USD** en presupuesto base (siguen siendo 4 países y se conservan los dos vuelos internos más caros `SGN→SAI` y `SAI→DMK`, sustituyendo `CNX→HKT` + `HKT→KUL` por `CNX→KUL` ~\$117/p). Solo conviene quitar Phuket si Angkor Wat es irrenunciable y prefieren evitar el monzón.
 - **Ventaja del Escenario B:** Reemplaza `SGN→SAI` (\$115/p) + `SAI→DMK` (\$117/p) por un solo vuelo directo *low-cost* **`SGN→DMK` (\$72 base + \$22 maleta = \$94/p)**, elimina la e-Visa de Camboya (\$108 USD) y regala 3 noches extra para disfrutar el **Delta del Mekong**, **Chatuchak** y **Doi Inthanon** con un ritmo mucho más descansado.
 
+---
+
+## 9. Escenario C (3ª Opción): 6 Destinos Originales — Vuelo Intercontinental Ultra-Económico (vía LAX)
+
+Como los **vuelos intercontinentales representan ~57% del presupuesto total**, la forma más efectiva de reducir el costo **sin sacrificar ninguno de los 6 destinos** (conservando Angkor Wat y Phuket) es aplicar la estrategia de **posicionamiento en Los Ángeles (`LAX`)** usando 2 boletos separados:
+
+### Estructura del Vuelo Ultra-Económico (~\$1,050 USD/persona)
+1. **Boleto 1 — Posicionamiento `MEX/NLU ↔ LAX`:** Volaris o VivaAerobus redondo **~\$260 USD/persona** (ya incluyendo 1 maleta documentada de 23 kg; ~\$190 USD solo equipaje de mano).
+2. **Boleto 2 — Transpacífico `LAX → SGN / KUL → LAX`:** **Philippine Airlines** (vía Manila, desde \$776–\$808 USD) o **Air China / XiamenAir** (vía Pekín/Xiamen, desde \$750–\$820 USD, con tránsito sin visa 24h/240h TWOV para pasaporte mexicano). Estimación realista con compra anticipada: **~\$790 USD/persona** (equipaje documentado incluido).
+3. **Total Intercontinental Combinado:** **\$1,050 USD/persona × 3 = \$3,150 USD** *(ahorra **\$690 USD / ~\$13,766 MXN** frente a los \$3,840 USD del Escenario A)*.
+
+### Tabla Comparativa de los 3 Escenarios (Total 3 Adultos · 19 Noches · Hab. Triple)
+
+| Escenario | Destinos / Países | Vuelos Int. | Vuelos Internos | Hoteles (Triple) | Visas | Total 3 Adultos | Por Persona |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Escenario A** (Boleto Único) | 6 / 4 | \$3,840 | \$1,392 (5) | \$1,175 | \$303 | **\$6,710 USD** (~\$133,865 MXN) | \$2,237 USD |
+| **Escenario B** (Sin Camboya) | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$195 | **\$6,201 USD** (~\$123,710 MXN) | \$2,067 USD |
+| **Escenario C** (6 Dest. vía LAX) | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$303 | **\$6,020 USD** (~\$120,099 MXN) | **\$2,007 USD** |
+
+> **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
+
+

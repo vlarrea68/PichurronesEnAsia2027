@@ -2,7 +2,7 @@
 
 (function () {
   const state = {
-    scenarioId: "six-cities", // "six-cities" | "five-cities"
+    scenarioId: "six-cities", // "six-cities" | "five-cities" | "six-cities-ultra"
     roomMode: "triple", // "triple" | "split"
     intlFlightId: "us-hub",
     bagMode: "20kg", // "20kg" | "carryon"
@@ -183,12 +183,13 @@
     });
   }
 
-  // 3. Cálculos del Presupuesto (para cualquier escenario)
-  function computeBudget(scenarioId = state.scenarioId) {
+  // 3. Cálculos del Presupuesto (para cualquier escenario y vuelo opcional)
+  function computeBudget(scenarioId = state.scenarioId, overrideFlightId = null) {
     const n = TRIP_DATA.meta.travelers;
     const active = getActiveData(scenarioId);
+    const flightId = overrideFlightId || state.intlFlightId;
     const intlFlight = TRIP_DATA.internationalFlights.find(
-      (f) => f.id === state.intlFlightId
+      (f) => f.id === flightId
     );
     const intlTotalUsd = intlFlight.pricePerPersonUsd * n;
 
@@ -238,15 +239,20 @@
   function renderBudget() {
     const active = getActiveData();
     const b = computeBudget(state.scenarioId);
-    const bSix = computeBudget("six-cities");
-    const bFive = computeBudget("five-cities");
-    const diffUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
+    const baseProtectedFlight = state.intlFlightId === "lax-hack" ? "us-hub" : state.intlFlightId;
+    const bSix = computeBudget("six-cities", baseProtectedFlight);
+    const bFive = computeBudget("five-cities", baseProtectedFlight);
+    const bUltra = computeBudget("six-cities-ultra", "lax-hack");
+    const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
+    const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const n = TRIP_DATA.meta.travelers;
 
     // Actualizar pestañas del Scenario Switcher y Hero
     document.getElementById("tab-six-total").textContent = fmtUsd(bSix.grandTotalUsd);
     document.getElementById("tab-five-total").textContent = fmtUsd(bFive.grandTotalUsd);
-    document.getElementById("tab-five-savings").textContent = fmtUsd(diffUsd);
+    document.getElementById("tab-five-savings").textContent = fmtUsd(diffFiveUsd);
+    document.getElementById("tab-ultra-total").textContent = fmtUsd(bUltra.grandTotalUsd);
+    document.getElementById("tab-ultra-savings").textContent = fmtUsd(diffUltraUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -378,40 +384,43 @@
         </tr>
       `;
 
-    // Comparativa Directa Escenario A vs Escenario B
+    // Comparativa Directa Escenario A vs B vs C
     const extraDest = TRIP_DATA.scenarios["five-cities"].extraDestSavingsUsd;
-    const totalRealSavings = diffUsd + extraDest;
     const cmpBox = document.getElementById("scenario-compare-box");
     if (cmpBox) {
+      const reasonsList =
+        state.scenarioId === "six-cities-ultra"
+          ? TRIP_DATA.scenarios["six-cities-ultra"].howItWorks
+          : TRIP_DATA.scenarios["five-cities"].whyThisCut;
+      const cmpSubtitle =
+        state.scenarioId === "six-cities-ultra"
+          ? "Cómo funciona el Escenario C (Posicionamiento vía LAX · 6 Destinos)"
+          : "Comparativa de los 3 Escenarios (Ahorro en Vuelos vs. Quitar 1 Destino)";
+
       cmpBox.innerHTML = `
         <div class="compare-head">
-          <h4>⚖️ Comparativa Directa: 6 Destinos (Escenario A) vs. 5 Destinos Sin Camboya (Escenario B)</h4>
-          <span class="badge badge-emerald">Ahorro Real Combinado: ~${fmtUsd(totalRealSavings)} (~${fmtMxn(totalRealSavings)})</span>
+          <h4>⚖️ ${cmpSubtitle}</h4>
+          <span class="badge badge-amber">Más económico con 6 destinos: Escenario C (-${fmtUsd(diffUltraUsd)})</span>
         </div>
         <div class="compare-grid">
           <div class="compare-metric">
-            <div class="label">Escenario A (6 Destinos)</div>
+            <div class="label">Escenario A · 6 Destinos (Boleto Único)</div>
             <div class="val mono">${fmtUsd(bSix.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · 5 vuelos int.</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · Conexión protegida</div>
           </div>
           <div class="compare-metric">
-            <div class="label">Escenario B (5 Destinos · Sin Camboya)</div>
+            <div class="label">Escenario B · 5 Destinos (Sin Camboya)</div>
             <div class="val mono" style="color:var(--accent-emerald);">${fmtUsd(bFive.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · 4 vuelos int.</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · -${fmtUsd(diffFiveUsd)} base (+$${extraDest} Angkor)</div>
           </div>
-          <div class="compare-metric">
-            <div class="label">Ahorro Base Directo</div>
-            <div class="val mono" style="color:var(--accent-cyan);">-${fmtUsd(diffUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">-${fmtMxn(diffUsd)} en vuelos + visas</div>
-          </div>
-          <div class="compare-metric">
-            <div class="label">+ Ahorro en Destino (Angkor)</div>
-            <div class="val mono" style="color:var(--accent-amber);">~-${fmtUsd(extraDest)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">3 pases ($186) + traslados SAI</div>
+          <div class="compare-metric" style="border-color: rgba(245, 158, 11, 0.45);">
+            <div class="label">Escenario C · 6 Destinos (Vuelo vía LAX)</div>
+            <div class="val mono" style="color:var(--accent-amber);">${fmtUsd(bUltra.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bUltra.grandTotalUsd)} · Ahorra ${fmtUsd(diffUltraUsd)} (Self-transfer LAX)</div>
           </div>
         </div>
         <ul class="compare-reasons">
-          ${TRIP_DATA.scenarios["five-cities"].whyThisCut.map((r) => `<li>${r}</li>`).join("")}
+          ${reasonsList.map((r) => `<li>${r}</li>`).join("")}
         </ul>
       `;
     }
@@ -787,6 +796,12 @@
         state.scenarioId = btn.dataset.scenario;
         state.itineraryFilter = "all";
         state.activeCityId = "sgn";
+        if (state.scenarioId === "six-cities-ultra") {
+          state.intlFlightId = "lax-hack";
+        } else if (state.intlFlightId === "lax-hack") {
+          state.intlFlightId = "us-hub";
+        }
+        document.getElementById("select-intl-flight").value = state.intlFlightId;
         document.querySelectorAll("[data-scenario]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         renderMapLayers();

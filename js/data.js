@@ -17,6 +17,23 @@ const TRIP_DATA = {
 
   internationalFlights: [
     {
+      id: "lax-hack",
+      name: "Ultra-Económica: Posicionamiento vía LAX (2 Boletos)",
+      airlines: "Volaris/Viva (MEX↔LAX) + Philippine Airlines / Air China / XiamenAir",
+      routingOut: "MEX → LAX (colchón 6–8h) → MNL/PEK/XMN → SGN",
+      routingBack: "KUL → MNL/PEK/XMN → LAX (colchón 6–8h) → MEX",
+      layoverHub: "Los Ángeles (LAX) + Manila (MNL) o China (PEK/XMN)",
+      layoverDuration: "6h – 8h en LAX (self-transfer) + 2–5h en Asia",
+      requiresUsVisa: true,
+      layoverStrategy: "Truco de posicionamiento: comprar MEX↔LAX aparte (~$260 USD c/maleta) + transpacífico desde LAX (~$790 USD con Philippine Airlines o Air China/XiamenAir). Ahorra $690 USD totales.",
+      duration: "32–40 h (incluye colchón de seguridad en LAX)",
+      baggage: "1 maleta 23 kg en Volaris/Viva + 1–2 maletas 23 kg en PAL/Air China",
+      pricePerPersonUsd: 1050,
+      badge: "Ultra-Económica (-$690)",
+      isRecommendedBase: false,
+      layoverVisaNote: "Requiere visa EE. UU. vigente (obligatorio pasar migración en LAX). Manila airside sin visa; China tránsito sin visa 24h/240h TWOV para mexicanos."
+    },
+    {
       id: "us-hub",
       name: "Opción Económica (vía EE. UU. + Asia)",
       airlines: "United Airlines / EVA Air / Korean Air (Open-Jaw)",
@@ -1020,6 +1037,21 @@ const TRIP_DATA = {
         { day: 20, date: "Mié 4 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Cuevas de Batu y Torres Petronas", transport: "Grab / tren KTM (~25 min)", details: "Cuevas de Batu por la mañana, KLCC Park y subida a las Torres Petronas (reservar con anticipación)." },
         { day: 21, date: "Jue 5 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Mercado Central, Plaza Merdeka y compras", transport: "LRT / caminata", details: "Recorrido cultural y compras finales en Bukit Bintang / Mercado Central." },
         { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Kuala Lumpur (KUL) → CDMX (MEX)", title: "Vuelo de regreso a Ciudad de México", transport: "Vuelo internacional Open-Jaw KUL → (IST / NRT / LAX) → MEX", details: "Traslado a KLIA 3.5 h antes. Llegada a CDMX el mismo viernes 6 (vía Tokio/EE. UU.) o sábado 7 (vía Estambul/Dubái)." }
+    "six-cities-ultra": {
+      id: "six-cities-ultra",
+      shortLabel: "Escenario C · 6 Destinos (Vuelo Ultra-Económico)",
+      badge: "3ª Opción · 6 Destinos con Posicionamiento vía LAX",
+      headline: "CDMX → [LAX] → Ho Chi Minh → Siem Reap → Bangkok → Chiang Mai → Phuket → Kuala Lumpur → [LAX] → CDMX",
+      summary: "Mantiene los 6 destinos originales (incluyendo Angkor Wat y Phuket) atacando el rubro más caro: los vuelos intercontinentales. Combinando Volaris/Viva a Los Ángeles (~$260) + Philippine Airlines o Air China desde LAX (~$790), ahorran $690 USD totales (~$13,766 MXN) vs. Escenario A.",
+      citiesCount: "6 Ciudades · 4 Países",
+      flightsSub: "2 boletos int. (vía LAX) + 5 internos",
+      defaultIntlFlightId: "lax-hack",
+      extraDestSavingsUsd: 0,
+      howItWorks: [
+        "Boleto 1 (Posicionamiento): MEX/NLU ↔ LAX en Volaris o VivaAerobus (~$260 USD redondo por persona ya con maleta documentada de 23 kg).",
+        "Boleto 2 (Transpacífico desde LAX): LAX → SGN / KUL → LAX con Philippine Airlines (vía Manila, desde $776–$808 USD) o Air China / XiamenAir (vía Pekín/Xiamen, desde $750–$820 USD, con 24h/240h tránsito sin visa para mexicanos).",
+        "Resultado: $1,050 USD/persona ($3,150 USD total) vs. $3,840 USD del Escenario A → ahorro directo de $690 USD (~$13,766 MXN) conservando los 6 destinos.",
+        "Regla de seguridad obligatoria (Self-Transfer): al ser boletos separados sin protección entre aerolíneas, dejar SIEMPRE mínimo 6 a 8 horas de colchón en LAX (pasar migración con visa de EE. UU., recoger maletas y documentar de nuevo) y contratar seguro con cobertura por retraso."
       ]
     }
   }
