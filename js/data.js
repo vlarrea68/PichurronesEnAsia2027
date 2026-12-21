@@ -1314,17 +1314,17 @@ const TRIP_DATA = {
       shortLabel: "Escenario E · 6 Destinos + Disneyland (LAX)",
       badge: "5ª Opción · Base A + 1 Día en Disneyland California",
       headline: "CDMX → Disneyland (LAX, 1 día) → Ho Chi Minh → Siem Reap → Bangkok (3n) → Chiang Mai → Phuket → Kuala Lumpur → CDMX",
-      summary: "Basado en el Escenario A (6 destinos), agregando 1 día completo en Disneyland California (Anaheim) a la ida (cero jet lag) y ajustando Bangkok de 4 a 3 noches. Incluye 1 noche en hotel caminable a Disney, 3 boletos oficiales de verano (Tier 5) y traslados LAX↔Anaheim.",
+      summary: "Modo más económico para incluir 1 día completo en Disneyland California (Anaheim) + los 6 destinos en Asia: como ya bajan en LAX a la ida (24h de colchón natural y cero jet lag), aprovechan el vuelo posicionado económico ($1,050/p en vez de $1,280/p) y el total queda en $6,837 USD — ¡solo +$127 USD sobre el Escenario A sin Disney!",
       citiesCount: "6 Asia + Disneyland LAX",
-      flightsSub: "Stopover en LAX + 5 vuelos internos",
+      flightsSub: "2 boletos vía LAX + 5 vuelos internos",
       extraDestSavingsUsd: 0,
       extraActivityLabel: "Disneyland Park (3 boletos Tier 5 + traslados LAX)",
       extraActivityUsd: 717, // 3 x $199 boletos verano Tier 5 ($597) + $120 UberXL redondo LAX<->Anaheim
       disneyNotes: [
-        "¿Por qué a la IDA (sábado 17 jul)? Solo hay 1 hora de diferencia con CDMX (cero jet lag), llegan descansados para disfrutar el parque todo el día y abordan el vuelo nocturno LAX → Asia (~23:30) para dormir 14 horas en el avión.",
-        "Solo 1 noche de hotel en Anaheim (viernes 16 jul) en Alamo Inn & Suites (9.0/10, 15 min a pie de Disneyland, 2 camas Queen, ~$165 USD) y se recorta 1 noche en Bangkok (de 4 a 3 noches) para mantener las 19 noches totales.",
-        "Entradas Disneyland (julio–agosto, verano Tier 4–6): $189–$224 USD/adulto (cotizado en Tier 5 = $199 × 3 = $597 USD) + $120 USD traslados UberXL LAX↔Anaheim. Requiere visa de EE. UU. vigente.",
-        "SUPER TIP DE AHORRO: Si en el selector de vuelo internacional de este Escenario E cambian a 'Ultra-Económica vía LAX ($1,050/p)', el viaje con los 6 destinos + Disneyland baja a ~$6,837 USD (¡casi igual que el Escenario A sin Disney!)."
+        "¿Por qué sale tan barato? Como ya bajan en Los Ángeles (LAX) para ir a Disneyland, aprovechan automáticamente el vuelo posicionado económico ($260 Volaris/Viva + $790 Philippine Airlines/Air China = $1,050/p), ahorrando $690 USD en vuelos que casi cubren por completo las entradas y hotel de Disney.",
+        "Cero jet lag y cero estrés de conexión a la ida: llegan viernes 16 jul noche, duermen 1 noche en Alamo Inn & Suites (9.0/10, 15 min a pie de Disneyland, 2 camas Queen, $165), disfrutan todo el sábado 17 en el parque y abordan el vuelo nocturno LAX → Asia (~23:30) con 24h de margen.",
+        "Ajuste en Bangkok: pasa de 4 a 3 noches (-$65 USD) para mantener 19 noches totales (1 en Anaheim + 18 en Asia) y el mismo regreso del 5–6 de agosto.",
+        "Incluye 3 boletos oficiales Disneyland verano Tier 5 ($199 × 3 = $597 USD) + $120 USD traslados UberXL LAX↔Anaheim. Requiere visa de EE. UU. vigente y dejar colchón de 6–8h en LAX al regreso."
       ],
       destinations: [
         {

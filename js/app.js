@@ -282,7 +282,7 @@
     const bFive = computeBudget("five-cities", baseProtectedFlight);
     const bUltra = computeBudget("six-cities-ultra", "lax-hack");
     const bCnx = computeBudget("six-cities-cnx-end", baseProtectedFlight);
-    const bDisney = computeBudget("six-cities-disney", baseProtectedFlight);
+    const bDisney = computeBudget("six-cities-disney", "lax-hack");
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const diffDisneyUsd = bDisney.grandTotalUsd - bSix.grandTotalUsd;
@@ -860,7 +860,7 @@
         state.scenarioId = btn.dataset.scenario;
         state.itineraryFilter = "all";
         state.activeCityId = "sgn";
-        if (state.scenarioId === "six-cities-ultra") {
+        if (state.scenarioId === "six-cities-ultra" || state.scenarioId === "six-cities-disney") {
           state.intlFlightId = "lax-hack";
         } else if (state.intlFlightId === "lax-hack") {
           state.intlFlightId = "us-hub";
