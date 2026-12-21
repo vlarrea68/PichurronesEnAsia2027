@@ -1037,6 +1037,8 @@ const TRIP_DATA = {
         { day: 20, date: "Mié 4 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Cuevas de Batu y Torres Petronas", transport: "Grab / tren KTM (~25 min)", details: "Cuevas de Batu por la mañana, KLCC Park y subida a las Torres Petronas (reservar con anticipación)." },
         { day: 21, date: "Jue 5 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Mercado Central, Plaza Merdeka y compras", transport: "LRT / caminata", details: "Recorrido cultural y compras finales en Bukit Bintang / Mercado Central." },
         { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Kuala Lumpur (KUL) → CDMX (MEX)", title: "Vuelo de regreso a Ciudad de México", transport: "Vuelo internacional Open-Jaw KUL → (IST / NRT / LAX) → MEX", details: "Traslado a KLIA 3.5 h antes. Llegada a CDMX el mismo viernes 6 (vía Tokio/EE. UU.) o sábado 7 (vía Estambul/Dubái)." }
+      ]
+    },
     "six-cities-ultra": {
       id: "six-cities-ultra",
       shortLabel: "Escenario C · 6 Destinos (Vuelo Ultra-Económico)",
