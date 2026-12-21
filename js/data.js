@@ -1661,6 +1661,241 @@ const TRIP_DATA = {
           }
         }
       ]
+    },
+    "six-cities-no-us-smart-bag": {
+      id: "six-cities-no-us-smart-bag",
+      shortLabel: "Escenario G · 6 Destinos Sin Visa USA (Equipaje Compras)",
+      badge: "7ª Opción · 6 Destinos · Sin Visa EE. UU. · 2 Maletas 20 kg desde Tailandia",
+      headline: "CDMX → [Estambul Gratis] → Ho Chi Minh → Siem Reap → Bangkok (Compras Pratunam) → Chiang Mai → Phuket → Kuala Lumpur → CDMX",
+      summary: "Basado en el Escenario F (sin visa de EE. UU. con Turkish Airlines + hoteles verificados 8.1–9.4/10) pero conservando los 6 destinos originales y aplicando equipaje inteligente: ligeros a la ida (~7–10 kg) y 2 maletas compartidas de 20 kg a partir de Bangkok para traer ropa de Tailandia ($6,689 USD totales, -$576 USD vs Escenario A vía EE. UU.).",
+      citiesCount: "6 Ciudades · 4 Países",
+      flightsSub: "Turkish vía IST + 5 internos (2 maletas 20 kg post-BKK)",
+      extraDestSavingsUsd: 0,
+      smartBagTotalUsd: 1264, // SGN->SAI ($345) + SAI->DMK ($285, carry-on) + DMK->CNX ($135+$40) + CNX->HKT ($195+$40) + HKT->KUL ($180+$44)
+      smartBagNotes: [
+        "Cero Visa de EE. UU. ($0 USD): vuela con Turkish Airlines vía Estambul (+Touristanbul gratis y equipaje documentado de 23–30 kg ya incluido en el vuelo internacional de regreso).",
+        "Equipaje estratégico para compras en Tailandia: en los primeros tramos (SGN→SAI y SAI→DMK) viajan ligeros con equipaje de mano (sin pagar maleta en AirAsia), y desde Bangkok (DMK→CNX→HKT→KUL) agregan 2 maletas compartidas de 20 kg entre los 3 adultos ($124 USD totales en vez de $252 USD → ahorran $128 USD).",
+        "Hotel en Bangkok ideal para compras de ropa: The Cozi Inn Pratunam (8.3/10, $52/n) está a pasos de Platinum Fashion Mall y Pratunam Market (ropa de excelente precio).",
+        "Tip práctico sobre maleta de 10 kg en AirAsia: el carry-on gratuito estándar es de 7 kg; si sus maletas de ida pesan 10 kg, conviene comprar 1 sola maleta compartida de 20 kg en SAI→DMK (+$22 USD) para evitar cargos en puerta."
+      ],
+      internalFlights: [
+        {
+          id: "g-leg-1",
+          order: 1,
+          from: "Ciudad Ho Chi Minh (SGN)",
+          to: "Siem Reap (SAI)",
+          date: "Mié 21 jul 2027",
+          airlines: "Cambodia Angkor Air / Vietnam Airlines",
+          duration: "1h 15m (Directo)",
+          suggestedTime: "11:30 – 12:45",
+          basePriceUsd: 115,
+          baggage20kgUsd: 0,
+          groupBagTotalUsd: 0,
+          notes: "Ida ligera (~7–10 kg); aerolínea tradicional ya incluye equipaje."
+        },
+        {
+          id: "g-leg-2",
+          order: 2,
+          from: "Siem Reap (SAI)",
+          to: "Bangkok Don Mueang (DMK)",
+          date: "Sáb 24 jul 2027",
+          airlines: "Thai AirAsia",
+          duration: "1h 10m (Directo)",
+          suggestedTime: "10:45 – 11:55",
+          basePriceUsd: 95,
+          baggage20kgUsd: 0,
+          groupBagTotalUsd: 0,
+          notes: "Sin documentar (solo cabina; ojo: límite AirAsia 7 kg, o +$22 USD por 1 maleta compartida). Entrada única a Tailandia."
+        },
+        {
+          id: "g-leg-3",
+          order: 3,
+          from: "Bangkok (DMK/BKK)",
+          to: "Chiang Mai (CNX)",
+          date: "Mié 28 jul 2027",
+          airlines: "Thai AirAsia / Thai VietJet Air",
+          duration: "1h 15m (Directo)",
+          suggestedTime: "09:30 – 10:45",
+          basePriceUsd: 45,
+          baggage20kgUsd: 13.33,
+          groupBagTotalUsd: 40,
+          notes: "Tras compras de ropa en Pratunam: incluye 2 maletas compartidas de 20 kg ($20 × 2 = $40 USD para el grupo)."
+        },
+        {
+          id: "g-leg-4",
+          order: 4,
+          from: "Chiang Mai (CNX)",
+          to: "Phuket (HKT)",
+          date: "Sáb 31 jul 2027",
+          airlines: "Thai AirAsia / Thai VietJet Air",
+          duration: "2h 05m (Directo)",
+          suggestedTime: "10:15 – 12:20",
+          basePriceUsd: 65,
+          baggage20kgUsd: 13.33,
+          groupBagTotalUsd: 40,
+          notes: "Directo norte–sur con 2 maletas compartidas de 20 kg ($20 × 2 = $40 USD para el grupo)."
+        },
+        {
+          id: "g-leg-5",
+          order: 5,
+          from: "Phuket (HKT)",
+          to: "Kuala Lumpur (KUL)",
+          date: "Mar 3 ago 2027",
+          airlines: "AirAsia / Batik Air",
+          duration: "1h 35m (Directo)",
+          suggestedTime: "11:00 – 13:35 (+1h huso)",
+          basePriceUsd: 60,
+          baggage20kgUsd: 14.67,
+          groupBagTotalUsd: 44,
+          notes: "Con 2 maletas compartidas de 20 kg ($22 × 2 = $44 USD). Luego Turkish Airlines KUL→MEX ya incluye 23–30 kg c/u."
+        }
+      ],
+      destinations: [
+        {
+          order: 1,
+          id: "sgn",
+          city: "Ciudad Ho Chi Minh (Saigón)",
+          country: "Vietnam",
+          airport: "SGN",
+          dates: "18 – 21 jul 2027",
+          nights: 3,
+          coords: [10.7769, 106.7009],
+          hotelCoords: [10.7678, 106.6939],
+          weatherNote: "Lluvias breves vespertinas (25–32 °C).",
+          highlights: ["Museo de Vestigios de la Guerra", "Túneles de Cu Chi", "Mercado Ben Thanh", "Distrito 1"],
+          hotel: {
+            name: "KOVA Hotel - Bui Vien Central",
+            zone: "Distrito 1 (céntrico, a pasos de cafés y restaurantes)",
+            rating: 8.8,
+            platform: "Booking.com",
+            triplePriceNightUsd: 45,
+            doublePlusSingleNightUsd: 74,
+            roomConfig: "1 Habitación Triple funcional con terraza",
+            alternative: "Golden Queen Aparthotel (~9.6/10, ~$58 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=KOVA+Hotel+Bui+Vien+Central+Ho+Chi+Minh"
+          }
+        },
+        {
+          order: 2,
+          id: "sai",
+          city: "Siem Reap / Angkor Wat",
+          country: "Camboya",
+          airport: "SAI",
+          dates: "21 – 24 jul 2027",
+          nights: 3,
+          coords: [13.3633, 103.8564],
+          hotelCoords: [13.3568, 103.8612],
+          weatherNote: "Templos rodeados de selva verde intensa.",
+          highlights: ["Amanecer en Angkor Wat", "Angkor Thom y Bayon", "Ta Prohm", "Pub Street y Old Market"],
+          hotel: {
+            name: "Lub d Siem Reap (Hab. Privada)",
+            zone: "Wat Bo (a pasos cruzando el río de Pub Street, zona tranquila)",
+            rating: 9.4,
+            platform: "Booking.com",
+            triplePriceNightUsd: 48,
+            doublePlusSingleNightUsd: 78,
+            roomConfig: "1 Habitación Privada Familiar/Triple con alberca moderna",
+            alternative: "ibis Styles Siem Reap (~8.8/10, ~$60 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Lub+d+Siem+Reap"
+          }
+        },
+        {
+          order: 3,
+          id: "bkk",
+          city: "Bangkok (Compras Pratunam)",
+          country: "Tailandia",
+          airport: "DMK / BKK",
+          dates: "24 – 28 jul 2027",
+          nights: 4,
+          coords: [13.7563, 100.5018],
+          hotelCoords: [13.7516, 100.5415],
+          weatherNote: "Ubicación ideal junto a Platinum Fashion Mall y Pratunam Market para comprar ropa.",
+          highlights: ["Gran Palacio, Wat Pho y Wat Arun", "Compras de ropa en Pratunam / Platinum Mall", "Ayutthaya", "Chinatown"],
+          hotel: {
+            name: "The Cozi Inn Hotel Pratunam",
+            zone: "Pratunam (a pasos de Platinum Fashion Mall y Pratunam Market)",
+            rating: 8.3,
+            platform: "Booking.com",
+            triplePriceNightUsd: 52,
+            doublePlusSingleNightUsd: 86,
+            roomConfig: "1 Habitación Triple / Familiar práctica en corazón comercial",
+            alternative: "Tints of Blue Hotel (~8.6/10, ~$65 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=The+Cozi+Inn+Hotel+Pratunam+Bangkok"
+          }
+        },
+        {
+          order: 4,
+          id: "cnx",
+          city: "Chiang Mai",
+          country: "Tailandia",
+          airport: "CNX",
+          dates: "28 – 31 jul 2027",
+          nights: 3,
+          coords: [18.7883, 98.9853],
+          hotelCoords: [18.7852, 98.9865],
+          weatherNote: "Más fresco (23–31 °C) y excelente para artesanías y ropa en Night Bazaar.",
+          highlights: ["Wat Phra That Doi Suthep", "Ciudad Antigua", "Santuario ético de elefantes", "Night Bazaar"],
+          hotel: {
+            name: "Nine Hotel Chiangmai",
+            zone: "Ciudad Antigua (excelente acceso a templos y mercados)",
+            rating: 8.6,
+            platform: "Booking.com",
+            triplePriceNightUsd: 58,
+            doublePlusSingleNightUsd: 94,
+            roomConfig: "1 Habitación Triple boutique con alberca exterior",
+            alternative: "POR Thapae Gate (~9.2/10, ~$70 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Nine+Hotel+Chiangmai"
+          }
+        },
+        {
+          order: 5,
+          id: "hkt",
+          city: "Phuket",
+          country: "Tailandia",
+          airport: "HKT",
+          dates: "31 jul – 3 ago 2027",
+          nights: 3,
+          coords: [7.8804, 98.3923],
+          hotelCoords: [7.8845, 98.3892],
+          weatherNote: "Estancia en Phuket Old Town + Bahía de Phang Nga (aguas protegidas).",
+          highlights: ["Phuket Old Town", "Bahía de Phang Nga", "Mercado Dominical", "Playa Kata / miradores"],
+          hotel: {
+            name: "Twelve 8 Boutique House",
+            zone: "Phuket Old Town (junto a Thalang Road y restaurantes locales)",
+            rating: 8.4,
+            platform: "Booking.com",
+            triplePriceNightUsd: 52,
+            doublePlusSingleNightUsd: 84,
+            roomConfig: "1 Habitación Triple / Familiar acogedora en zona histórica",
+            alternative: "Alura Boutique Kata Beach (~9.5/10, ~$62 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Twelve+8+Boutique+House+Phuket"
+          }
+        },
+        {
+          order: 6,
+          id: "kul",
+          city: "Kuala Lumpur",
+          country: "Malasia",
+          airport: "KUL",
+          dates: "3 – 6 ago 2027",
+          nights: 3,
+          coords: [3.1390, 101.6869],
+          hotelCoords: [3.1462, 101.7010],
+          weatherNote: "Cierre cómodo antes del vuelo de regreso con Turkish Airlines (equipaje 23–30 kg incluido).",
+          highlights: ["Torres Petronas y KLCC", "Cuevas de Batu", "Chinatown y Jalan Alor", "Mercado Central"],
+          hotel: {
+            name: "AnCasa Hotel Kuala Lumpur",
+            zone: "Chinatown / acceso a Bukit Bintang y LRT Plaza Rakyat",
+            rating: 8.1,
+            platform: "Booking.com",
+            triplePriceNightUsd: 55,
+            doublePlusSingleNightUsd: 88,
+            roomConfig: "1 Habitación Triple / Familiar (+ tasa turística ~RM 10/noche)",
+            alternative: "Hilton Garden Inn Kuala Lumpur South (~8.2/10, ~$62 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=AnCasa+Hotel+Kuala+Lumpur"
+          }
+        }
+      ]
     }
   }
 };

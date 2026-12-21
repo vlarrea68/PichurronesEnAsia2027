@@ -54,6 +54,15 @@
         itinerary: five.itinerary
       };
     }
+    if (scenarioId === "six-cities-no-us-smart-bag") {
+      return {
+        meta: sc,
+        destinations: sc.destinations,
+        internalFlights: sc.internalFlights,
+        visas: TRIP_DATA.visas,
+        itinerary: TRIP_DATA.itinerary
+      };
+    }
     return {
       meta: sc,
       destinations: TRIP_DATA.destinations,
@@ -106,7 +115,8 @@
       "six-cities-ultra": "#f59e0b",
       "six-cities-cnx-end": "#818cf8",
       "six-cities-disney": "#f43f5e",
-      "budget-6500-no-us": "#14b8a6"
+      "budget-6500-no-us": "#14b8a6",
+      "six-cities-no-us-smart-bag": "#06b6d4"
     };
     const pinColorMap = {
       "six-cities": "#0284c7",
@@ -114,7 +124,8 @@
       "six-cities-ultra": "#d97706",
       "six-cities-cnx-end": "#6366f1",
       "six-cities-disney": "#e11d48",
-      "budget-6500-no-us": "#0d9488"
+      "budget-6500-no-us": "#0d9488",
+      "six-cities-no-us-smart-bag": "#0891b2"
     };
 
     // Línea secuencial principal
@@ -239,11 +250,15 @@
     );
     const intlTotalUsd = intlFlight.pricePerPersonUsd * n;
 
-    const internalPerPersonUsd = active.internalFlights.reduce((acc, f) => {
-      const bag = state.bagMode === "20kg" ? f.baggage20kgUsd : 0;
-      return acc + f.basePriceUsd + bag;
+    const internalTotalUsd = active.internalFlights.reduce((acc, f) => {
+      const baseGroup = f.basePriceUsd * n;
+      if (state.bagMode !== "20kg") return acc + baseGroup;
+      const bagGroup =
+        typeof f.groupBagTotalUsd === "number"
+          ? f.groupBagTotalUsd
+          : f.baggage20kgUsd * n;
+      return acc + baseGroup + bagGroup;
     }, 0);
-    const internalTotalUsd = internalPerPersonUsd * n;
 
     const hotelsTripleTotalUsd = active.destinations.reduce(
       (acc, d) => acc + d.hotel.triplePriceNightUsd * d.nights,
@@ -300,6 +315,7 @@
     const bCnx = computeBudget("six-cities-cnx-end", baseProtectedFlight);
     const bDisney = computeBudget("six-cities-disney", "lax-hack");
     const bNoUs = computeBudget("budget-6500-no-us", "turkish-ist");
+    const bSmartBag = computeBudget("six-cities-no-us-smart-bag", "turkish-ist");
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const diffDisneyUsd = bDisney.grandTotalUsd - bSix.grandTotalUsd;
@@ -314,6 +330,7 @@
     document.getElementById("tab-cnx-total").textContent = fmtUsd(bCnx.grandTotalUsd);
     document.getElementById("tab-disney-total").textContent = fmtUsd(bDisney.grandTotalUsd);
     document.getElementById("tab-f-total").textContent = fmtUsd(bNoUs.grandTotalUsd);
+    document.getElementById("tab-g-total").textContent = fmtUsd(bSmartBag.grandTotalUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -476,12 +493,15 @@
       } else if (state.scenarioId === "budget-6500-no-us") {
         reasonsList = TRIP_DATA.scenarios["budget-6500-no-us"].budgetNotes;
         cmpSubtitle = "Ingeniería del Escenario F (Meta ≤ $6,500 USD · Sin Visa de EE. UU.)";
+      } else if (state.scenarioId === "six-cities-no-us-smart-bag") {
+        reasonsList = TRIP_DATA.scenarios["six-cities-no-us-smart-bag"].smartBagNotes;
+        cmpSubtitle = "Estrategia del Escenario G (6 Destinos Sin Visa USA · 2 Maletas 20 kg desde Tailandia)";
       }
 
       cmpBox.innerHTML = `
         <div class="compare-head">
           <h4>⚖️ ${cmpSubtitle}</h4>
-          <span class="badge badge-emerald">Más barato global: Escenario F Sin Visa EE. UU. (${fmtUsd(bNoUs.grandTotalUsd)})</span>
+          <span class="badge badge-emerald">Más barato global: Escenario F (${fmtUsd(bNoUs.grandTotalUsd)}) · 6 dest. sin USA: Escenario G (${fmtUsd(bSmartBag.grandTotalUsd)})</span>
         </div>
         <div class="compare-grid">
           <div class="compare-metric">
@@ -510,9 +530,14 @@
             <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bDisney.grandTotalUsd)} · +${fmtUsd(diffDisneyUsd)} vs A</div>
           </div>
           <div class="compare-metric" style="border-color: rgba(20, 184, 166, 0.55);">
-            <div class="label">Escenario F · Sin Visa USA</div>
+            <div class="label">Escenario F · 5 Dest. Sin USA</div>
             <div class="val mono" style="color:#14b8a6;">${fmtUsd(bNoUs.grandTotalUsd)}</div>
             <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bNoUs.grandTotalUsd)} · Meta ≤$6,500</div>
+          </div>
+          <div class="compare-metric" style="border-color: rgba(6, 182, 212, 0.55);">
+            <div class="label">Escenario G · 6 Dest. Sin USA</div>
+            <div class="val mono" style="color:#06b6d4;">${fmtUsd(bSmartBag.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSmartBag.grandTotalUsd)} · 2×20kg post-BKK</div>
           </div>
         </div>
         <ul class="compare-reasons">
@@ -642,7 +667,7 @@
             <td>${f.airlines}</td>
             <td style="white-space:nowrap;">${f.suggestedTime}<br/><span style="color:var(--text-muted);font-size:0.76rem;">${f.duration}</span></td>
             <td class="mono">${fmtUsd(f.basePriceUsd)}</td>
-            <td class="mono">${f.baggage20kgUsd === 0 ? "Incluida" : "+" + fmtUsd(f.baggage20kgUsd)}</td>
+            <td class="mono">${typeof f.groupBagTotalUsd === "number" ? (f.groupBagTotalUsd === 0 ? "Solo cabina" : "+$" + f.groupBagTotalUsd + " (2×20kg grupo)") : (f.baggage20kgUsd === 0 ? "Incluida" : "+" + fmtUsd(f.baggage20kgUsd))}</td>
             <td style="font-size:0.8rem;color:var(--text-secondary);">${f.notes}</td>
           </tr>
         `
@@ -908,7 +933,7 @@
         state.activeCityId = "sgn";
         if (state.scenarioId === "six-cities-ultra" || state.scenarioId === "six-cities-disney") {
           state.intlFlightId = "lax-hack";
-        } else if (state.scenarioId === "budget-6500-no-us") {
+        } else if (state.scenarioId === "budget-6500-no-us" || state.scenarioId === "six-cities-no-us-smart-bag") {
           state.intlFlightId = "turkish-ist";
         } else if (state.intlFlightId === "lax-hack") {
           state.intlFlightId = "us-hub";

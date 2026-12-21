@@ -183,6 +183,7 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 | **Escenario D** *(6 Dest. Final CNX · vía EE. UU.)* | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$7,250 USD** (~\$144,638 MXN) | \$2,417 USD |
 | **Escenario E** *(+Disneyland LAX · Económico)* | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$858 (+ \$717 Disney) | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
 | **Escenario F** *(Meta ≤\$6,500 · Sin Visa EE. UU.)* | **5 / 3 + IST** | \$4,140 *(Turkish)* | **\$978 (4)** | **\$993** | **\$195** *(\$0 EE. UU.)* | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
+| **Escenario G** *(6 Dest. Sin EE. UU. · Compras)* | **6 / 4 + IST** | \$4,140 *(Turkish)* | **\$1,264 (5)** | **\$982** | **\$303** *(\$0 EE. UU.)* | **\$6,689 USD** (~\$133,446 MXN) | **\$2,230 USD** |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
 
@@ -232,6 +233,21 @@ Diseñado a la medida para **no pagar las 3 visas de EE. UU. (\$555 USD)** y man
   - **Subtotal Hospedaje (19 noches Triple):** **\$993 USD** (promedio \$52/noche).
 - **Visas Oficiales (3 países · \$0 EE. UU.):** Vietnam (\$25) + Tailandia entrada única (\$40) + Malasia (\$0) = **\$195 USD**.
 - **TOTAL CONSOLIDADO ESCENARIO F (3 Adultos · CON maleta 20 kg):** **\$6,306 USD** (~**\$125,805 MXN** · **\$2,102 USD/persona**) → **\$194 USD debajo de la meta de \$6,500 USD** *(y con solo equipaje de mano 7 kg en los 4 vuelos internos baja hasta **\$6,054 USD**)*.
+
+---
+
+## 13. Escenario G (7ª Opción): 6 Destinos Sin Visa EE. UU. + Equipaje Inteligente para Compras en Tailandia
+
+Basado en el **Escenario F** (sin visa de EE. UU. con **Turkish Airlines vía Estambul** + hoteles verificados 8.1–9.4/10), pero **conservando los 6 destinos originales** y optimizando el equipaje para viajar ligero a la ida y regresar con **2 maletas de 20 kg** llenas de ropa comprada en Tailandia:
+
+- **Vuelo Internacional (Sin EE. UU.):** Turkish Airlines (`MEX → IST → SGN` / `KUL → IST → MEX`) = **\$4,140 USD** (+Touristanbul gratis; ya incluye 23–30 kg documentados en el vuelo de regreso a México).
+- **Equipaje Estratégico en los 5 Vuelos Internos (\$1,264 USD total — ahorra \$128 USD vs. 3 maletas en todo el viaje):**
+  - *Ida ligera (antes de comprar ropa):* `SGN → SAI` (\$345, equipaje incluido) + `SAI → DMK` (\$285, solo cabina; *nota: el límite gratuito de cabina en AirAsia es 7 kg; si llevan 10 kg conviene pagar 1 maleta compartida de 20 kg por +\$22 USD*).
+  - *Post-compras en Bangkok (2 maletas compartidas de 20 kg entre los 3 adultos):* `DMK → CNX` (\$135 + \$40 = \$175) + `CNX → HKT` (\$195 + \$40 = \$235) + `HKT → KUL` (\$180 + \$44 = \$224).
+- **Hoteles Económicos Verificados (6 destinos · 19 noches · 1 Hab. Triple = \$982 USD):** *KOVA Hotel* (8.8, \$135), *Lub d Siem Reap* hab. privada (9.4, \$144), *The Cozi Inn Pratunam* (8.3, \$208 — **a pasos de Platinum Fashion Mall y Pratunam Market**), *Nine Hotel Chiangmai* (8.6, \$174), *Twelve 8 Old Town* (8.4, \$156), *AnCasa KL* (8.1, \$165).
+- **Visas Oficiales (4 países Asia · \$0 EE. UU.):** **\$303 USD**.
+- **TOTAL CONSOLIDADO ESCENARIO G (3 Adultos · 6 Destinos · Sin Visa EE. UU.):** **\$6,689 USD** (~**\$133,446 MXN** · **\$2,230 USD/persona**) — **\$576 USD más barato** que el Escenario A vía EE. UU. (\$7,265 USD).
+
 
 
 
