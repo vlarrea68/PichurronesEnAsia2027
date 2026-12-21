@@ -13,7 +13,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
 <body>
   <header class="top-nav">
@@ -33,6 +33,7 @@
         <a href="#itinerario">Día por Día</a>
         <a href="#visas">Visas y Ligas</a>
         <a href="#checklist">Checklist</a>
+        <a href="#descargas">PDFs</a>
         <a href="#observaciones">Viabilidad</a>
       </nav>
     </div>
@@ -140,9 +141,12 @@
           estancia ajustada a <strong>3 noches en Phuket</strong> por temporada de monzón y comparador en vivo de habitación
           <strong>Triple vs. Doble + Sencilla</strong>.
         </p>
-        <div style="margin-top: 0.9rem;">
-          <a id="btn-download-pdf" href="pdfs/Escenario_A_6_Destinos_Original.pdf" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">
-            📄 Descargar PDF de este Escenario ↗
+        <div class="pdf-actions-row">
+          <a id="btn-download-pdf" href="pdfs/Escenario_A_6_Destinos_Original.pdf" download="Escenario_A_6_Destinos_Original.pdf" class="pdf-download-btn">
+            ⬇️ Descargar PDF de este Escenario
+          </a>
+          <a id="btn-view-pdf" href="pdfs/Escenario_A_6_Destinos_Original.pdf" target="_blank" rel="noopener noreferrer" class="pdf-download-btn pdf-view-btn">
+            👁️ Abrir PDF en navegador ↗
           </a>
         </div>
       </div>
@@ -396,6 +400,18 @@
       <div class="links-grid" id="verified-links-grid"></div>
     </section>
 
+    <!-- 5.2 Centro de Descargas PDF (Todos los Escenarios A–H) -->
+    <section id="descargas" class="section">
+      <div class="section-header">
+        <div>
+          <h3>📥 Centro de Descargas PDF (Todos los Escenarios A–H)</h3>
+          <p>Descarga el dossier ejecutivo completo (con fotografías, mapa de ruta, presupuesto e itinerario de 22 días) de cualquier escenario.</p>
+        </div>
+        <span class="badge badge-cyan">8 PDFs Listos para Compartir</span>
+      </div>
+      <div class="pdf-center-grid" id="pdf-center-grid"></div>
+    </section>
+
     <!-- 5.5 Checklist Pre-Viaje Interactivo y Tips Prácticos -->
     <section id="checklist" class="section">
       <div class="section-header">
@@ -442,7 +458,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="js/data.js?v=9"></script>
-  <script src="js/app.js?v=9"></script>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
