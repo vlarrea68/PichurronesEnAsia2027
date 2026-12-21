@@ -11,16 +11,16 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 
 ## Resumen Rápido de los 7 Escenarios
 
-*(Fecha de consulta de referencia: 21 de diciembre de 2026 · Tipo de cambio: `1 USD = 19.95 MXN` · **Incluye Visa EE. UU. B1/B2 \$185 USD/p = \$555 USD** en las rutas que la requieren).*
+*(Fecha de consulta de referencia: 21 de diciembre de 2026 · Tipo de cambio: `1 USD = 19.95 MXN` · **Incluye Visa EE. UU. B1/B2 \$555 USD + gestión \$6,000 MXN (~\$301 USD) = \$856 USD totales** en las rutas que pasan por EE. UU.).*
 
-| Escenario | Ruta / Enfoque | Visa EE. UU. | Total 3 Adultos (Hab. Triple) | Por Persona |
+| Escenario | Ruta / Enfoque | Visa EE. UU. + Gestión | Total 3 Adultos (Hab. Triple) | Por Persona |
 | :--- | :--- | :---: | :---: | :---: |
-| **Escenario A** *(vía EE. UU.)* | 6 Destinos · Salida KUL | \$555 | **\$7,265 USD** (~\$144,937 MXN) | \$2,422 USD |
+| **Escenario A** *(vía EE. UU.)* | 6 Destinos · Salida KUL | \$856 | **\$7,566 USD** (~\$150,942 MXN) | \$2,522 USD |
 | **Escenario A** *(Turkish vía Estambul)* | 6 Destinos · Touristanbul gratis | **\$0** | **\$7,010 USD** (~\$139,850 MXN) | \$2,337 USD |
-| **Escenario B** *(Sin Camboya)* | 5 Destinos · Ritmo relajado | \$555 *(\$0 IST)* | **\$6,756 USD** *(\$6,501 vía IST)* | \$2,252 USD |
-| **Escenario C** *(Ultra-Económico LAX)* | 6 Destinos · 2 boletos vía LAX | \$555 | **\$6,575 USD** (~\$131,171 MXN) | **\$2,192 USD** |
-| **Escenario D** *(Final Chiang Mai)* | 6 Destinos · Cierre post-playa | \$555 *(\$0 IST)* | **\$7,250 USD** *(\$6,995 vía IST)* | \$2,417 USD |
-| **Escenario E** *(+Disneyland LAX)* | 6 Destinos + 1 día Disneyland | \$555 | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
+| **Escenario B** *(Sin Camboya)* | 5 Destinos · Ritmo relajado | \$856 *(\$0 IST)* | **\$7,057 USD** *(\$6,501 vía IST)* | \$2,352 USD |
+| **Escenario C** *(Ultra-Económico LAX)* | 6 Destinos · 2 boletos vía LAX | \$856 | **\$6,876 USD** (~\$137,176 MXN) | \$2,292 USD |
+| **Escenario D** *(Final Chiang Mai)* | 6 Destinos · Cierre post-playa | \$856 *(\$0 IST)* | **\$7,551 USD** *(\$6,995 vía IST)* | \$2,517 USD |
+| **Escenario E** *(+Disneyland LAX)* | 6 Destinos + 1 día Disneyland | \$856 | **\$7,693 USD** (~\$153,475 MXN) | \$2,564 USD |
 | **Escenario F** *(Meta ≤\$6,500 · Sin EE. UU.)* | 5 Destinos + Turkish Estambul gratis | **\$0** | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 | **Escenario G** *(6 Dest. Sin EE. UU. · Compras)* | 6 Destinos + Turkish + 2×20kg desde Tailandia | **\$0** | **\$6,689 USD** (~\$133,446 MXN) | **\$2,230 USD** |
 

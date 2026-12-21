@@ -117,7 +117,7 @@
 | **Escala: Japón** | **Exento de Visa** | **$0 USD** | Hasta 90 días; registrar *Visit Japan Web* para agilizar salida en Narita. | [vjw.digital.go.jp](https://www.vjw.digital.go.jp) |
 | **Escala: Turquía** | **e-Visa (Gratis)** | **$0 USD** | **Gratuita para mexicanos** solo en el portal oficial (evitar agencias intermediarias). | [evisa.gov.tr](https://www.evisa.gov.tr) |
 | **Escala: Dubái (EAU)** | **Exento de Visa** | **$0 USD** | Acuerdo bilateral de exención de visa para pasaporte mexicano ordinario. | [guiadelviajero.sre.gob.mx](https://guiadelviajero.sre.gob.mx) |
-| **Escala: EE. UU.** | **Visa Americana B1/B2** | **\$185 USD** (\$555 total) | Tarifa MRV oficial por adulto (vigencia 10 años). Obligatoria para tránsito en LAX/SFO o Disneyland. *Al volar vía Estambul, Tokio o Dubái (sin Disney) se ahorran estos \$555 USD.* | [ais.usvisa-info.com/es-mx/niv](https://ais.usvisa-info.com/es-mx/niv) |
+| **Escala: EE. UU.** | **Visa Americana B1/B2 + Gestión** | **\$185 USD** (\$555) + **\$6,000 MXN** (~\$301 USD gestión) = **\$856 USD total** | Tarifa MRV oficial (\$185/p) + gestión (\$6,000 MXN para los 3 ≈ \$301 USD a 19.95 MXN/USD; vigencia 10 años). *Al volar vía Estambul, Tokio o Dubái (sin Disney) se ahorran estos \$856 USD.* | [ais.usvisa-info.com/es-mx/niv](https://ais.usvisa-info.com/es-mx/niv) |
 
 ---
 
@@ -172,16 +172,16 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 2. **Boleto 2 — Transpacífico `LAX → SGN / KUL → LAX`:** **Philippine Airlines** (vía Manila, desde \$776–\$808 USD) o **Air China / XiamenAir** (vía Pekín/Xiamen, desde \$750–\$820 USD, con tránsito sin visa 24h/240h TWOV para pasaporte mexicano). Estimación realista con compra anticipada: **~\$790 USD/persona** (equipaje documentado incluido).
 3. **Total Intercontinental Combinado:** **\$1,050 USD/persona × 3 = \$3,150 USD** *(ahorra **\$690 USD / ~\$13,766 MXN** frente a los \$3,840 USD del Escenario A)*.
 
-### Tabla Comparativa de los 5 Escenarios (Incluyendo Visa EE. UU. \$555 USD cuando aplica · 3 Adultos · 19 Noches · Hab. Triple)
+### Tabla Comparativa de los 7 Escenarios (Incluyendo Visa EE. UU. + Gestión = \$856 USD cuando aplica · 3 Adultos · 19 Noches · Hab. Triple)
 
-| Escenario | Destinos / Países | Vuelos Int. | Vuelos Internos | Hoteles (Triple) | Visas (incl. EE. UU. si aplica) | Total 3 Adultos | Por Persona |
+| Escenario | Destinos / Países | Vuelos Int. | Vuelos Internos | Hoteles (Triple) | Visas (incl. EE. UU. + gestión si aplica) | Total 3 Adultos | Por Persona |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Escenario A** *(vía EE. UU.)* | 6 / 4 | \$3,840 | \$1,392 (5) | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$7,265 USD** (~\$144,937 MXN) | \$2,422 USD |
+| **Escenario A** *(vía EE. UU.)* | 6 / 4 | \$3,840 | \$1,392 (5) | \$1,175 | \$1,159 *(\$303 + \$856 EE. UU.)* | **\$7,566 USD** (~\$150,942 MXN) | \$2,522 USD |
 | **Escenario A** *(vía Estambul · Sin Visa EE. UU.)* | 6 / 4 | \$4,140 | \$1,392 (5) | \$1,175 | **\$303** *(\$0 EE. UU.)* | **\$7,010 USD** (~\$139,850 MXN) | \$2,337 USD |
-| **Escenario B** *(Sin Camboya · vía EE. UU.)* | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$750 *(\$195 + \$555 EE. UU.)* | **\$6,756 USD** (~\$134,782 MXN) | \$2,252 USD |
-| **Escenario C** *(6 Dest. vía LAX)* | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$6,575 USD** (~\$131,171 MXN) | **\$2,192 USD** |
-| **Escenario D** *(6 Dest. Final CNX · vía EE. UU.)* | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$7,250 USD** (~\$144,638 MXN) | \$2,417 USD |
-| **Escenario E** *(+Disneyland LAX · Económico)* | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$858 (+ \$717 Disney) | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
+| **Escenario B** *(Sin Camboya · vía EE. UU.)* | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$1,051 *(\$195 + \$856 EE. UU.)* | **\$7,057 USD** (~\$140,787 MXN) | \$2,352 USD |
+| **Escenario C** *(6 Dest. vía LAX)* | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$1,159 *(\$303 + \$856 EE. UU.)* | **\$6,876 USD** (~\$137,176 MXN) | \$2,292 USD |
+| **Escenario D** *(6 Dest. Final CNX · vía EE. UU.)* | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$1,159 *(\$303 + \$856 EE. UU.)* | **\$7,551 USD** (~\$150,642 MXN) | \$2,517 USD |
+| **Escenario E** *(+Disneyland LAX · Económico)* | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$1,159 (+ \$717 Disney) | **\$7,693 USD** (~\$153,475 MXN) | \$2,564 USD |
 | **Escenario F** *(Meta ≤\$6,500 · Sin Visa EE. UU.)* | **5 / 3 + IST** | \$4,140 *(Turkish)* | **\$978 (4)** | **\$993** | **\$195** *(\$0 EE. UU.)* | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 | **Escenario G** *(6 Dest. Sin EE. UU. · Compras)* | **6 / 4 + IST** | \$4,140 *(Turkish)* | **\$1,264 (5)** | **\$982** | **\$303** *(\$0 EE. UU.)* | **\$6,689 USD** (~\$133,446 MXN) | **\$2,230 USD** |
 

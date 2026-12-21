@@ -276,8 +276,10 @@
       0
     );
     const needsUsVisa = Boolean(intlFlight.requiresUsVisa || scenarioId === "six-cities-disney");
-    const usVisaPerPersonUsd = needsUsVisa ? TRIP_DATA.meta.usVisaFeeUsd : 0;
-    const visasTotalUsd = (visasPerPersonUsd + usVisaPerPersonUsd) * n;
+    const usVisaMxnTotal = needsUsVisa ? TRIP_DATA.meta.usVisaManagementMxn : 0;
+    const usVisaMgmtUsd = needsUsVisa ? usVisaMxnTotal / state.fxRate : 0;
+    const usVisaTotalUsd = needsUsVisa ? TRIP_DATA.meta.usVisaFeeUsd * n + usVisaMgmtUsd : 0;
+    const visasTotalUsd = visasPerPersonUsd * n + usVisaTotalUsd;
 
     const extraActivityUsd = active.meta.extraActivityUsd || 0;
 
@@ -294,7 +296,8 @@
       roomSavingsUsd: hotelsSplitTotalUsd - hotelsTripleTotalUsd,
       visasTotalUsd,
       needsUsVisa,
-      usVisaTotalUsd: usVisaPerPersonUsd * n,
+      usVisaMgmtUsd,
+      usVisaTotalUsd,
       extraActivityUsd,
       extraActivityLabel: active.meta.extraActivityLabel || "",
       grandTotalUsd,
@@ -417,7 +420,7 @@
       { label: `Hospedaje (${state.roomMode === "triple" ? "Triple" : "Doble + Senc."})`, usd: b.hotelsTotalUsd, color: "#f59e0b" },
       {
         label: b.needsUsVisa
-          ? "Visas y Trámites (incluye Visa EE. UU. $555)"
+          ? `Visas y Trámites (incl. Visa EE. UU. + gestión ${fmtUsd(b.usVisaTotalUsd)})`
           : "Visas y Trámites (sin Visa EE. UU.)",
         usd: b.visasTotalUsd,
         color: "#10b981"
@@ -762,13 +765,13 @@
     const b = computeBudget(state.scenarioId);
     const n = TRIP_DATA.meta.travelers;
     const usVisaRow = {
-      country: "Estados Unidos (Visa B1/B2)",
+      country: "Estados Unidos (Visa B1/B2 + Gestión)",
       requirement: b.needsUsVisa ? "Obligatoria en esta ruta" : "No requerida en esta ruta",
-      costUsd: b.needsUsVisa ? TRIP_DATA.meta.usVisaFeeUsd : 0,
+      costUsd: b.needsUsVisa ? b.usVisaTotalUsd / n : 0,
       validity: b.needsUsVisa
-        ? "Tarifa MRV oficial $185 USD/adulto (vigencia 10 años, aprovechable en futuros viajes)."
-        : "Al elegir escala en Estambul, Tokio o Dubái (sin Disneyland) ahorran $555 USD de visas EE. UU.",
-      extraForm: "Formulario DS-160 + cita CAS y Embajada/Consulado en México.",
+        ? `MRV oficial $185 USD/p ($555) + gestión $6,000 MXN (~${fmtUsd(b.usVisaMgmtUsd)}) = ${fmtUsd(b.usVisaTotalUsd)} totales (vigencia 10 años).`
+        : "Al elegir escala en Estambul, Tokio o Dubái (sin Disneyland) ahorran ~$856 USD de visas EE. UU. + gestión.",
+      extraForm: "Formulario DS-160 + gestión + cita CAS y Embajada/Consulado en México.",
       portalName: "Portal Oficial Visa EE. UU.",
       portalUrl: "https://ais.usvisa-info.com/es-mx/niv",
       status: b.needsUsVisa ? "required" : "free"

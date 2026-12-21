@@ -8,6 +8,7 @@ const TRIP_DATA = {
     subtitle: "Planificador Familiar · Víctor (58), Aurora (57) y Natalia (25)",
     travelers: 3,
     usVisaFeeUsd: 185, // Tarifa oficial MRV B1/B2 EE. UU. ($185 USD/adulto, vigencia 10 años)
+    usVisaManagementMxn: 6000, // Costo de gestión del trámite de visa EE. UU. ($6,000 MXN total para los 3 ≈ $301 USD)
     defaultExchangeRate: 19.95,
     referenceDate: "21 de diciembre de 2026",
     departureDate: "Viernes 16 de julio de 2027 (noche)",
