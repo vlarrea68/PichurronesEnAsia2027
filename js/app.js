@@ -26,6 +26,15 @@
         itinerary: sc.itinerary
       };
     }
+    if (scenarioId === "six-cities-cnx-end") {
+      return {
+        meta: sc,
+        destinations: sc.destinations,
+        internalFlights: sc.internalFlights,
+        visas: TRIP_DATA.visas,
+        itinerary: sc.itinerary
+      };
+    }
     return {
       meta: sc,
       destinations: TRIP_DATA.destinations,
@@ -71,9 +80,22 @@
     const active = getActiveData();
     const routeCoords = active.destinations.map((d) => d.coords);
 
+    const lineColorMap = {
+      "six-cities": "#38bdf8",
+      "five-cities": "#10b981",
+      "six-cities-ultra": "#f59e0b",
+      "six-cities-cnx-end": "#818cf8"
+    };
+    const pinColorMap = {
+      "six-cities": "#0284c7",
+      "five-cities": "#059669",
+      "six-cities-ultra": "#d97706",
+      "six-cities-cnx-end": "#6366f1"
+    };
+
     // Línea secuencial principal
     L.polyline(routeCoords, {
-      color: state.scenarioId === "five-cities" ? "#10b981" : "#38bdf8",
+      color: lineColorMap[state.scenarioId] || "#38bdf8",
       weight: 3,
       opacity: 0.88,
       dashArray: "8, 8"
@@ -85,7 +107,7 @@
         className: "custom-city-pin",
         html: `<div style="
           width:26px;height:26px;border-radius:50%;
-          background:${state.scenarioId === "five-cities" ? "#059669" : "#0284c7"};color:#fff;font-weight:700;font-size:12px;
+          background:${pinColorMap[state.scenarioId] || "#0284c7"};color:#fff;font-weight:700;font-size:12px;
           display:grid;place-items:center;border:2px solid #e0f2fe;
           box-shadow:0 0 12px rgba(56,189,248,0.75);
         ">${dest.order}</div>`,
@@ -243,6 +265,7 @@
     const bSix = computeBudget("six-cities", baseProtectedFlight);
     const bFive = computeBudget("five-cities", baseProtectedFlight);
     const bUltra = computeBudget("six-cities-ultra", "lax-hack");
+    const bCnx = computeBudget("six-cities-cnx-end", baseProtectedFlight);
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const n = TRIP_DATA.meta.travelers;
@@ -253,6 +276,7 @@
     document.getElementById("tab-five-savings").textContent = fmtUsd(diffFiveUsd);
     document.getElementById("tab-ultra-total").textContent = fmtUsd(bUltra.grandTotalUsd);
     document.getElementById("tab-ultra-savings").textContent = fmtUsd(diffUltraUsd);
+    document.getElementById("tab-cnx-total").textContent = fmtUsd(bCnx.grandTotalUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -384,18 +408,19 @@
         </tr>
       `;
 
-    // Comparativa Directa Escenario A vs B vs C
+    // Comparativa Directa de los 4 Escenarios (A vs B vs C vs D)
     const extraDest = TRIP_DATA.scenarios["five-cities"].extraDestSavingsUsd;
     const cmpBox = document.getElementById("scenario-compare-box");
     if (cmpBox) {
-      const reasonsList =
-        state.scenarioId === "six-cities-ultra"
-          ? TRIP_DATA.scenarios["six-cities-ultra"].howItWorks
-          : TRIP_DATA.scenarios["five-cities"].whyThisCut;
-      const cmpSubtitle =
-        state.scenarioId === "six-cities-ultra"
-          ? "Cómo funciona el Escenario C (Posicionamiento vía LAX · 6 Destinos)"
-          : "Comparativa de los 3 Escenarios (Ahorro en Vuelos vs. Quitar 1 Destino)";
+      let reasonsList = TRIP_DATA.scenarios["five-cities"].whyThisCut;
+      let cmpSubtitle = "Comparativa de los 4 Escenarios (Ahorro, Ritmo y Orden de Cierre)";
+      if (state.scenarioId === "six-cities-ultra") {
+        reasonsList = TRIP_DATA.scenarios["six-cities-ultra"].howItWorks;
+        cmpSubtitle = "Cómo funciona el Escenario C (Posicionamiento vía LAX · 6 Destinos)";
+      } else if (state.scenarioId === "six-cities-cnx-end") {
+        reasonsList = TRIP_DATA.scenarios["six-cities-cnx-end"].highlightsNote;
+        cmpSubtitle = "Ventajas del Escenario D (Cierre en Chiang Mai después de Phuket)";
+      }
 
       cmpBox.innerHTML = `
         <div class="compare-head">
@@ -404,19 +429,24 @@
         </div>
         <div class="compare-grid">
           <div class="compare-metric">
-            <div class="label">Escenario A · 6 Destinos (Boleto Único)</div>
+            <div class="label">Escenario A · 6 Destinos (Original)</div>
             <div class="val mono">${fmtUsd(bSix.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · Conexión protegida</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · Salida por KUL</div>
           </div>
           <div class="compare-metric">
             <div class="label">Escenario B · 5 Destinos (Sin Camboya)</div>
             <div class="val mono" style="color:var(--accent-emerald);">${fmtUsd(bFive.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · -${fmtUsd(diffFiveUsd)} base (+$${extraDest} Angkor)</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · -${fmtUsd(diffFiveUsd)} (+$${extraDest} Angkor)</div>
           </div>
           <div class="compare-metric" style="border-color: rgba(245, 158, 11, 0.45);">
-            <div class="label">Escenario C · 6 Destinos (Vuelo vía LAX)</div>
+            <div class="label">Escenario C · 6 Destinos (Vuelo LAX)</div>
             <div class="val mono" style="color:var(--accent-amber);">${fmtUsd(bUltra.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bUltra.grandTotalUsd)} · Ahorra ${fmtUsd(diffUltraUsd)} (Self-transfer LAX)</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bUltra.grandTotalUsd)} · Ahorra ${fmtUsd(diffUltraUsd)}</div>
+          </div>
+          <div class="compare-metric" style="border-color: rgba(129, 140, 248, 0.45);">
+            <div class="label">Escenario D · 6 Destinos (Final CNX)</div>
+            <div class="val mono" style="color:var(--accent-indigo);">${fmtUsd(bCnx.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bCnx.grandTotalUsd)} · Chiang Mai post-playa</div>
           </div>
         </div>
         <ul class="compare-reasons">

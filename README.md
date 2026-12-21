@@ -13,7 +13,8 @@ Proyecto integral de planificación logística y financiera para el viaje famili
   - **Escenario A (6 Destinos · 4 Países · 5 vuelos internos):** **\$6,710 USD** (~**\$133,865 MXN**) · **\$2,237 USD/persona**
   - **Escenario B (5 Destinos · Sin Camboya · 4 vuelos internos):** **\$6,201 USD** (~**\$123,710 MXN**) · **\$2,067 USD/persona** → **ahorra \$509 USD en presupuesto base + ~\$316 USD en entradas/traslados de Angkor (~\$825 USD totales)**.
   - **Escenario C (6 Destinos · Vuelo Ultra-Económico vía LAX):** **\$6,020 USD** (~**\$120,099 MXN**) · **\$2,007 USD/persona** → **conserva los 6 destinos y ahorra \$690 USD (~\$13,766 MXN)** combinando posicionamiento `MEX↔LAX` (Volaris/Viva) + transpacífico desde LAX (Philippine Airlines / Air China / XiamenAir).
-  - *En el dashboard web puedes alternar entre Escenario A, B y C con un solo clic para actualizar mapa, presupuesto, vuelos, hoteles e itinerario.*
+  - **Escenario D (6 Destinos · Final en Chiang Mai tras la Playa):** **\$6,695 USD** (~**\$133,565 MXN**) · **\$2,232 USD/persona** → `SGN → SAI → KUL → BKK → HKT (Playa) → CNX (Cierre)`, manteniendo 1 sola entrada a Tailandia y salida internacional desde Chiang Mai (`EVA Air` / `Korean Air`).
+  - *En el dashboard web puedes alternar entre Escenario A, B, C y D con un solo clic para actualizar mapa, presupuesto, vuelos, hoteles e itinerario.*
 
 ---
 

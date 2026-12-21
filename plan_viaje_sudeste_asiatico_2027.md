@@ -179,7 +179,24 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 | **Escenario A** (Boleto Único) | 6 / 4 | \$3,840 | \$1,392 (5) | \$1,175 | \$303 | **\$6,710 USD** (~\$133,865 MXN) | \$2,237 USD |
 | **Escenario B** (Sin Camboya) | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$195 | **\$6,201 USD** (~\$123,710 MXN) | \$2,067 USD |
 | **Escenario C** (6 Dest. vía LAX) | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$303 | **\$6,020 USD** (~\$120,099 MXN) | **\$2,007 USD** |
+| **Escenario D** (6 Dest. Final CNX) | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$303 | **\$6,695 USD** (~\$133,565 MXN) | \$2,232 USD |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
+
+---
+
+## 10. Escenario D (4ª Opción): 6 Destinos con Cierre en Chiang Mai (Después de la Playa)
+
+Basado en el **Escenario A** (6 destinos, 19 noches, boleto único protegido), pero reorganizado para **terminar en Chiang Mai justo después de la playa de Phuket**, conservando **1 sola entrada a Tailandia** (ahorro de \$480 USD en e-Visas):
+
+- **Ruta secuencial:** `CDMX (MEX) → Ho Chi Minh (3n) → Siem Reap (3n) → Kuala Lumpur (3n) → Bangkok (4n) → Phuket (3n, Playa) → Chiang Mai (3n, Cierre) → CDMX (MEX)`
+- **Vuelos internos (5 tramos directos c/20 kg = \$1,377 USD total, -\$15 USD vs. Escenario A):**
+  1. `SGN → SAI` (\$115/p)
+  2. `SAI → KUL` (AirAsia directo 2h 10m · \$75 + \$22 = \$97/p)
+  3. `KUL → DMK` (AirAsia directo 2h 15m · \$75 + \$22 = \$97/p · *Entrada única a Tailandia*)
+  4. `DMK → HKT` (Thai AirAsia / VietJet directo 1h 25m · \$45 + \$20 = \$65/p)
+  5. `HKT → CNX` (Thai AirAsia / VietJet directo 2h 05m · \$65 + \$20 = \$85/p · *Directo de la playa a Chiang Mai*)
+- **Regreso internacional desde Chiang Mai (`CNX`):** Conexión directa internacional con **EVA Air (vía Taipéi `TPE`)** o **Korean Air (vía Seúl `ICN`)** hacia LAX/MEX, o vía Bangkok (`BKK`) en código compartido Star Alliance (puede variar ±\$40–\$60 USD/persona según fecha).
+
 
 
