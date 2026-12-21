@@ -23,7 +23,7 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 | **Escenario E** *(+Disneyland LAX)* | 6 Destinos + 1 día Disneyland | \$856 | **\$7,693 USD** (~\$153,475 MXN) | \$2,564 USD |
 | **Escenario F** *(Meta ≤\$6,500 · Sin EE. UU.)* | 5 Destinos + Turkish Estambul gratis | **\$0** | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 | **Escenario G** *(6 Dest. Sin EE. UU. · Compras)* | 6 Destinos + Turkish + 2×20kg desde Tailandia | **\$0** | **\$6,689 USD** (~\$133,446 MXN) | **\$2,230 USD** |
-| **Escenario H** *(Propuesta de Autor Antigravity ✨)* | BKK + Chiang Mai (6n) + Koh Samui + Singapur · 1 Visa | **\$0** | **\$7,139 USD** (~\$142,423 MXN) | **\$2,380 USD** |
+| **Escenario H** *(Propuesta de Autor Antigravity ✨)* | BKK → Koh Samui (mar) → Chiang Mai (tatuaje) → Singapur · 1 Visa | **\$0** | **\$7,409 USD** (~\$147,810 MXN) | **\$2,470 USD** |
 
 ---
 

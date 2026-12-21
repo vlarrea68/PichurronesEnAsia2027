@@ -1902,16 +1902,16 @@ const TRIP_DATA = {
       id: "antigravity-signature",
       shortLabel: "Escenario H · Propuesta de Autor Antigravity ✨",
       badge: "✨ Diseño de Autor · 4 Joyas · Ritmo Familiar (58, 57 y 25) · Sin Visa EE. UU.",
-      headline: "CDMX → [Estambul Gratis] → Bangkok (4n) → Chiang Mai (6n) → Koh Samui (5n · Sol Seco) → Singapur (4n) → CDMX",
-      summary: "Mi propuesta personal pensada para las edades de los tres y el clima real de julio–agosto: solo 3 vuelos internos (cero fatiga de aeropuertos), 1 SOLA visa en todo el viaje ($120 USD Tailandia · Singapur y Turquía gratis · $0 EE. UU.), 6 noches inolvidables en Chiang Mai, playa con sol garantizado en Koh Samui y cierre futurista en Singapur + Jewel Changi.",
+      headline: "CDMX → [Estambul Gratis] → Bangkok (4n) → Koh Samui (5n · Mar Primero) → Chiang Mai (6n · Tatuaje Seguro) → Singapur (4n) → CDMX",
+      summary: "Mi propuesta personal pensada para las edades de los tres, el clima real de julio–agosto y el tatuaje de Natalia: primero disfrutan el mar seco de Koh Samui, después vuelan a Chiang Mai (6 noches) para tatuarse sin riesgo de infección marina, y cierran en Singapur (ciudad limpia y climatizada). Solo 3 vuelos internos y 1 SOLA visa en todo el viaje ($120 USD · $0 EE. UU.).",
       citiesCount: "4 Joyas · 2 Países (+Estambul)",
       flightsSub: "Turkish vía IST + solo 3 vuelos internos",
       extraDestSavingsUsd: 0,
       signatureNotes: [
+        "Orden pensado para el tatuaje de Natalia: primero 5 noches de mar turquesa en Koh Samui (temporada seca en julio–agosto), DESPUÉS 6 noches en Chiang Mai para tatuarse sin riesgo de infección en agua de mar, y cierre limpio/climatizado en Singapur.",
         "1 SOLA VISA en todo el viaje ($120 USD total = $40 × 3 Tailandia). Singapur es libre de visa para mexicanos, Turquía e-Visa es GRATIS ($0) y NO requiere visa de EE. UU. (ahorra $856 USD).",
-        "Playa con clima SECO y mar calmo en julio–agosto: cambiamos Phuket (monzón) por Koh Samui en el Golfo de Tailandia, donde el verano es soleado y perfecto para navegar al Parque Marino Ang Thong.",
-        "Chiang Mai como corazón del viaje (6 noches): tiempo real para Santuario Ético de Elefantes, Clase de Cocina Orgánica en granja, excursión al Templo Blanco (Chiang Rai), Doi Suthep en funicular, Jazz en vivo y spa sin correr.",
-        "Solo 3 vuelos internos en 19 noches (en vez de 5) + cierre en Singapur (limpio, seguro, climatizado, comida Michelin por $4 USD y la cascada interior de Jewel Changi antes de abordar el regreso directo)."
+        "Chiang Mai como corazón del viaje (6 noches): Santuario Ético de Elefantes, Clase de Cocina Orgánica en granja, Templo Blanco (Chiang Rai), Doi Suthep en funicular, Jazz en vivo y estudio de tatuaje de confianza.",
+        "Solo 3 vuelos internos en 19 noches (incluye 2 accesos gratis a salas VIP boutique de Bangkok Airways) + cierre en Jewel Changi Singapur."
       ],
       showcaseCards: [
         {
@@ -1931,31 +1931,15 @@ const TRIP_DATA = {
           ]
         },
         {
-          city: "2. Chiang Mai · El Corazón del Viaje",
-          nights: "6 Noches (22–28 jul)",
-          image: "assets/h-chiangmai.jpg",
-          tagline: "Montañas verdes, elefantes éticos, cocina en granja orgánica y Templo Blanco",
-          forAges: "El favorito intergeneracional: cultura y tranquilidad para Víctor y Aurora + cafés artesanales, mercados nocturnos y naturaleza vibrante para Natalia.",
-          experiences: [
-            "Santuario Ético de Elefantes (Elephant Nature Park — observación respetuosa sin montar).",
-            "Clase de cocina tailandesa en granja orgánica rodeada de montañas (Thai Farm Cooking School).",
-            "Día al espectacular Templo Blanco (Wat Rong Khun) y Templo Azul en Chiang Rai + Doi Suthep en funicular."
-          ],
-          videos: [
-            { label: "▶ Ver video 4K: Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=Chiang+Mai+Thailand+4K+travel+guide+Doi+Suthep+Elephant+Nature+Park" },
-            { label: "▶ Ver video 4K: Templo Blanco Chiang Rai", url: "https://www.youtube.com/results?search_query=Wat+Rong+Khun+White+Temple+Chiang+Rai+4K" }
-          ]
-        },
-        {
-          city: "3. Koh Samui · Playa Seca y Mar Turquesa",
-          nights: "5 Noches (28 jul – 2 ago)",
+          city: "2. Koh Samui · Playa Seca (Primero el Mar)",
+          nights: "5 Noches (22–27 jul)",
           image: "assets/h-kohsamui.jpg",
           tagline: "Sol de verano garantizado en el Golfo de Tailandia + Parque Marino Ang Thong",
-          forAges: "Mientras Phuket tiene monzón, Koh Samui brilla con mar calmo; Fisherman's Village (Bophut) ofrece cenas frente al mar y ambiente familiar elegante.",
+          forAges: "Disfrutan mar calmo, snorkel y alberca ANTES del tatuaje de Natalia. Fisherman's Village (Bophut) ofrece cenas frente al mar en ambiente familiar elegante.",
           experiences: [
             "Excursión en barco cómodo al Parque Nacional Marino Ang Thong (42 islas y laguna esmeralda).",
             "Atardeceres y cenas frente al mar en el malecón peatonal de Fisherman's Village.",
-            "Vuelo directo con Bangkok Airways (incluye sala VIP boutique con snacks gratis en el aeropuerto)."
+            "Vuelos directos con Bangkok Airways (incluye 20 kg y sala VIP boutique con snacks gratis)."
           ],
           videos: [
             { label: "▶ Ver video 4K: Koh Samui y Fisherman's Village", url: "https://www.youtube.com/results?search_query=Koh+Samui+Thailand+Fishermans+Village+Bophut+4K+travel" },
@@ -1963,11 +1947,27 @@ const TRIP_DATA = {
           ]
         },
         {
+          city: "3. Chiang Mai · Corazón del Viaje y Tatuaje",
+          nights: "6 Noches (27 jul – 2 ago)",
+          image: "assets/h-chiangmai.jpg",
+          tagline: "Montañas verdes, elefantes éticos, cocina orgánica y tatuaje sin riesgo marino",
+          forAges: "Después de la playa: cultura, naturaleza y el tatuaje de Natalia en Chiang Mai con cero exposición al mar + cafés, mercados nocturnos y spa.",
+          experiences: [
+            "Santuario Ético de Elefantes (Elephant Nature Park) y Clase de cocina en granja orgánica.",
+            "Día al espectacular Templo Blanco (Wat Rong Khun) en Chiang Rai + Doi Suthep en funicular.",
+            "Tatuaje de Natalia hacia el cierre de Chiang Mai (ambiente limpio y sin playa después)."
+          ],
+          videos: [
+            { label: "▶ Ver video 4K: Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=Chiang+Mai+Thailand+4K+travel+guide+Doi+Suthep+Elephant+Nature+Park" },
+            { label: "▶ Ver video 4K: Templo Blanco Chiang Rai", url: "https://www.youtube.com/results?search_query=Wat+Rong+Khun+White+Temple+Chiang+Rai+4K" }
+          ]
+        },
+        {
           city: "4. Singapur · Cierre Futurista y Jardines de Luz",
           nights: "4 Noches (2–6 ago)",
           image: "assets/h-singapore.jpg",
           tagline: "Gardens by the Bay, gastronomía Michelin accesible y Jewel Changi",
-          forAges: "La ciudad más segura, limpia y fácil de caminar de Asia: maravilla futurista para Natalia y máxima comodidad (metro impecable y A/C) para Víctor y Aurora.",
+          forAges: "Ciudad ultra limpia, sombreada y climatizada: entorno perfecto para cuidar el tatuaje recién hecho mientras disfrutan maravillas futuristas.",
           experiences: [
             "Gardens by the Bay (Cloud Forest + espectáculo gratuito de luces Garden Rhapsody bajo los Supertrees).",
             "Marina Bay Sands, show nocturno Spectra y cena en Hawker Centres con estrella Michelin ($4–$6 USD).",
@@ -1983,41 +1983,41 @@ const TRIP_DATA = {
         {
           id: "h-leg-1",
           order: 1,
-          from: "Bangkok (DMK/BKK)",
-          to: "Chiang Mai (CNX)",
+          from: "Bangkok (BKK)",
+          to: "Koh Samui (USM)",
           date: "Jue 22 jul 2027",
-          airlines: "Thai AirAsia / Thai VietJet Air",
-          duration: "1h 15m (Directo)",
-          suggestedTime: "09:30 – 10:45",
-          basePriceUsd: 45,
-          baggage20kgUsd: 20,
-          notes: "Vuelo doméstico matutino muy frecuente y cómodo."
+          airlines: "Bangkok Airways (Full-Service)",
+          duration: "1h 05m (Directo)",
+          suggestedTime: "10:00 – 11:05",
+          basePriceUsd: 175,
+          baggage20kgUsd: 0,
+          notes: "Primero la playa (antes del tatuaje). Incluye 20 kg, comida a bordo y sala VIP boutique gratis."
         },
         {
           id: "h-leg-2",
           order: 2,
-          from: "Chiang Mai (CNX)",
-          to: "Koh Samui (USM)",
-          date: "Mié 28 jul 2027",
+          from: "Koh Samui (USM)",
+          to: "Chiang Mai (CNX)",
+          date: "Mar 27 jul 2027",
           airlines: "Bangkok Airways (Full-Service)",
           duration: "1h 45m (Directo)",
-          suggestedTime: "10:55 – 12:40",
+          suggestedTime: "11:15 – 13:00",
           basePriceUsd: 198,
           baggage20kgUsd: 0,
-          notes: "Incluye 20 kg documentados, comida a bordo y acceso GRATIS a la sala VIP boutique de Bangkok Airways."
+          notes: "Directo del mar a Chiang Mai (para el tatuaje seguro de Natalia). Incluye 20 kg y sala VIP gratis."
         },
         {
           id: "h-leg-3",
           order: 3,
-          from: "Koh Samui (USM)",
+          from: "Chiang Mai (CNX)",
           to: "Singapur (SIN)",
           date: "Lun 2 ago 2027",
           airlines: "Scoot (Grupo Singapore Airlines)",
-          duration: "1h 55m (Directo)",
-          suggestedTime: "11:20 – 14:15 (+1h huso)",
-          basePriceUsd: 145,
+          duration: "3h 05m (Directo)",
+          suggestedTime: "11:45 – 15:50 (+1h huso)",
+          basePriceUsd: 125,
           baggage20kgUsd: 25,
-          notes: "Vuelo directo a Changi (SIN). Singapur es libre de visa para mexicanos (solo llenar SG Arrival Card gratis)."
+          notes: "Vuelo directo a Changi (SIN). Singapur es libre de visa para mexicanos (solo SG Arrival Card gratis)."
         }
       ],
       destinations: [
@@ -2047,39 +2047,15 @@ const TRIP_DATA = {
         },
         {
           order: 2,
-          id: "cnx",
-          city: "Chiang Mai (Corazón del Viaje)",
-          country: "Tailandia",
-          airport: "CNX",
-          dates: "22 – 28 jul 2027",
-          nights: 6,
-          coords: [18.7883, 98.9853],
-          hotelCoords: [18.7877, 98.9931],
-          weatherNote: "6 noches de inmersión cultural y naturaleza fresca sin prisas (23–31 °C).",
-          highlights: ["Santuario Ético de Elefantes", "Clase de Cocina en Granja Orgánica", "Templo Blanco (Chiang Rai)", "Doi Suthep en funicular + Jazz en vivo"],
-          hotel: {
-            name: "POR Thapae Gate",
-            zone: "Ciudad Antigua (a pasos de Tha Phae Gate y Sunday Walking Street)",
-            rating: 9.2,
-            platform: "Booking.com",
-            triplePriceNightUsd: 70,
-            doublePlusSingleNightUsd: 112,
-            roomConfig: "1 Habitación Triple con alberca, café, agua y snacks todo el día",
-            alternative: "Nine Hotel Chiangmai (~8.6/10, ~$58 USD/noche)",
-            url: "https://www.booking.com/searchresults.html?ss=POR+Thapae+Gate+Chiang+Mai"
-          }
-        },
-        {
-          order: 3,
           id: "usm",
-          city: "Koh Samui (Playa Seca de Verano)",
+          city: "Koh Samui (Playa Seca Primero)",
           country: "Tailandia",
           airport: "USM",
-          dates: "28 jul – 2 ago 2027",
+          dates: "22 – 27 jul 2027",
           nights: 5,
           coords: [9.5120, 100.0136],
           hotelCoords: [9.5597, 100.0315],
-          weatherNote: "Temporada seca y sol radiante en el Golfo de Tailandia durante julio–agosto.",
+          weatherNote: "Temporada seca y sol radiante en julio–agosto; playa disfrutada ANTES del tatuaje.",
           highlights: ["Parque Nacional Marino Ang Thong", "Fisherman's Village (Bophut)", "Playa de mar calmo", "Big Buddha y spa frente al mar"],
           hotel: {
             name: "Maya Resort Samui",
@@ -2094,6 +2070,30 @@ const TRIP_DATA = {
           }
         },
         {
+          order: 3,
+          id: "cnx",
+          city: "Chiang Mai (Post-Mar y Tatuaje)",
+          country: "Tailandia",
+          airport: "CNX",
+          dates: "27 jul – 2 ago 2027",
+          nights: 6,
+          coords: [18.7883, 98.9853],
+          hotelCoords: [18.7877, 98.9931],
+          weatherNote: "6 noches frescas después de la playa (cero riesgo de infección marina para el tatuaje).",
+          highlights: ["Santuario Ético de Elefantes", "Clase de Cocina en Granja Orgánica", "Templo Blanco (Chiang Rai)", "Tatuaje de Natalia + Jazz en vivo"],
+          hotel: {
+            name: "POR Thapae Gate",
+            zone: "Ciudad Antigua (a pasos de Tha Phae Gate y Sunday Walking Street)",
+            rating: 9.2,
+            platform: "Booking.com",
+            triplePriceNightUsd: 70,
+            doublePlusSingleNightUsd: 112,
+            roomConfig: "1 Habitación Triple con alberca, café, agua y snacks todo el día",
+            alternative: "Nine Hotel Chiangmai (~8.6/10, ~$58 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=POR+Thapae+Gate+Chiang+Mai"
+          }
+        },
+        {
           order: 4,
           id: "sin",
           city: "Singapur (Cierre Futurista)",
@@ -2103,7 +2103,7 @@ const TRIP_DATA = {
           nights: 4,
           coords: [1.3521, 103.8198],
           hotelCoords: [1.2838, 103.8443],
-          weatherNote: "Ciudad jardín impecable, segura y con aire acondicionado; libre de visa.",
+          weatherNote: "Ciudad jardín limpia y climatizada; ideal para cuidar el tatuaje recién hecho.",
           highlights: ["Gardens by the Bay (Cloud Forest & Supertrees)", "Marina Bay Sands & show Spectra", "Hawker Centres Michelin ($4 USD)", "Jewel Changi Rain Vortex"],
           hotel: {
             name: "Hotel 1900 Chinatown",
@@ -2157,18 +2157,18 @@ const TRIP_DATA = {
         { day: 4, date: "Lun 19 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Gran Palacio, Wat Pho y Crucero Nocturno frente a Wat Arun", transport: "BTS + barco Chao Phraya Express", details: "Mañana histórica con ritmo pausado; por la noche, crucero con cena tailandesa navegando frente a Wat Arun iluminado en oro." },
         { day: 5, date: "Mar 20 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Excursión cómoda a Ayutthaya", transport: "Van privada con A/C (~1h 15m)", details: "Ruinas Patrimonio UNESCO de la antigua capital siamesa; regreso a media tarde para masaje tailandés." },
         { day: 6, date: "Mié 21 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Casa de Jim Thompson, compras e ICONSIAM", transport: "BTS / ferry por el río", details: "Jardines y arquitectura tradicional en Casa de Jim Thompson; tarde climatizada en el mercado flotante interior de ICONSIAM." },
-        { day: 7, date: "Jue 22 jul 2027", cityId: "cnx", location: "Bangkok → Chiang Mai (Tailandia)", title: "Vuelo al norte y bienvenida a Chiang Mai", transport: "Vuelo DMK → CNX (09:30–10:45, 1h 15m) + Grab (15 min)", details: "Check-in en POR Thapae Gate (6 noches). Paseo por templos Wat Chedi Luang y Wat Phra Singh + cena de Khao Soi." },
-        { day: 8, date: "Vie 23 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Templo Doi Suthep en funicular y cafés de Nimman", transport: "Auto privado con A/C (~40 min)", details: "Subida cómoda en elevador/funicular al templo dorado en la montaña. Tarde de cafés de especialidad y diseño local en Nimman." },
-        { day: 9, date: "Sáb 24 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Santuario Ético de Elefantes (Elephant Nature Park)", transport: "Traslado incluido en van con A/C", details: "Experiencia inolvidable caminando y alimentando elefantes rescatados en un valle verde (sin montar). Noche: Saturday Walking Street." },
-        { day: 10, date: "Dom 25 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Clase de Cocina en Granja Orgánica y Sunday Walking Street", transport: "Traslado incluido por Thai Farm Cooking School", details: "Visita a mercado local + clase práctica cocinando 5 platillos tailandeses entre huertos. Noche mágica en el mercado dominical de Tha Phae." },
-        { day: 11, date: "Lun 26 jul 2027", cityId: "cnx", location: "Chiang Mai → Chiang Rai (Día completo)", title: "Templo Blanco (Wat Rong Khun) y Templo Azul", transport: "Van privada cómoda con A/C para los 3", details: "Excursión escénica al icónico Templo Blanco de Chiang Rai y al Templo Azul, regresando por la tarde-noche a Chiang Mai." },
-        { day: 12, date: "Mar 27 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Día de spa, artesanías y noche de Jazz en vivo", transport: "Caminata / Grab local", details: "Día libre a ritmo propio: masaje tradicional, compras artesanales y despedida musical en el mítico North Gate Jazz Co-Op." },
-        { day: 13, date: "Mié 28 jul 2027", cityId: "usm", location: "Chiang Mai → Koh Samui (Playa Seca)", title: "Vuelo directo Boutique a Koh Samui", transport: "Bangkok Airways CNX → USM (10:55–12:40, 1h 45m · incluye sala VIP)", details: "Check-in en Maya Resort Samui (5 noches) en Fisherman's Village, Bophut. Primer atardecer y cena con pies en la arena." },
-        { day: 14, date: "Jue 29 jul 2027", cityId: "usm", location: "Koh Samui (Tailandia)", title: "Playa tranquila, Big Buddha y miradores", transport: "Auto privado / taxi local", details: "Mañana de mar turquesa calmo; por la tarde visita al Templo del Gran Buda y Wat Plai Laem." },
-        { day: 15, date: "Vie 30 jul 2027", cityId: "usm", location: "Koh Samui → Parque Marino Ang Thong", title: "Excursión al Parque Nacional Marino Ang Thong", transport: "Barco turístico grande y estable (ideal para 57–58 años)", details: "Navegación entre 42 islas esmeralda, mirador de la laguna interior Emerald Lake y snorkel opcional en aguas calmas." },
-        { day: 16, date: "Sáb 31 jul 2027", cityId: "usm", location: "Koh Samui (Tailandia)", title: "Día de descanso total en playa y spa tropical", transport: "Descanso en Bophut / Choeng Mon Beach", details: "Día sin despertador para disfrutar la playa seca de verano, alberca y masaje frente al mar." },
-        { day: 17, date: "Dom 1 ago 2027", cityId: "usm", location: "Koh Samui (Tailandia)", title: "Último día de isla y cena de despedida en Fisherman's Village", transport: "Caminata por el malecón peatonal", details: "Compras ligeras de playa y última cena frente al Golfo de Tailandia." },
-        { day: 18, date: "Lun 2 ago 2027", cityId: "sin", location: "Koh Samui → Singapur", title: "Vuelo directo a Singapur (Libre de Visa)", transport: "Scoot USM → SIN (11:20–14:15, 1h 55m) + MRT/taxi a Chinatown", details: "Entrada biométrica ultrarrápida con SG Arrival Card. Check-in en Hotel 1900 Chinatown (4 noches). Cena Michelin económica en Maxwell Food Centre." },
+        { day: 7, date: "Jue 22 jul 2027", cityId: "usm", location: "Bangkok → Koh Samui (Playa Seca Primero)", title: "Vuelo directo Boutique a Koh Samui", transport: "Bangkok Airways BKK → USM (10:00–11:05, 1h 05m · incluye sala VIP)", details: "Check-in en Maya Resort Samui (5 noches) en Fisherman's Village, Bophut. Primer atardecer y cena con pies en la arena." },
+        { day: 8, date: "Vie 23 jul 2027", cityId: "usm", location: "Koh Samui (Tailandia)", title: "Playa tranquila, Big Buddha y miradores", transport: "Auto privado / taxi local", details: "Mañana de mar turquesa calmo; por la tarde visita al Templo del Gran Buda y Wat Plai Laem." },
+        { day: 9, date: "Sáb 24 jul 2027", cityId: "usm", location: "Koh Samui → Parque Marino Ang Thong", title: "Excursión al Parque Nacional Marino Ang Thong", transport: "Barco turístico grande y estable (ideal para 57–58 años)", details: "Navegación entre 42 islas esmeralda, mirador Emerald Lake y snorkel en aguas calmas (todo ANTES del tatuaje de Natalia)." },
+        { day: 10, date: "Dom 25 jul 2027", cityId: "usm", location: "Koh Samui (Tailandia)", title: "Día de descanso total en playa y spa tropical", transport: "Descanso en Bophut / Choeng Mon Beach", details: "Día sin despertador para disfrutar la playa seca de verano, alberca y masaje frente al mar." },
+        { day: 11, date: "Lun 26 jul 2027", cityId: "usm", location: "Koh Samui (Tailandia)", title: "Último día de mar y cena en Fisherman's Village", transport: "Caminata por el malecón peatonal", details: "Último chapuzón en el Golfo de Tailandia y cena de despedida frente a la playa." },
+        { day: 12, date: "Mar 27 jul 2027", cityId: "cnx", location: "Koh Samui → Chiang Mai (Post-Mar)", title: "Vuelo directo al norte y bienvenida a Chiang Mai", transport: "Bangkok Airways USM → CNX (11:15–13:00, 1h 45m · incluye sala VIP)", details: "Check-in en POR Thapae Gate (6 noches). Paseo por Wat Chedi Luang, Wat Phra Singh y cena de Khao Soi." },
+        { day: 13, date: "Mié 28 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Templo Doi Suthep en funicular y cafés de Nimman", transport: "Auto privado con A/C (~40 min)", details: "Subida cómoda en elevador/funicular al templo dorado. Tarde de cafés de especialidad y diseño local en Nimman." },
+        { day: 14, date: "Jue 29 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Santuario Ético de Elefantes (Elephant Nature Park)", transport: "Traslado incluido en van con A/C", details: "Experiencia inolvidable caminando y alimentando elefantes rescatados en un valle verde (sin montar)." },
+        { day: 15, date: "Vie 30 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Clase de Cocina en Granja Orgánica y noche de Jazz", transport: "Traslado incluido por Thai Farm Cooking School", details: "Mercado local + clase cocinando 5 platillos entre huertos. Noche musical en North Gate Jazz Co-Op." },
+        { day: 16, date: "Sáb 31 jul 2027", cityId: "cnx", location: "Chiang Mai → Chiang Rai (Día completo)", title: "Templo Blanco (Wat Rong Khun) y Templo Azul", transport: "Van privada cómoda con A/C para los 3", details: "Excursión escénica al icónico Templo Blanco de Chiang Rai y al Templo Azul. Noche: Saturday Walking Street." },
+        { day: 17, date: "Dom 1 ago 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Cita de tatuaje de Natalia + Sunday Walking Street", transport: "Caminata / Grab local", details: "Día ideal para el tatuaje de Natalia (ya sin mar ni albercas pendientes!) + spa y cierre en el mercado dominical de Tha Phae." },
+        { day: 18, date: "Lun 2 ago 2027", cityId: "sin", location: "Chiang Mai → Singapur", title: "Vuelo directo a Singapur (Libre de Visa)", transport: "Scoot CNX → SIN (11:45–15:50, 3h 05m) + MRT/taxi a Chinatown", details: "Entrada biométrica ultrarrápida con SG Arrival Card. Check-in en Hotel 1900 Chinatown (4 noches). Cena Michelin económica en Maxwell Food Centre." },
         { day: 19, date: "Mar 3 ago 2027", cityId: "sin", location: "Singapur", title: "Gardens by the Bay, Cloud Forest y Show Garden Rhapsody", transport: "MRT climatizado (~10 min)", details: "Recorrido por los domos climatizados Flower Dome y Cloud Forest; al anochecer, el espectáculo gratuito de luces y música bajo los Supertrees." },
         { day: 20, date: "Mié 4 ago 2027", cityId: "sin", location: "Singapur", title: "Barrios culturales (Kampong Glam, Little India) y Marina Bay", transport: "MRT / caminata sombreada", details: "Mezquita del Sultán y Haji Lane por la mañana; atardecer en Merlion Park y show nocturno de agua y luz Spectra frente a Marina Bay Sands." },
         { day: 21, date: "Jue 5 ago 2027", cityId: "sin", location: "Singapur", title: "Jardín Botánico (Orquídeas UNESCO) y compras finales", transport: "MRT directo a Botanic Gardens", details: "Paseo matutino por el Jardín Nacional de Orquídeas y tarde libre en Orchard Road / Chinatown." },
