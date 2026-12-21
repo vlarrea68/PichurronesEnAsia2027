@@ -9,13 +9,13 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 - **Ruta Open-Jaw (sin retrocesos):** `CDMX (MEX) → Ciudad Ho Chi Minh (SGN) → Siem Reap (SAI) → Bangkok (BKK/DMK) → Chiang Mai (CNX) → Phuket (HKT) → Kuala Lumpur (KUL) → CDMX (MEX)`
 - **Duración:** 19 noches efectivas en destino (18 jul – 6 ago 2027 · 22 días totales).
 - **Distribución de noches:** Ho Chi Minh (3) · Siem Reap (3) · Bangkok (4) · Chiang Mai (3) · Phuket (3) · Kuala Lumpur (3).
-- **Presupuesto Base Más Económico** *(ref. 21 dic 2026 · `1 USD = 19.95 MXN`)*:
-  - **Escenario A (6 Destinos · 4 Países · 5 vuelos internos):** **\$6,710 USD** (~**\$133,865 MXN**) · **\$2,237 USD/persona**
-  - **Escenario B (5 Destinos · Sin Camboya · 4 vuelos internos):** **\$6,201 USD** (~**\$123,710 MXN**) · **\$2,067 USD/persona** → **ahorra \$509 USD en presupuesto base + ~\$316 USD en entradas/traslados de Angkor (~\$825 USD totales)**.
-  - **Escenario C (6 Destinos · Vuelo Ultra-Económico vía LAX):** **\$6,020 USD** (~**\$120,099 MXN**) · **\$2,007 USD/persona** → **conserva los 6 destinos y ahorra \$690 USD (~\$13,766 MXN)** combinando posicionamiento `MEX↔LAX` (Volaris/Viva) + transpacífico desde LAX (Philippine Airlines / Air China / XiamenAir).
-  - **Escenario D (6 Destinos · Final en Chiang Mai tras la Playa):** **\$6,695 USD** (~**\$133,565 MXN**) · **\$2,232 USD/persona** → `SGN → SAI → KUL → BKK → HKT (Playa) → CNX (Cierre)`, manteniendo 1 sola entrada a Tailandia y salida internacional desde Chiang Mai (`EVA Air` / `Korean Air`).
-  - **Escenario E (6 Destinos + 1 Día en Disneyland California vía LAX · Modo Económico):** **\$6,837 USD** (~**\$136,398 MXN**) · **\$2,279 USD/persona** → Aprovecha el vuelo posicionado económico vía LAX (\$3,150 USD) + 1 noche en Anaheim + 3 boletos Tier 5 + traslados LAX↔Anaheim, ajustando Bangkok a 3 noches (¡solo **+\$127 USD** más que el Escenario A sin Disney!).
-  - *En el dashboard web puedes alternar entre los 5 escenarios (A, B, C, D y E) con un solo clic para actualizar mapa, presupuesto, vuelos, hoteles e itinerario.*
+- **Presupuesto Base Más Económico** *(ref. 21 dic 2026 · `1 USD = 19.95 MXN` · **incluye Visa EE. UU. \$185/p = \$555 USD** en las rutas que la requieren)*:
+  - **Escenario A (6 Destinos · vía EE. UU.):** **\$7,265 USD** (~\$144,937 MXN) · *Si cambian a Turkish Airlines vía Estambul (sin visa EE. UU.), baja a **\$7,010 USD**!*
+  - **Escenario B (5 Destinos · Sin Camboya · vía EE. UU.):** **\$6,756 USD** (~\$134,782 MXN) · *Con Turkish Airlines sin visa EE. UU.: **\$6,501 USD**.*
+  - **Escenario C (6 Destinos · Vuelo Ultra-Económico vía LAX):** **\$6,575 USD** (~\$131,171 MXN · **\$2,192 USD/persona**) → menor costo con los 6 destinos + 3 visas EE. UU. vigentes 10 años.
+  - **Escenario D (6 Destinos · Final en Chiang Mai tras la Playa):** **\$7,250 USD** (~\$144,638 MXN) · *Con Turkish/ANA sin visa EE. UU.: \$6,995–\$7,205 USD.*
+  - **Escenario E (6 Destinos + 1 Día en Disneyland California vía LAX · Modo Económico):** **\$7,392 USD** (~\$147,470 MXN · **\$2,464 USD/persona**) → ¡solo **+\$127 USD** sobre el Escenario A vía EE. UU., incluyendo Disneyland + 3 visas americanas de 10 años!
+  - *En el dashboard web puedes alternar entre los 5 escenarios (A, B, C, D y E) y los vuelos con/sin visa de EE. UU. para ver el cálculo real al instante.*
 
 ---
 

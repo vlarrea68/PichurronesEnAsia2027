@@ -117,7 +117,7 @@
 | **Escala: Japón** | **Exento de Visa** | **$0 USD** | Hasta 90 días; registrar *Visit Japan Web* para agilizar salida en Narita. | [vjw.digital.go.jp](https://www.vjw.digital.go.jp) |
 | **Escala: Turquía** | **e-Visa (Gratis)** | **$0 USD** | **Gratuita para mexicanos** solo en el portal oficial (evitar agencias intermediarias). | [evisa.gov.tr](https://www.evisa.gov.tr) |
 | **Escala: Dubái (EAU)** | **Exento de Visa** | **$0 USD** | Acuerdo bilateral de exención de visa para pasaporte mexicano ordinario. | [guiadelviajero.sre.gob.mx](https://guiadelviajero.sre.gob.mx) |
-| **Escala: EE. UU.** | **Visa Americana** | Ya contemplada | Obligatoria incluso para tránsito aeroportuario en LAX/SFO/IAH. | — |
+| **Escala: EE. UU.** | **Visa Americana B1/B2** | **\$185 USD** (\$555 total) | Tarifa MRV oficial por adulto (vigencia 10 años). Obligatoria para tránsito en LAX/SFO o Disneyland. *Al volar vía Estambul, Tokio o Dubái (sin Disney) se ahorran estos \$555 USD.* | [ais.usvisa-info.com/es-mx/niv](https://ais.usvisa-info.com/es-mx/niv) |
 
 ---
 
@@ -172,15 +172,16 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 2. **Boleto 2 — Transpacífico `LAX → SGN / KUL → LAX`:** **Philippine Airlines** (vía Manila, desde \$776–\$808 USD) o **Air China / XiamenAir** (vía Pekín/Xiamen, desde \$750–\$820 USD, con tránsito sin visa 24h/240h TWOV para pasaporte mexicano). Estimación realista con compra anticipada: **~\$790 USD/persona** (equipaje documentado incluido).
 3. **Total Intercontinental Combinado:** **\$1,050 USD/persona × 3 = \$3,150 USD** *(ahorra **\$690 USD / ~\$13,766 MXN** frente a los \$3,840 USD del Escenario A)*.
 
-### Tabla Comparativa de los 3 Escenarios (Total 3 Adultos · 19 Noches · Hab. Triple)
+### Tabla Comparativa de los 5 Escenarios (Incluyendo Visa EE. UU. \$555 USD cuando aplica · 3 Adultos · 19 Noches · Hab. Triple)
 
-| Escenario | Destinos / Países | Vuelos Int. | Vuelos Internos | Hoteles (Triple) | Visas | Total 3 Adultos | Por Persona |
+| Escenario | Destinos / Países | Vuelos Int. | Vuelos Internos | Hoteles (Triple) | Visas (incl. EE. UU. si aplica) | Total 3 Adultos | Por Persona |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Escenario A** (Boleto Único) | 6 / 4 | \$3,840 | \$1,392 (5) | \$1,175 | \$303 | **\$6,710 USD** (~\$133,865 MXN) | \$2,237 USD |
-| **Escenario B** (Sin Camboya) | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$195 | **\$6,201 USD** (~\$123,710 MXN) | \$2,067 USD |
-| **Escenario C** (6 Dest. vía LAX) | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$303 | **\$6,020 USD** (~\$120,099 MXN) | **\$2,007 USD** |
-| **Escenario D** (6 Dest. Final CNX) | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$303 | **\$6,695 USD** (~\$133,565 MXN) | \$2,232 USD |
-| **Escenario E** (+Disneyland LAX) | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$303 (+ \$717 Disney) | **\$6,837 USD** (~\$136,398 MXN) | **\$2,279 USD** |
+| **Escenario A** *(vía EE. UU.)* | 6 / 4 | \$3,840 | \$1,392 (5) | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$7,265 USD** (~\$144,937 MXN) | \$2,422 USD |
+| **Escenario A** *(vía Estambul · Sin Visa EE. UU.)* | 6 / 4 | \$4,140 | \$1,392 (5) | \$1,175 | **\$303** *(\$0 EE. UU.)* | **\$7,010 USD** (~\$139,850 MXN) | \$2,337 USD |
+| **Escenario B** *(Sin Camboya · vía EE. UU.)* | 5 / 3 | \$3,840 | \$978 (4) | \$1,188 | \$750 *(\$195 + \$555 EE. UU.)* | **\$6,756 USD** (~\$134,782 MXN) | \$2,252 USD |
+| **Escenario C** *(6 Dest. vía LAX)* | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$6,575 USD** (~\$131,171 MXN) | **\$2,192 USD** |
+| **Escenario D** *(6 Dest. Final CNX · vía EE. UU.)* | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$7,250 USD** (~\$144,638 MXN) | \$2,417 USD |
+| **Escenario E** *(+Disneyland LAX · Económico)* | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$858 (+ \$717 Disney) | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
 

@@ -7,6 +7,7 @@ const TRIP_DATA = {
     title: "Sudeste Asiático 2027",
     subtitle: "Planificador Familiar · Víctor (58), Aurora (57) y Natalia (25)",
     travelers: 3,
+    usVisaFeeUsd: 185, // Tarifa oficial MRV B1/B2 EE. UU. ($185 USD/adulto, vigencia 10 años)
     defaultExchangeRate: 19.95,
     referenceDate: "21 de diciembre de 2026",
     departureDate: "Viernes 16 de julio de 2027 (noche)",
@@ -650,6 +651,7 @@ const TRIP_DATA = {
       { label: "Tailandia Thai e-Visa ($40 USD)", url: "https://www.thaievisa.go.th", tag: "Oficial" },
       { label: "Tailandia TDAC — Digital Arrival Card", url: "https://tdac.immigration.go.th", tag: "Oficial" },
       { label: "Malasia MDAC — Digital Arrival Card", url: "https://imigresen-online.imi.gov.my/mdac/main", tag: "Oficial" },
+      { label: "Visa EE. UU. B1/B2 Oficial ($185 USD · 10 años)", url: "https://ais.usvisa-info.com/es-mx/niv", tag: "EE. UU." },
       { label: "Turquía e-Visa Oficial ($0 USD mexicanos)", url: "https://www.evisa.gov.tr", tag: "Escala IST" },
       { label: "Visit Japan Web (registro rápido Tokio)", url: "https://www.vjw.digital.go.jp", tag: "Escala NRT" }
     ],
