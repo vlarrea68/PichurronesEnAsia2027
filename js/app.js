@@ -44,6 +44,16 @@
         itinerary: sc.itinerary
       };
     }
+    if (scenarioId === "budget-6500-no-us") {
+      const five = TRIP_DATA.scenarios["five-cities"];
+      return {
+        meta: sc,
+        destinations: sc.destinations,
+        internalFlights: five.internalFlights,
+        visas: five.visas,
+        itinerary: five.itinerary
+      };
+    }
     return {
       meta: sc,
       destinations: TRIP_DATA.destinations,
@@ -95,14 +105,16 @@
       "five-cities": "#10b981",
       "six-cities-ultra": "#f59e0b",
       "six-cities-cnx-end": "#818cf8",
-      "six-cities-disney": "#f43f5e"
+      "six-cities-disney": "#f43f5e",
+      "budget-6500-no-us": "#14b8a6"
     };
     const pinColorMap = {
       "six-cities": "#0284c7",
       "five-cities": "#059669",
       "six-cities-ultra": "#d97706",
       "six-cities-cnx-end": "#6366f1",
-      "six-cities-disney": "#e11d48"
+      "six-cities-disney": "#e11d48",
+      "budget-6500-no-us": "#0d9488"
     };
 
     // Línea secuencial principal
@@ -287,6 +299,7 @@
     const bUltra = computeBudget("six-cities-ultra", "lax-hack");
     const bCnx = computeBudget("six-cities-cnx-end", baseProtectedFlight);
     const bDisney = computeBudget("six-cities-disney", "lax-hack");
+    const bNoUs = computeBudget("budget-6500-no-us", "turkish-ist");
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const diffDisneyUsd = bDisney.grandTotalUsd - bSix.grandTotalUsd;
@@ -300,6 +313,7 @@
     document.getElementById("tab-ultra-savings").textContent = fmtUsd(diffUltraUsd);
     document.getElementById("tab-cnx-total").textContent = fmtUsd(bCnx.grandTotalUsd);
     document.getElementById("tab-disney-total").textContent = fmtUsd(bDisney.grandTotalUsd);
+    document.getElementById("tab-f-total").textContent = fmtUsd(bNoUs.grandTotalUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -444,12 +458,12 @@
         </tr>
       `;
 
-    // Comparativa Directa de los 5 Escenarios (A vs B vs C vs D vs E)
+    // Comparativa Directa de los 6 Escenarios (A–F)
     const extraDest = TRIP_DATA.scenarios["five-cities"].extraDestSavingsUsd;
     const cmpBox = document.getElementById("scenario-compare-box");
     if (cmpBox) {
       let reasonsList = TRIP_DATA.scenarios["five-cities"].whyThisCut;
-      let cmpSubtitle = "Comparativa de los 5 Escenarios (Ahorro, Ritmo, Cierre y Disneyland)";
+      let cmpSubtitle = "Comparativa de los 6 Escenarios (Ahorro, Visa EE. UU., Ritmo y Disneyland)";
       if (state.scenarioId === "six-cities-ultra") {
         reasonsList = TRIP_DATA.scenarios["six-cities-ultra"].howItWorks;
         cmpSubtitle = "Cómo funciona el Escenario C (Posicionamiento vía LAX · 6 Destinos)";
@@ -459,12 +473,15 @@
       } else if (state.scenarioId === "six-cities-disney") {
         reasonsList = TRIP_DATA.scenarios["six-cities-disney"].disneyNotes;
         cmpSubtitle = "Logística del Escenario E (6 Destinos + 1 Día en Disneyland California)";
+      } else if (state.scenarioId === "budget-6500-no-us") {
+        reasonsList = TRIP_DATA.scenarios["budget-6500-no-us"].budgetNotes;
+        cmpSubtitle = "Ingeniería del Escenario F (Meta ≤ $6,500 USD · Sin Visa de EE. UU.)";
       }
 
       cmpBox.innerHTML = `
         <div class="compare-head">
           <h4>⚖️ ${cmpSubtitle}</h4>
-          <span class="badge badge-amber">Más económico con 6 destinos: Escenario C (-${fmtUsd(diffUltraUsd)})</span>
+          <span class="badge badge-emerald">Más barato global: Escenario F Sin Visa EE. UU. (${fmtUsd(bNoUs.grandTotalUsd)})</span>
         </div>
         <div class="compare-grid">
           <div class="compare-metric">
@@ -480,7 +497,7 @@
           <div class="compare-metric" style="border-color: rgba(245, 158, 11, 0.45);">
             <div class="label">Escenario C · 6 Dest. (LAX)</div>
             <div class="val mono" style="color:var(--accent-amber);">${fmtUsd(bUltra.grandTotalUsd)}</div>
-            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bUltra.grandTotalUsd)} · Ahorra ${fmtUsd(diffUltraUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bUltra.grandTotalUsd)} · Con Visa EE. UU.</div>
           </div>
           <div class="compare-metric" style="border-color: rgba(129, 140, 248, 0.45);">
             <div class="label">Escenario D · Final CNX</div>
@@ -491,6 +508,11 @@
             <div class="label">Escenario E · +Disneyland</div>
             <div class="val mono" style="color:var(--accent-rose);">${fmtUsd(bDisney.grandTotalUsd)}</div>
             <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bDisney.grandTotalUsd)} · +${fmtUsd(diffDisneyUsd)} vs A</div>
+          </div>
+          <div class="compare-metric" style="border-color: rgba(20, 184, 166, 0.55);">
+            <div class="label">Escenario F · Sin Visa USA</div>
+            <div class="val mono" style="color:#14b8a6;">${fmtUsd(bNoUs.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bNoUs.grandTotalUsd)} · Meta ≤$6,500</div>
           </div>
         </div>
         <ul class="compare-reasons">
@@ -886,6 +908,8 @@
         state.activeCityId = "sgn";
         if (state.scenarioId === "six-cities-ultra" || state.scenarioId === "six-cities-disney") {
           state.intlFlightId = "lax-hack";
+        } else if (state.scenarioId === "budget-6500-no-us") {
+          state.intlFlightId = "turkish-ist";
         } else if (state.intlFlightId === "lax-hack") {
           state.intlFlightId = "us-hub";
         }

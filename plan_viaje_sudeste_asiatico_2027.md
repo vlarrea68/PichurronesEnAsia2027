@@ -182,6 +182,7 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 | **Escenario C** *(6 Dest. vía LAX)* | **6 / 4** | **\$3,150** | \$1,392 (5) | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$6,575 USD** (~\$131,171 MXN) | **\$2,192 USD** |
 | **Escenario D** *(6 Dest. Final CNX · vía EE. UU.)* | **6 / 4** | \$3,840 | **\$1,377 (5)** | \$1,175 | \$858 *(\$303 + \$555 EE. UU.)* | **\$7,250 USD** (~\$144,638 MXN) | \$2,417 USD |
 | **Escenario E** *(+Disneyland LAX · Económico)* | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$858 (+ \$717 Disney) | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
+| **Escenario F** *(Meta ≤\$6,500 · Sin Visa EE. UU.)* | **5 / 3 + IST** | \$4,140 *(Turkish)* | **\$978 (4)** | **\$993** | **\$195** *(\$0 EE. UU.)* | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
 
@@ -212,7 +213,26 @@ Basado en el **Escenario A** (6 destinos), agregando **1 día completo en Disney
 - **Costo total en modo más económico (3 adultos):**
   - Al bajar en `LAX` para ir a Disneyland, se aprovecha el vuelo posicionado económico (**\$3,150 USD** en vez de \$3,840 USD → ahorra **\$690 USD**).
   - 3 boletos oficiales *1-Day Single Park* verano (**Tier 5 = \$199 USD × 3 = \$597 USD**) + traslados UberXL `LAX ↔ Anaheim` (~\$120 USD) = **\$717 USD** + diferencial neto de hotel (+\$100 USD).
-  - **TOTAL ESCENARIO E (Modo Económico):** **\$6,837 USD** (~\$136,398 MXN · **\$2,279 USD/persona**) — ¡solo **+\$127 USD** más que el Escenario A sin Disney!
+  - **TOTAL ESCENARIO E (Modo Económico):** **\$6,837 USD** (~\$136,398 MXN · **\$2,279 USD/persona**) sin visa EE. UU. / **\$7,392 USD** (~\$147,470 MXN) sumando las 3 visas de EE. UU. (\$555 USD).
+
+---
+
+## 12. Escenario F (6ª Opción): Presupuesto Tope ≤ \$6,500 USD — Sin Pasar por EE. UU. (\$0 Visa EE. UU.)
+
+Diseñado a la medida para **no pagar las 3 visas de EE. UU. (\$555 USD)** y mantenerse **debajo de \$6,500 USD totales** (dejando **\$194 USD de colchón**):
+
+- **Vuelo Internacional (Sin EE. UU.):** **Turkish Airlines vía Estambul** (`MEX → IST → SGN` / `KUL → IST → MEX`) = **\$4,140 USD** (\$1,380/p) + **e-Visa Turquía GRATIS (\$0 USD)** + **Touristanbul GRATIS** (con guía, transporte, entradas y comida).
+- **Ruta de 5 Destinos (Sin Camboya · 4 vuelos internos directos c/20 kg):** `Ho Chi Minh (4n) → Bangkok (5n) → Chiang Mai (4n) → Phuket (3n) → Kuala Lumpur (3n)` = **\$978 USD** *(o \$726 USD solo carry-on 7 kg)*.
+- **Hoteles Económicos Verificados (8.1 a 8.8/10 en Booking.com · 19 noches en 1 Hab. Triple):**
+  - Ho Chi Minh (4n): *KOVA Hotel - Bui Vien Central* (8.8/10, \$45/n) = \$180
+  - Bangkok (5n): *The Cozi Inn Hotel Pratunam* (8.3/10, \$52/n) = \$260
+  - Chiang Mai (4n): *Nine Hotel Chiangmai* (8.6/10, \$58/n) = \$232
+  - Phuket (3n): *Twelve 8 Boutique House* en Old Town (8.4/10, \$52/n) = \$156
+  - Kuala Lumpur (3n): *AnCasa Hotel Kuala Lumpur* (8.1/10, \$55/n) = \$165
+  - **Subtotal Hospedaje (19 noches Triple):** **\$993 USD** (promedio \$52/noche).
+- **Visas Oficiales (3 países · \$0 EE. UU.):** Vietnam (\$25) + Tailandia entrada única (\$40) + Malasia (\$0) = **\$195 USD**.
+- **TOTAL CONSOLIDADO ESCENARIO F (3 Adultos · CON maleta 20 kg):** **\$6,306 USD** (~**\$125,805 MXN** · **\$2,102 USD/persona**) → **\$194 USD debajo de la meta de \$6,500 USD** *(y con solo equipaje de mano 7 kg en los 4 vuelos internos baja hasta **\$6,054 USD**)*.
+
 
 
 

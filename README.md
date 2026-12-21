@@ -9,7 +9,7 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 
 ---
 
-## Resumen Rápido de los 5 Escenarios
+## Resumen Rápido de los 6 Escenarios
 
 *(Fecha de consulta de referencia: 21 de diciembre de 2026 · Tipo de cambio: `1 USD = 19.95 MXN` · **Incluye Visa EE. UU. B1/B2 \$185 USD/p = \$555 USD** en las rutas que la requieren).*
 
@@ -21,6 +21,7 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 | **Escenario C** *(Ultra-Económico LAX)* | 6 Destinos · 2 boletos vía LAX | \$555 | **\$6,575 USD** (~\$131,171 MXN) | **\$2,192 USD** |
 | **Escenario D** *(Final Chiang Mai)* | 6 Destinos · Cierre post-playa | \$555 *(\$0 IST)* | **\$7,250 USD** *(\$6,995 vía IST)* | \$2,417 USD |
 | **Escenario E** *(+Disneyland LAX)* | 6 Destinos + 1 día Disneyland | \$555 | **\$7,392 USD** (~\$147,470 MXN) | \$2,464 USD |
+| **Escenario F** *(Meta ≤\$6,500 · Sin EE. UU.)* | 5 Destinos + Turkish Estambul gratis | **\$0** | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 
 ---
 

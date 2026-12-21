@@ -1523,6 +1523,144 @@ const TRIP_DATA = {
         { day: 21, date: "Jue 5 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Mercado Central, Plaza Merdeka y compras", transport: "LRT / caminata", details: "Recorrido cultural y compras finales en Bukit Bintang / Mercado Central." },
         { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Kuala Lumpur (KUL) → LAX → CDMX (MEX)", title: "Vuelo de regreso a Ciudad de México", transport: "Vuelo internacional KUL → Asia → LAX → MEX", details: "Llegada a CDMX el mismo viernes 6 de agosto por la diferencia horaria." }
       ]
+    },
+    "budget-6500-no-us": {
+      id: "budget-6500-no-us",
+      shortLabel: "Escenario F · Meta $6,500 USD (Sin Visa EE. UU.)",
+      badge: "6ª Opción · Presupuesto Tope $6,500 USD · Sin Visa EE. UU.",
+      headline: "CDMX → [Estambul Gratis] → Ho Chi Minh (4n) → Bangkok (5n) → Chiang Mai (4n) → Phuket (3n) → Kuala Lumpur (3n) → CDMX",
+      summary: "Diseñado a la medida para NO pasar por EE. UU. (ahorra $555 USD de visas americanas) y quedar por debajo de $6,500 USD totales ($6,306 USD con maleta de 20 kg incluida = $194 USD de colchón). Combina Turkish Airlines vía Estambul (+Touristanbul gratis), 5 destinos sin Camboya y hoteles verificados ≥ 8.1/10 en habitación triple.",
+      citiesCount: "5 Ciudades · 3 Países",
+      flightsSub: "Turkish vía Estambul + 4 vuelos internos",
+      extraDestSavingsUsd: 316,
+      budgetNotes: [
+        "Cero Visa de EE. UU. ($0 USD): vuela con Turkish Airlines vía Estambul (e-Visa Turquía GRATIS $0 USD + Touristanbul gratis de ciudad sin pagar hotel). Ahorra $555 USD inmediatos.",
+        "Cumple el tope de $6,500 USD con $194 USD de colchón ($6,306 USD total / $2,102 USD por persona) ya incluyendo equipaje documentado de 20 kg en todos los vuelos internos.",
+        "Hoteles verificados inteligentes (8.1 a 8.8/10 en Booking.com): 19 noches en 1 habitación triple por $993 USD totales ($52 USD/noche promedio) usando las alternativas mejor valuadas de cada ciudad.",
+        "Ruta optimizada de 5 destinos (sin Camboya): reemplaza los 2 vuelos más caros por 1 vuelo directo SGN→DMK, elimina e-Visa de Camboya ($108) y suma días relajados (Delta del Mekong, Chatuchak y Doi Inthanon)."
+      ],
+      destinations: [
+        {
+          order: 1,
+          id: "sgn",
+          city: "Ciudad Ho Chi Minh (Saigón)",
+          country: "Vietnam",
+          airport: "SGN",
+          dates: "18 – 22 jul 2027",
+          nights: 4,
+          coords: [10.7769, 106.7009],
+          hotelCoords: [10.7678, 106.6939],
+          weatherNote: "4 noches permiten visitar Distrito 1, Túneles de Cu Chi y Delta del Mekong.",
+          highlights: ["Museo de Vestigios de la Guerra", "Túneles de Cu Chi", "Delta del Mekong", "Mercado Ben Thanh"],
+          hotel: {
+            name: "KOVA Hotel - Bui Vien Central",
+            zone: "Distrito 1 (céntrico, a pasos de cafés y restaurantes)",
+            rating: 8.8,
+            platform: "Booking.com",
+            triplePriceNightUsd: 45,
+            doublePlusSingleNightUsd: 74,
+            roomConfig: "1 Habitación Triple funcional con terraza",
+            alternative: "Golden Queen Aparthotel (~9.6/10, ~$58 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=KOVA+Hotel+Bui+Vien+Central+Ho+Chi+Minh"
+          }
+        },
+        {
+          order: 2,
+          id: "bkk",
+          city: "Bangkok",
+          country: "Tailandia",
+          airport: "DMK / BKK",
+          dates: "22 – 27 jul 2027",
+          nights: 5,
+          coords: [13.7563, 100.5018],
+          hotelCoords: [13.7516, 100.5415],
+          weatherNote: "5 noches relajadas: templos, Ayutthaya, Chatuchak y Mercado del Tren.",
+          highlights: ["Gran Palacio, Wat Pho y Wat Arun", "Ayutthaya", "Mercado Chatuchak", "Mercado del Tren Maeklong"],
+          hotel: {
+            name: "The Cozi Inn Hotel Pratunam",
+            zone: "Pratunam (cerca de Airport Rail Link y mercados)",
+            rating: 8.3,
+            platform: "Booking.com",
+            triplePriceNightUsd: 52,
+            doublePlusSingleNightUsd: 86,
+            roomConfig: "1 Habitación Triple / Familiar práctica en zona céntrica",
+            alternative: "Tints of Blue Hotel (~8.6/10, ~$65 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=The+Cozi+Inn+Hotel+Pratunam+Bangkok"
+          }
+        },
+        {
+          order: 3,
+          id: "cnx",
+          city: "Chiang Mai",
+          country: "Tailandia",
+          airport: "CNX",
+          dates: "27 – 31 jul 2027",
+          nights: 4,
+          coords: [18.7883, 98.9853],
+          hotelCoords: [18.7852, 98.9865],
+          weatherNote: "4 noches en el norte fresco (23–31 °C) con Doi Suthep y santuario de elefantes.",
+          highlights: ["Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Doi Inthanon / cascadas", "Ciudad Antigua"],
+          hotel: {
+            name: "Nine Hotel Chiangmai",
+            zone: "Ciudad Antigua (excelente acceso a templos y mercados)",
+            rating: 8.6,
+            platform: "Booking.com",
+            triplePriceNightUsd: 58,
+            doublePlusSingleNightUsd: 94,
+            roomConfig: "1 Habitación Triple boutique con alberca exterior",
+            alternative: "POR Thapae Gate (~9.2/10, ~$70 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Nine+Hotel+Chiangmai"
+          }
+        },
+        {
+          order: 4,
+          id: "hkt",
+          city: "Phuket",
+          country: "Tailandia",
+          airport: "HKT",
+          dates: "31 jul – 3 ago 2027",
+          nights: 3,
+          coords: [7.8804, 98.3923],
+          hotelCoords: [7.8845, 98.3892],
+          weatherNote: "Estancia en Phuket Old Town (ideal en época de monzón + excursión Bahía de Phang Nga).",
+          highlights: ["Phuket Old Town (arquitectura sino-portuguesa)", "Bahía de Phang Nga", "Mercado Dominical", "Playa Kata / miradores"],
+          hotel: {
+            name: "Twelve 8 Boutique House",
+            zone: "Phuket Old Town (junto a Thalang Road y restaurantes locales)",
+            rating: 8.4,
+            platform: "Booking.com",
+            triplePriceNightUsd: 52,
+            doublePlusSingleNightUsd: 84,
+            roomConfig: "1 Habitación Triple / Familiar acogedora en zona histórica",
+            alternative: "Alura Boutique Kata Beach (~9.5/10, ~$62 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Twelve+8+Boutique+House+Phuket"
+          }
+        },
+        {
+          order: 5,
+          id: "kul",
+          city: "Kuala Lumpur",
+          country: "Malasia",
+          airport: "KUL",
+          dates: "3 – 6 ago 2027",
+          nights: 3,
+          coords: [3.1390, 101.6869],
+          hotelCoords: [3.1462, 101.7010],
+          weatherNote: "Cierre cómodo en agosto con entrada libre de visa y conexión KLIA Ekspres.",
+          highlights: ["Torres Petronas y KLCC", "Cuevas de Batu", "Chinatown y Jalan Alor", "Mercado Central"],
+          hotel: {
+            name: "AnCasa Hotel Kuala Lumpur",
+            zone: "Chinatown / acceso a Bukit Bintang y LRT Plaza Rakyat",
+            rating: 8.1,
+            platform: "Booking.com",
+            triplePriceNightUsd: 55,
+            doublePlusSingleNightUsd: 88,
+            roomConfig: "1 Habitación Triple / Familiar (+ tasa turística ~RM 10/noche)",
+            alternative: "Hilton Garden Inn Kuala Lumpur South (~8.2/10, ~$62 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=AnCasa+Hotel+Kuala+Lumpur"
+          }
+        }
+      ]
     }
   }
 };
