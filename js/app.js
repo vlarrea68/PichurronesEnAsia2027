@@ -63,6 +63,15 @@
         itinerary: TRIP_DATA.itinerary
       };
     }
+    if (scenarioId === "antigravity-signature") {
+      return {
+        meta: sc,
+        destinations: sc.destinations,
+        internalFlights: sc.internalFlights,
+        visas: sc.visas,
+        itinerary: sc.itinerary
+      };
+    }
     return {
       meta: sc,
       destinations: TRIP_DATA.destinations,
@@ -116,7 +125,8 @@
       "six-cities-cnx-end": "#818cf8",
       "six-cities-disney": "#f43f5e",
       "budget-6500-no-us": "#14b8a6",
-      "six-cities-no-us-smart-bag": "#06b6d4"
+      "six-cities-no-us-smart-bag": "#06b6d4",
+      "antigravity-signature": "#fbbf24"
     };
     const pinColorMap = {
       "six-cities": "#0284c7",
@@ -125,7 +135,8 @@
       "six-cities-cnx-end": "#6366f1",
       "six-cities-disney": "#e11d48",
       "budget-6500-no-us": "#0d9488",
-      "six-cities-no-us-smart-bag": "#0891b2"
+      "six-cities-no-us-smart-bag": "#0891b2",
+      "antigravity-signature": "#d97706"
     };
 
     // Línea secuencial principal
@@ -319,6 +330,7 @@
     const bDisney = computeBudget("six-cities-disney", "lax-hack");
     const bNoUs = computeBudget("budget-6500-no-us", "turkish-ist");
     const bSmartBag = computeBudget("six-cities-no-us-smart-bag", "turkish-ist");
+    const bSignature = computeBudget("antigravity-signature", "turkish-ist");
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const diffDisneyUsd = bDisney.grandTotalUsd - bSix.grandTotalUsd;
@@ -334,6 +346,7 @@
     document.getElementById("tab-disney-total").textContent = fmtUsd(bDisney.grandTotalUsd);
     document.getElementById("tab-f-total").textContent = fmtUsd(bNoUs.grandTotalUsd);
     document.getElementById("tab-g-total").textContent = fmtUsd(bSmartBag.grandTotalUsd);
+    document.getElementById("tab-h-total").textContent = fmtUsd(bSignature.grandTotalUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -499,6 +512,9 @@
       } else if (state.scenarioId === "six-cities-no-us-smart-bag") {
         reasonsList = TRIP_DATA.scenarios["six-cities-no-us-smart-bag"].smartBagNotes;
         cmpSubtitle = "Estrategia del Escenario G (6 Destinos Sin Visa USA · 2 Maletas 20 kg desde Tailandia)";
+      } else if (state.scenarioId === "antigravity-signature") {
+        reasonsList = TRIP_DATA.scenarios["antigravity-signature"].signatureNotes;
+        cmpSubtitle = "Por qué Antigravity diseñó el Escenario H para Víctor (58), Aurora (57) y Natalia (25)";
       }
 
       cmpBox.innerHTML = `
@@ -542,6 +558,11 @@
             <div class="val mono" style="color:#06b6d4;">${fmtUsd(bSmartBag.grandTotalUsd)}</div>
             <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSmartBag.grandTotalUsd)} · 2×20kg post-BKK</div>
           </div>
+          <div class="compare-metric" style="border-color: rgba(251, 191, 36, 0.65);">
+            <div class="label">Escenario H · Autor ✨</div>
+            <div class="val mono" style="color:#fbbf24;">${fmtUsd(bSignature.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSignature.grandTotalUsd)} · 1 Visa · Sol seco</div>
+          </div>
         </div>
         <ul class="compare-reasons">
           ${reasonsList.map((r) => `<li>${r}</li>`).join("")}
@@ -549,12 +570,63 @@
       `;
     }
 
+    renderSignatureShowcase();
     renderIntlFlightsTable();
     renderLayoverGuides();
     renderInternalFlightsTable();
     renderHotelsTable();
     renderVisasAndLinks();
     renderRouteSidebar();
+  }
+
+  function renderSignatureShowcase() {
+    const el = document.getElementById("signature-showcase");
+    if (!el) return;
+    if (state.scenarioId !== "antigravity-signature") {
+      el.style.display = "none";
+      return;
+    }
+    const cards = TRIP_DATA.scenarios["antigravity-signature"].showcaseCards;
+    el.style.display = "block";
+    el.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h3>✨ Galería de Experiencias de Autor — Escenario H (Fotos & Videos)</h3>
+          <p>Diseñado especialmente para Víctor (58), Aurora (57) y Natalia (25): ritmo disfrutable, clima seco en playa y experiencias memorables.</p>
+        </div>
+        <span class="badge badge-amber">1 Sola Visa ($120 USD) · Solo 3 Vuelos Internos</span>
+      </div>
+      <div class="signature-grid">
+        ${cards
+          .map(
+            (c) => `
+          <article class="signature-card">
+            <div class="signature-img-wrap">
+              <img src="${c.image}" alt="${c.city}" loading="lazy" />
+              <span class="signature-nights-pill">${c.nights}</span>
+            </div>
+            <div class="signature-body">
+              <h4>${c.city}</h4>
+              <div class="signature-tagline">${c.tagline}</div>
+              <div class="signature-ages">${c.forAges}</div>
+              <ul class="signature-exp-list">
+                ${c.experiences.map((e) => `<li>${e}</li>`).join("")}
+              </ul>
+              <div class="signature-videos">
+                ${c.videos
+                  .map(
+                    (v) =>
+                      `<a href="${v.url}" target="_blank" rel="noopener noreferrer">${v.label} ↗</a>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
   }
 
   // 5. Tablas de Vuelos y Hoteles
@@ -936,7 +1008,11 @@
         state.activeCityId = "sgn";
         if (state.scenarioId === "six-cities-ultra" || state.scenarioId === "six-cities-disney") {
           state.intlFlightId = "lax-hack";
-        } else if (state.scenarioId === "budget-6500-no-us" || state.scenarioId === "six-cities-no-us-smart-bag") {
+        } else if (
+          state.scenarioId === "budget-6500-no-us" ||
+          state.scenarioId === "six-cities-no-us-smart-bag" ||
+          state.scenarioId === "antigravity-signature"
+        ) {
           state.intlFlightId = "turkish-ist";
         } else if (state.intlFlightId === "lax-hack") {
           state.intlFlightId = "us-hub";

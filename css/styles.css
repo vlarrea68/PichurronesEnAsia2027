@@ -1111,6 +1111,146 @@ tbody tr:hover {
   }
 }
 
+/* Signature Showcase (Escenario H) */
+.scenario-tab-signature {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.95));
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+  gap: 1.1rem;
+}
+
+.signature-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.signature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-amber);
+}
+
+.signature-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b1120;
+}
+
+.signature-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.signature-card:hover .signature-img-wrap img {
+  transform: scale(1.04);
+}
+
+.signature-nights-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(7, 11, 20, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.signature-body {
+  padding: 1.05rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.signature-body h4 {
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.signature-tagline {
+  font-size: 0.83rem;
+  color: var(--accent-amber);
+  font-weight: 500;
+}
+
+.signature-ages {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-cyan);
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+}
+
+.signature-exp-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.signature-exp-list li {
+  padding-left: 0.95rem;
+  position: relative;
+}
+
+.signature-exp-list li::before {
+  content: "✦";
+  color: var(--accent-amber);
+  position: absolute;
+  left: 0;
+  font-size: 0.72rem;
+}
+
+.signature-videos {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.signature-videos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  padding: 0.38rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  transition: all 0.2s ease;
+}
+
+.signature-videos a:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 1.25rem;

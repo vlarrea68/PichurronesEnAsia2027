@@ -184,6 +184,7 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 | **Escenario E** *(+Disneyland LAX · Económico)* | **6 + Disney** | **\$3,150** | \$1,392 (5) | \$1,275 | \$1,159 (+ \$717 Disney) | **\$7,693 USD** (~\$153,475 MXN) | \$2,564 USD |
 | **Escenario F** *(Meta ≤\$6,500 · Sin Visa EE. UU.)* | **5 / 3 + IST** | \$4,140 *(Turkish)* | **\$978 (4)** | **\$993** | **\$195** *(\$0 EE. UU.)* | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 | **Escenario G** *(6 Dest. Sin EE. UU. · Compras)* | **6 / 4 + IST** | \$4,140 *(Turkish)* | **\$1,264 (5)** | **\$982** | **\$303** *(\$0 EE. UU.)* | **\$6,689 USD** (~\$133,446 MXN) | **\$2,230 USD** |
+| **Escenario H** *(Autor Antigravity ✨ · Sin EE. UU.)* | **4 Joyas + IST** | \$4,140 *(Turkish)* | **\$1,299 (3)** | \$1,580 | **\$120** *(¡1 sola visa!)* | **\$7,139 USD** (~\$142,423 MXN) | **\$2,380 USD** |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
 
@@ -247,6 +248,20 @@ Basado en el **Escenario F** (sin visa de EE. UU. con **Turkish Airlines vía Es
 - **Hoteles Económicos Verificados (6 destinos · 19 noches · 1 Hab. Triple = \$982 USD):** *KOVA Hotel* (8.8, \$135), *Lub d Siem Reap* hab. privada (9.4, \$144), *The Cozi Inn Pratunam* (8.3, \$208 — **a pasos de Platinum Fashion Mall y Pratunam Market**), *Nine Hotel Chiangmai* (8.6, \$174), *Twelve 8 Old Town* (8.4, \$156), *AnCasa KL* (8.1, \$165).
 - **Visas Oficiales (4 países Asia · \$0 EE. UU.):** **\$303 USD**.
 - **TOTAL CONSOLIDADO ESCENARIO G (3 Adultos · 6 Destinos · Sin Visa EE. UU.):** **\$6,689 USD** (~**\$133,446 MXN** · **\$2,230 USD/persona**) — **\$576 USD más barato** que el Escenario A vía EE. UU. (\$7,265 USD).
+
+---
+
+## 14. Escenario H (Propuesta de Autor Antigravity ✨): Lo Mejor de Asia a Ritmo Familiar
+
+Diseñado a la medida para **Víctor (58), Aurora (57) y Natalia (25)** con **Chiang Mai como protagonista**, clima seco garantizado en playa durante julio–agosto, solo **3 vuelos internos** y **1 SOLA visa en todo el viaje (\$120 USD)**:
+
+- **Ruta de 4 Joyas (19 noches · Sin Visa de EE. UU.):**
+  1. **Bangkok (4n · *Tints of Blue* 8.6/10):** Crucero nocturno con cena frente a Wat Arun iluminado, Gran Palacio, Wat Pho, Ayutthaya e ICONSIAM.
+  2. **Chiang Mai (6n · *POR Thapae Gate* 9.2/10):** Santuario Ético de Elefantes (*Elephant Nature Park*), Clase de Cocina en Granja Orgánica (*Thai Farm Cooking School*), día al **Templo Blanco (Chiang Rai)**, Doi Suthep en funicular, Sunday Walking Street y Jazz en vivo (*North Gate Jazz Co-Op*).
+  3. **Koh Samui (5n · *Maya Resort Samui* 8.5/10 en Fisherman's Village):** Sol seco y mar calmo de verano (sin el monzón de Phuket), excursión al **Parque Nacional Marino Ang Thong** (42 islas y Emerald Lake) y vuelo boutique con Bangkok Airways (sala VIP gratis).
+  4. **Singapur (4n · *Hotel 1900 Chinatown* 8.2/10 · Libre de Visa):** **Gardens by the Bay** (Cloud Forest + show gratuito *Garden Rhapsody*), Marina Bay Sands + show *Spectra*, Hawker Centres Michelin (\$4 USD) y cierre en **Jewel Changi** (cascada interior de 40 m) antes del vuelo directo `SIN → IST → MEX`.
+- **TOTAL CONSOLIDADO ESCENARIO H (3 Adultos · Sin Visa EE. UU.):** **\$7,139 USD** (~**\$142,423 MXN** · **\$2,380 USD/persona**) — **\$427 USD más barato** que el Escenario A vía EE. UU. (\$7,566 USD). Incluye galería fotográfica y videos 4K interactivos en el dashboard web.
+
 
 
 
