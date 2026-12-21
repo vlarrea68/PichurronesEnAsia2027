@@ -353,14 +353,14 @@
     document.getElementById("hero-cities-count").textContent = active.meta.citiesCount;
     document.getElementById("hero-flights-sub").textContent = active.meta.flightsSub;
     const pdfMap = {
-      "six-cities": { path: "pdfs/Escenario_A_6_Destinos_Original.pdf", name: "Escenario_A_6_Destinos_Original.pdf", label: "Escenario A · 6 Destinos (Original)" },
-      "five-cities": { path: "pdfs/Escenario_B_5_Destinos_Sin_Camboya.pdf", name: "Escenario_B_5_Destinos_Sin_Camboya.pdf", label: "Escenario B · 5 Destinos (Sin Camboya)" },
-      "six-cities-ultra": { path: "pdfs/Escenario_C_6_Destinos_Ultra_Economico_LAX.pdf", name: "Escenario_C_6_Destinos_Ultra_Economico_LAX.pdf", label: "Escenario C · 6 Destinos (vía LAX)" },
-      "six-cities-cnx-end": { path: "pdfs/Escenario_D_6_Destinos_Final_Chiang_Mai.pdf", name: "Escenario_D_6_Destinos_Final_Chiang_Mai.pdf", label: "Escenario D · Final en Chiang Mai" },
-      "six-cities-disney": { path: "pdfs/Escenario_E_6_Destinos_Disneyland_LAX.pdf", name: "Escenario_E_6_Destinos_Disneyland_LAX.pdf", label: "Escenario E · +Disneyland (LAX)" },
-      "budget-6500-no-us": { path: "pdfs/Escenario_F_Meta_6500_Sin_Visa_USA.pdf", name: "Escenario_F_Meta_6500_Sin_Visa_USA.pdf", label: "Escenario F · Meta ≤$6,500 Sin USA" },
-      "six-cities-no-us-smart-bag": { path: "pdfs/Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf", name: "Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf", label: "Escenario G · 6 Dest. Sin USA (Compras)" },
-      "antigravity-signature": { path: "pdfs/Escenario_H_Propuesta_Autor_Antigravity.pdf", name: "Escenario_H_Propuesta_Autor_Antigravity.pdf", label: "Escenario H · Propuesta de Autor ✨" }
+      "six-cities": { path: "pdfs/Escenario_A_6_Destinos_Original.pdf?v=11", name: "Escenario_A_6_Destinos_Original.pdf", label: "Escenario A · 6 Destinos (Original)" },
+      "five-cities": { path: "pdfs/Escenario_B_5_Destinos_Sin_Camboya.pdf?v=11", name: "Escenario_B_5_Destinos_Sin_Camboya.pdf", label: "Escenario B · 5 Destinos (Sin Camboya)" },
+      "six-cities-ultra": { path: "pdfs/Escenario_C_6_Destinos_Ultra_Economico_LAX.pdf?v=11", name: "Escenario_C_6_Destinos_Ultra_Economico_LAX.pdf", label: "Escenario C · 6 Destinos (vía LAX)" },
+      "six-cities-cnx-end": { path: "pdfs/Escenario_D_6_Destinos_Final_Chiang_Mai.pdf?v=11", name: "Escenario_D_6_Destinos_Final_Chiang_Mai.pdf", label: "Escenario D · Final en Chiang Mai" },
+      "six-cities-disney": { path: "pdfs/Escenario_E_6_Destinos_Disneyland_LAX.pdf?v=11", name: "Escenario_E_6_Destinos_Disneyland_LAX.pdf", label: "Escenario E · +Disneyland (LAX)" },
+      "budget-6500-no-us": { path: "pdfs/Escenario_F_Meta_6500_Sin_Visa_USA.pdf?v=11", name: "Escenario_F_Meta_6500_Sin_Visa_USA.pdf", label: "Escenario F · Meta ≤$6,500 Sin USA" },
+      "six-cities-no-us-smart-bag": { path: "pdfs/Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf?v=11", name: "Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf", label: "Escenario G · 6 Dest. Sin USA (Compras)" },
+      "antigravity-signature": { path: "pdfs/Escenario_H_Propuesta_Autor_Antigravity.pdf?v=11", name: "Escenario_H_Propuesta_Autor_Antigravity.pdf", label: "Escenario H · Propuesta de Autor ✨" }
     };
     const pdfInfo = pdfMap[state.scenarioId];
     const pdfBtn = document.getElementById("btn-download-pdf");
