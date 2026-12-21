@@ -39,12 +39,37 @@
   </header>
 
   <main class="container">
+    <!-- Selector de Escenario / Presupuesto -->
+    <section class="scenario-switcher" aria-label="Selector de escenario de viaje">
+      <button type="button" class="scenario-tab active" data-scenario="six-cities" id="tab-six-cities">
+        <div class="scenario-tab-top">
+          <span class="scenario-title">Escenario A · 6 Destinos (Original)</span>
+          <span class="badge badge-cyan">4 Países · 5 Vuelos Int.</span>
+        </div>
+        <div class="scenario-tab-sub">
+          <span>Incluye Siem Reap / Angkor Wat · 19 noches</span>
+          <strong class="mono" id="tab-six-total">$6,710 USD</strong>
+        </div>
+      </button>
+
+      <button type="button" class="scenario-tab" data-scenario="five-cities" id="tab-five-cities">
+        <div class="scenario-tab-top">
+          <span class="scenario-title">Escenario B · 5 Destinos (Mayor Ahorro)</span>
+          <span class="badge badge-emerald">Sin Camboya · 4 Vuelos Int.</span>
+        </div>
+        <div class="scenario-tab-sub">
+          <span>Ahorra <strong id="tab-five-savings">$509 USD</strong> base + ~$316 USD en destino · Ritmo más relajado</span>
+          <strong class="mono" id="tab-five-total" style="color:var(--accent-emerald);">$6,201 USD</strong>
+        </div>
+      </button>
+    </section>
+
     <!-- Hero -->
     <section class="hero">
       <div>
-        <span class="hero-badge">Ruta Open-Jaw Optimizada · 1ª Iteración</span>
-        <h2>CDMX → Ho Chi Minh → Siem Reap → Bangkok → Chiang Mai → Phuket → Kuala Lumpur → CDMX</h2>
-        <p>
+        <span class="hero-badge" id="hero-badge">Ruta Open-Jaw Optimizada · 1ª Iteración</span>
+        <h2 id="hero-headline">CDMX → Ho Chi Minh → Siem Reap → Bangkok → Chiang Mai → Phuket → Kuala Lumpur → CDMX</h2>
+        <p id="hero-summary">
           Diseño geográfico lineal sin retrocesos con <strong>entrada única a Tailandia</strong> (ahorro de $480 USD en e-Visas),
           estancia ajustada a <strong>3 noches en Phuket</strong> por temporada de monzón y comparador en vivo de habitación
           <strong>Triple vs. Doble + Sencilla</strong>.
@@ -58,8 +83,8 @@
         </div>
         <div class="stat-pill">
           <div class="label">Destinos / Países</div>
-          <div class="value">6 Ciudades · 4 Países</div>
-          <div class="sub">5 vuelos internos directos</div>
+          <div class="value" id="hero-cities-count">6 Ciudades · 4 Países</div>
+          <div class="sub" id="hero-flights-sub">5 vuelos internos directos</div>
         </div>
         <div class="stat-pill">
           <div class="label">Total Estimado (3 Adultos)</div>
@@ -81,7 +106,7 @@
           <h3>🗺️ Mapa Interactivo de Ruta y Hoteles Propuestos</h3>
           <p>Haz clic en cualquier ciudad de la lista o en los marcadores del mapa para ver detalles del hotel y su ubicación.</p>
         </div>
-        <span class="badge badge-cyan">6 Destinos · 0 Retrocesos</span>
+        <span class="badge badge-cyan" id="map-route-badge">6 Destinos · 0 Retrocesos</span>
       </div>
 
       <div class="map-layout">
@@ -171,6 +196,9 @@
             <tbody id="budget-table-body"></tbody>
           </table>
         </div>
+
+        <!-- Comparativa Directa Escenario A vs Escenario B -->
+        <div class="scenario-compare-box" id="scenario-compare-box"></div>
       </div>
     </section>
 
@@ -202,7 +230,7 @@
         </table>
       </div>
 
-      <h4 style="margin-bottom: 0.6rem; color: var(--accent-cyan);">B. Vuelos Internos Directos (5 Tramos)</h4>
+      <h4 style="margin-bottom: 0.6rem; color: var(--accent-cyan);" id="internal-flights-heading">B. Vuelos Internos Directos (5 Tramos)</h4>
       <div class="table-wrap" style="margin-bottom: 1.5rem;">
         <table>
           <thead>

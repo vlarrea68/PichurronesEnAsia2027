@@ -751,5 +751,276 @@ const TRIP_DATA = {
       title: "Presupuesto Variable en Destino",
       text: "Adicional al presupuesto base fijo, calcular ~$45–$65 USD/persona/día para comidas, transporte local y entradas (~$2,565–$3,705 USD totales para los 3 adultos en 19 días)."
     }
-  ]
+  ],
+
+  scenarios: {
+    "six-cities": {
+      id: "six-cities",
+      shortLabel: "Escenario A · 6 Destinos (Original)",
+      badge: "Ruta Open-Jaw Completa · 1ª Iteración",
+      headline: "CDMX → Ho Chi Minh → Siem Reap → Bangkok → Chiang Mai → Phuket → Kuala Lumpur → CDMX",
+      summary: "Incluye los 6 destinos obligatorios (con Angkor Wat) en 19 noches, entrada única a Tailandia (ahorro de $480 USD en e-Visas) y 3 noches en Phuket.",
+      citiesCount: "6 Ciudades · 4 Países",
+      flightsSub: "5 vuelos internos directos",
+      extraDestSavingsUsd: 0
+    },
+    "five-cities": {
+      id: "five-cities",
+      shortLabel: "Escenario B · 5 Destinos (Mayor Ahorro)",
+      badge: "2ª Búsqueda · Optimizado Sin Camboya",
+      headline: "CDMX → Ho Chi Minh → Bangkok → Chiang Mai → Phuket → Kuala Lumpur → CDMX",
+      summary: "Elimina Siem Reap (Camboya), el destino con mayor impacto en vuelos internos y trámites. Ahorra $509 USD directos en presupuesto base + ~$316 USD en entradas/traslados de Angkor (~$825 USD totales) y suma días más relajados en Vietnam y Tailandia.",
+      citiesCount: "5 Ciudades · 3 Países",
+      flightsSub: "4 vuelos internos directos",
+      extraDestSavingsUsd: 316,
+      whyThisCut: [
+        "Elimina los 2 tramos internos más costosos (SGN→SAI $115 + SAI→DMK $117 = $232/p) y los reemplaza por 1 solo vuelo directo low-cost SGN→DMK ($94/p con 20 kg): ahorro de $414 USD en vuelos internos.",
+        "Elimina la e-Visa de Camboya ($36 × 3 = $108 USD) y el formulario Cambodia e-Arrival.",
+        "Ahorra ~$316 USD extra en gastos en destino: 3 pases Angkor Wat ($186 USD) + traslados largos al aeropuerto SAI (~$50 USD) + auto privado 2 días (~$80 USD).",
+        "vs. quitar Phuket: quitar Phuket solo ahorraría ~$145 USD en presupuesto base (porque mantiene los 4 países y los vuelos caros a Camboya), aunque sigue siendo alternativa si desean evitar el monzón y conservar Angkor Wat."
+      ],
+      internalFlights: [
+        {
+          id: "b-leg-1",
+          order: 1,
+          from: "Ciudad Ho Chi Minh (SGN)",
+          to: "Bangkok Don Mueang (DMK/BKK)",
+          date: "Jue 22 jul 2027",
+          airlines: "Thai AirAsia / VietJet Air",
+          duration: "1h 35m (Directo)",
+          suggestedTime: "10:30 – 12:05",
+          basePriceUsd: 72,
+          baggage20kgUsd: 22,
+          notes: "Reemplaza SGN→SAI + SAI→DMK por un solo vuelo barato. Entrada única a Tailandia (ahorra $480 USD en e-Visas)."
+        },
+        {
+          id: "b-leg-2",
+          order: 2,
+          from: "Bangkok (DMK/BKK)",
+          to: "Chiang Mai (CNX)",
+          date: "Mar 27 jul 2027",
+          airlines: "Thai AirAsia / Thai VietJet Air",
+          duration: "1h 15m (Directo)",
+          suggestedTime: "09:30 – 10:45",
+          basePriceUsd: 45,
+          baggage20kgUsd: 20,
+          notes: "Vuelo doméstico frecuente (más de 20 frecuencias diarias)."
+        },
+        {
+          id: "b-leg-3",
+          order: 3,
+          from: "Chiang Mai (CNX)",
+          to: "Phuket (HKT)",
+          date: "Sáb 31 jul 2027",
+          airlines: "Thai AirAsia / Thai VietJet Air",
+          duration: "2h 05m (Directo)",
+          suggestedTime: "10:15 – 12:20",
+          basePriceUsd: 65,
+          baggage20kgUsd: 20,
+          notes: "Vuelo directo norte–sur sin regresar a Bangkok."
+        },
+        {
+          id: "b-leg-4",
+          order: 4,
+          from: "Phuket (HKT)",
+          to: "Kuala Lumpur (KUL)",
+          date: "Mar 3 ago 2027",
+          airlines: "AirAsia / Batik Air",
+          duration: "1h 35m (Directo)",
+          suggestedTime: "11:00 – 13:35 (+1h huso)",
+          basePriceUsd: 60,
+          baggage20kgUsd: 22,
+          notes: "Salida definitiva de Tailandia; entrada libre de visa a Malasia (+MDAC)."
+        }
+      ],
+      destinations: [
+        {
+          order: 1,
+          id: "sgn",
+          city: "Ciudad Ho Chi Minh (Saigón)",
+          country: "Vietnam",
+          airport: "SGN",
+          dates: "18 – 22 jul 2027",
+          nights: 4,
+          coords: [10.7769, 106.7009],
+          hotelCoords: [10.7725, 106.6980],
+          weatherNote: "Con 4 noches se suma excursión relajada al Delta del Mekong sin prisas.",
+          highlights: ["Museo de Vestigios de la Guerra", "Túneles de Cu Chi", "Excursión al Delta del Mekong", "Mercado Ben Thanh y Distrito 1"],
+          hotel: {
+            name: "Golden Queen Aparthotel",
+            zone: "Distrito 1 (Centro histórico, zona tranquila)",
+            rating: 9.6,
+            platform: "Booking.com",
+            triplePriceNightUsd: 58,
+            doublePlusSingleNightUsd: 92,
+            roomConfig: "1 Habitación Triple / Familiar amplia (1 cama doble + 1 individual)",
+            alternative: "KOVA Hotel - Bui Vien Central (~8.8/10, ~$45 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Golden+Queen+Aparthotel+Ho+Chi+Minh+City"
+          }
+        },
+        {
+          order: 2,
+          id: "bkk",
+          city: "Bangkok",
+          country: "Tailandia",
+          airport: "DMK / BKK",
+          dates: "22 – 27 jul 2027",
+          nights: 5,
+          coords: [13.7563, 100.5018],
+          hotelCoords: [13.7365, 100.5625],
+          weatherNote: "5 noches permiten combinar templos, Ayutthaya, Mercado del Tren y tardes de descanso.",
+          highlights: ["Gran Palacio, Wat Pho y Wat Arun", "Ayutthaya (Patrimonio UNESCO)", "Mercado del Tren Maeklong", "Chinatown y crucero por Chao Phraya"],
+          hotel: {
+            name: "Tints of Blue Hotel",
+            zone: "Sukhumvit Soi 27 (cerca de BTS Asok y MRT Sukhumvit)",
+            rating: 8.6,
+            platform: "Booking.com",
+            triplePriceNightUsd: 65,
+            doublePlusSingleNightUsd: 105,
+            roomConfig: "1 Habitación Triple espaciosa en calle tranquila con alberca",
+            alternative: "The Cozi Inn Pratunam (~8.3/10, ~$52 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Tints+of+Blue+Hotel+Bangkok"
+          }
+        },
+        {
+          order: 3,
+          id: "cnx",
+          city: "Chiang Mai",
+          country: "Tailandia",
+          airport: "CNX",
+          dates: "27 – 31 jul 2027",
+          nights: 4,
+          coords: [18.7883, 98.9853],
+          hotelCoords: [18.7877, 98.9931],
+          weatherNote: "4 noches dan margen para Doi Suthep, santuario de elefantes y Parque Nacional Doi Inthanon o clase de cocina.",
+          highlights: ["Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Parque Nacional Doi Inthanon / cascadas", "Ciudad Antigua y Night Bazaar"],
+          hotel: {
+            name: "POR Thapae Gate",
+            zone: "Ciudad Antigua (a pasos de Tha Phae Gate)",
+            rating: 9.2,
+            platform: "Booking.com",
+            triplePriceNightUsd: 70,
+            doublePlusSingleNightUsd: 112,
+            roomConfig: "1 Habitación Triple con alberca, café, agua y snacks todo el día",
+            alternative: "Nine Hotel Chiangmai (~8.6/10, ~$58 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=POR+Thapae+Gate+Chiang+Mai"
+          }
+        },
+        {
+          order: 4,
+          id: "hkt",
+          city: "Phuket",
+          country: "Tailandia",
+          airport: "HKT",
+          dates: "31 jul – 3 ago 2027",
+          nights: 3,
+          coords: [7.8804, 98.3923],
+          hotelCoords: [7.8206, 98.3012],
+          weatherNote: "Estancia optimizada a 3 noches priorizando Bahía de Phang Nga (aguas protegidas) y Old Town.",
+          highlights: ["Playa Kata y mirador Karon", "Bahía de Phang Nga (aguas calmas)", "Phuket Old Town", "Gran Buda y Wat Chalong"],
+          hotel: {
+            name: "Alura Boutique",
+            zone: "Kata Beach (a 9 min caminando de la playa, ambiente familiar)",
+            rating: 9.5,
+            platform: "Booking.com",
+            triplePriceNightUsd: 62,
+            doublePlusSingleNightUsd: 98,
+            roomConfig: "1 Habitación Triple / Familiar moderna y tranquila",
+            alternative: "Twelve 8 Boutique House en Phuket Old Town (~8.4/10, ~$52 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Alura+Boutique+Kata+Beach+Phuket"
+          }
+        },
+        {
+          order: 5,
+          id: "kul",
+          city: "Kuala Lumpur",
+          country: "Malasia",
+          airport: "KUL",
+          dates: "3 – 6 ago 2027",
+          nights: 3,
+          coords: [3.1390, 101.6869],
+          hotelCoords: [3.1462, 101.7010],
+          weatherNote: "Cierre cómodo en agosto con clima más seco y conexión rápida KLIA Ekspres.",
+          highlights: ["Torres Petronas y parque KLCC", "Cuevas de Batu", "Chinatown y Jalan Alor", "Mercado Central y compras finales"],
+          hotel: {
+            name: "AnCasa Hotel Kuala Lumpur",
+            zone: "Chinatown / acceso a Bukit Bintang y LRT Plaza Rakyat",
+            rating: 8.1,
+            platform: "Booking.com",
+            triplePriceNightUsd: 55,
+            doublePlusSingleNightUsd: 88,
+            roomConfig: "1 Habitación Triple / Familiar (+ tasa turística ~RM 10/noche en sitio)",
+            alternative: "Hilton Garden Inn Kuala Lumpur South (~8.2/10, ~$62 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=AnCasa+Hotel+Kuala+Lumpur"
+          }
+        }
+      ],
+      visas: [
+        {
+          country: "Vietnam",
+          requirement: "e-Visa Obligatoria",
+          costUsd: 25,
+          validity: "Entrada única hasta 90 días",
+          extraForm: "Pasaporte vigente ≥ 6 meses",
+          portalName: "Portal Oficial e-Visa Vietnam",
+          portalUrl: "https://evisa.gov.vn",
+          status: "required"
+        },
+        {
+          country: "Tailandia",
+          requirement: "e-Visa Obligatoria (Entrada Única)",
+          costUsd: 40,
+          validity: "Visa Turista TR (entrada única). Ahorra $160 USD/persona vs. múltiple",
+          extraForm: "Thailand Digital Arrival Card (TDAC) 3 días antes",
+          portalName: "Portal Oficial Thai e-Visa",
+          portalUrl: "https://www.thaievisa.go.th",
+          status: "required"
+        },
+        {
+          country: "Malasia",
+          requirement: "Exento de Visa",
+          costUsd: 0,
+          validity: "Hasta 30 días de turismo sin visa para mexicanos",
+          extraForm: "Malaysia Digital Arrival Card (MDAC) obligatorio 3 días antes",
+          portalName: "Portal Oficial MDAC Malasia",
+          portalUrl: "https://imigresen-online.imi.gov.my/mdac/main",
+          status: "free"
+        },
+        {
+          country: "Escalas (Japón / Turquía / Dubái)",
+          requirement: "Sin costo para mexicanos",
+          costUsd: 0,
+          validity: "Japón y EAU sin visa; Turquía e-Visa GRATIS ($0 USD en evisa.gov.tr)",
+          extraForm: "EE. UU. requiere visa americana vigente si se elige escala en LAX/SFO",
+          portalName: "Portal Oficial e-Visa Turquía",
+          portalUrl: "https://www.evisa.gov.tr",
+          status: "free"
+        }
+      ],
+      itinerary: [
+        { day: 1, date: "Vie 16 jul 2027", cityId: "flight", location: "CDMX (MEX) → En vuelo", title: "Salida nocturna desde Ciudad de México", transport: "Vuelo internacional Open-Jaw (Opción EE. UU., Turkish Estambul o ANA Tokio)", details: "Presentarse 3.5 h antes en MEX. Documentar maletas hasta Ho Chi Minh (SGN)." },
+        { day: 2, date: "Sáb 17 jul 2027", cityId: "flight", location: "En tránsito / Escala larga aprovechable", title: "Cruce de husos horarios o escala turística diurna", transport: "Escala en Estambul (Touristanbul gratis), Tokio (Naritasan) o hub EE. UU.", details: "Aprovechar la escala diurna sin pagar hotel según la aerolínea elegida." },
+        { day: 3, date: "Dom 18 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Llegada a Saigón y adaptación", transport: "Grab / taxi oficial aeropuerto SGN → Distrito 1 (~35 min, ~$8 USD)", details: "Check-in en Golden Queen Aparthotel (4 noches). Paseo tranquilo por Nguyen Hue y cena vietnamita ligera." },
+        { day: 4, date: "Lun 19 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Historia y arquitectura del Distrito 1", transport: "Caminata + Grab económico", details: "Palacio de la Reunificación, Oficina Central de Correos, Museo de Vestigios de la Guerra y Mercado Ben Thanh." },
+        { day: 5, date: "Mar 20 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Excursión a los Túneles de Cu Chi", transport: "Tour guiado con A/C (08:00–14:30)", details: "Recorrido histórico por la mañana y tarde libre de descanso o mirador Bitexco." },
+        { day: 6, date: "Mié 21 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Día extra: Excursión al Delta del Mekong", transport: "Tour con A/C + paseo en bote por canales", details: "Gracias al ritmo de 5 destinos, disfrutan un día completo navegando por el Mekong, aldeas artesanales y frutas tropicales." },
+        { day: 7, date: "Jue 22 jul 2027", cityId: "bkk", location: "Ho Chi Minh → Bangkok (Tailandia)", title: "Vuelo directo a Bangkok (entrada única a Tailandia)", transport: "Vuelo Thai AirAsia / VietJet SGN → DMK (10:30–12:05, 1h 35m) + Grab a Sukhumvit", details: "Migración con Thai e-Visa + TDAC. Check-in en Tints of Blue Hotel (5 noches). Tarde relajada en Terminal 21." },
+        { day: 8, date: "Vie 23 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Bangkok Histórico y Río Chao Phraya", transport: "BTS + barco público Chao Phraya Express", details: "Gran Palacio, Wat Phra Kaew, Wat Pho (Buda Reclinado) y ferry a Wat Arun. Cena en Chinatown (Yaowarat)." },
+        { day: 9, date: "Sáb 24 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Mercado de Fin de Semana Chatuchak y descanso", transport: "MRT directo a Chatuchak (~20 min)", details: "Al caer en sábado, aprovechan el famoso mercado de Chatuchak por la mañana y tarde tranquila en la alberca del hotel o Parque Lumphini." },
+        { day: 10, date: "Dom 25 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Excursión a las ruinas de Ayutthaya", transport: "Van privada con A/C o tren (~1h 15m)", details: "Templos Patrimonio UNESCO (Wat Mahathat, Wat Chaiwatthanaram) regresando a media tarde." },
+        { day: 11, date: "Lun 26 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Mercado del Tren Maeklong e ICONSIAM", transport: "Tour medio día + ferry por el río", details: "Visita matutina al Mercado del Tren Maeklong / mercado flotante; tarde con aire acondicionado en ICONSIAM." },
+        { day: 12, date: "Mar 27 jul 2027", cityId: "cnx", location: "Bangkok → Chiang Mai (Tailandia)", title: "Vuelo al norte y Ciudad Antigua", transport: "Vuelo doméstico DMK → CNX (09:30–10:45, 1h 15m) + Grab (15 min)", details: "Check-in en POR Thapae Gate (4 noches). Templos de la Ciudad Antigua (Wat Chedi Luang y Wat Phra Singh) y cena de Khao Soi." },
+        { day: 13, date: "Mié 28 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Templo Doi Suthep y barrio Nimman", transport: "Auto privado / Grab (~40 min)", details: "Subida en funicular/elevador a Wat Phra That Doi Suthep. Tarde de cafés y artesanías en Nimman o Night Bazaar." },
+        { day: 14, date: "Jue 29 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Santuario ético de elefantes", transport: "Traslado incluido (Elephant Nature Park)", details: "Experiencia ética de observación en las montañas verdes del norte." },
+        { day: 15, date: "Vie 30 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Día extra: Doi Inthanon o clase de cocina y spa", transport: "Excursión con A/C o día local tranquilo", details: "Día adicional para conocer el pico más alto de Tailandia (pagodas gemelas y cascadas) o disfrutar clase de cocina y masaje tradicional." },
+        { day: 16, date: "Sáb 31 jul 2027", cityId: "hkt", location: "Chiang Mai → Phuket (Tailandia)", title: "Vuelo directo al sur y Kata Beach", transport: "Vuelo directo CNX → HKT (10:15–12:20, 2h 05m) + traslado a Kata (~1h 10m)", details: "Check-in en Alura Boutique (3 noches). Tarde de descanso en Kata Beach." },
+        { day: 17, date: "Dom 1 ago 2027", cityId: "hkt", location: "Phuket (Tailandia)", title: "Bahía de Phang Nga y Mercado Dominical", transport: "Tour en barco en aguas protegidas", details: "Excursión por Bahía de Phang Nga (ideal en julio–agosto) y caminata nocturna por el Mercado Dominical de Phuket Old Town." },
+        { day: 18, date: "Lun 2 ago 2027", cityId: "hkt", location: "Phuket (Tailandia)", title: "Phuket Old Town, miradores y playa", transport: "Grab / taxi local por horas", details: "Thalang Road, Wat Chalong, miradores Karon/Promthep y tarde libre de playa." },
+        { day: 19, date: "Mar 3 ago 2027", cityId: "kul", location: "Phuket → Kuala Lumpur (Malasia)", title: "Vuelo a Malasia y llegada al centro", transport: "Vuelo AirAsia HKT → KUL (11:00–13:35, 1h 35m) + KLIA Ekspres o Grab", details: "Entrada sin visa con MDAC. Check-in en AnCasa Hotel Kuala Lumpur (3 noches). Paseo por Chinatown y Jalan Alor." },
+        { day: 20, date: "Mié 4 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Cuevas de Batu y Torres Petronas", transport: "Grab / tren KTM (~25 min)", details: "Cuevas de Batu por la mañana, KLCC Park y subida a las Torres Petronas (reservar con anticipación)." },
+        { day: 21, date: "Jue 5 ago 2027", cityId: "kul", location: "Kuala Lumpur (Malasia)", title: "Mercado Central, Plaza Merdeka y compras", transport: "LRT / caminata", details: "Recorrido cultural y compras finales en Bukit Bintang / Mercado Central." },
+        { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Kuala Lumpur (KUL) → CDMX (MEX)", title: "Vuelo de regreso a Ciudad de México", transport: "Vuelo internacional Open-Jaw KUL → (IST / NRT / LAX) → MEX", details: "Traslado a KLIA 3.5 h antes. Llegada a CDMX el mismo viernes 6 (vía Tokio/EE. UU.) o sábado 7 (vía Estambul/Dubái)." }
+      ]
+    }
+  }
 };

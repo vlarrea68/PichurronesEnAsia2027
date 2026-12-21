@@ -10,9 +10,9 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 - **Duración:** 19 noches efectivas en destino (18 jul – 6 ago 2027 · 22 días totales).
 - **Distribución de noches:** Ho Chi Minh (3) · Siem Reap (3) · Bangkok (4) · Chiang Mai (3) · Phuket (3) · Kuala Lumpur (3).
 - **Presupuesto Base Más Económico** *(ref. 21 dic 2026 · `1 USD = 19.95 MXN`)*:
-  - **Total 3 adultos (Hab. Triple):** **\$6,710 USD** (~**\$133,865 MXN**)
-  - **Costo por persona:** **\$2,237 USD** (~**\$44,622 MXN**)
-  - *Incluye vuelos internacionales, 5 vuelos internos directos con maleta de 20 kg, 19 noches de hotel (calif. ≥ 8.1/10) y visas oficiales.*
+  - **Escenario A (6 Destinos · 4 Países · 5 vuelos internos):** **\$6,710 USD** (~**\$133,865 MXN**) · **\$2,237 USD/persona**
+  - **Escenario B (5 Destinos · Sin Camboya · 4 vuelos internos):** **\$6,201 USD** (~**\$123,710 MXN**) · **\$2,067 USD/persona** → **ahorra \$509 USD en presupuesto base + ~\$316 USD en entradas/traslados de Angkor (~\$825 USD / ~\$16,459 MXN totales)** y da estancias más relajadas de 3 a 5 noches.
+  - *En el dashboard web puedes alternar entre Escenario A y Escenario B con un solo clic para actualizar mapa, presupuesto, vuelos, hoteles e itinerario.*
 
 ---
 

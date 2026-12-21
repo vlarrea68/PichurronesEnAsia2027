@@ -133,3 +133,31 @@
    - El itinerario actual contempla salida de Kuala Lumpur el **viernes 6 de agosto** (llegada a CDMX el mismo viernes 6 si se regresa vía Tokio o EE. UU.). Si prefieren regresar el **jueves 5 de agosto**, basta ajustar Kuala Lumpur de 3 a 2 noches (18 noches totales, reduciendo $55 USD en hotel).
 4. **Ventana ideal de compra:**
    - Monitorear tarifas Open-Jaw desde **noviembre 2026 hasta febrero 2027** (5 a 8 meses antes de julio 2027) y reservar los vuelos internos *low-cost* con 3 a 4 meses de anticipación (marzo–abril 2027), añadiendo el equipaje documentado al momento de la compra (en mostrador cuesta el doble).
+
+---
+
+## 8. Escenario B (2ª Búsqueda): 5 Destinos — Máximo Ahorro Económico (Sin Camboya)
+
+Al evaluar qué destino conviene eliminar para maximizar el ahorro económico y mejorar el ritmo del viaje (manteniendo las **19 noches** del 18 de julio al 6 de agosto de 2027), **quitar Siem Reap / Camboya (`SAI`)** resulta ser por mucho la opción más rentable:
+
+### Ruta Optimizada de 5 Destinos (0 Retrocesos · 3 Países)
+`CDMX (MEX) → Ho Chi Minh (4n) → Bangkok (5n) → Chiang Mai (4n) → Phuket (3n) → Kuala Lumpur (3n) → CDMX (MEX)`
+
+### Comparativa Directa: Escenario A (6 Destinos) vs. Escenario B (5 Destinos)
+*Base: Vuelo Int. Opción 1 (vía EE. UU.) + maleta 20 kg en low-cost + 19 noches en 1 Habitación Triple + Visas Oficiales (`19.95 MXN/USD`).*
+
+| Concepto | Escenario A (6 Destinos) | Escenario B (5 Destinos · Sin Camboya) | Diferencia / Ahorro |
+| :--- | :---: | :---: | :---: |
+| Vuelos Internacionales (3 adultos) | $3,840 USD | $3,840 USD | $0 |
+| Vuelos Internos Directos (c/20 kg) | $1,392 USD (5 tramos) | **$978 USD** (4 tramos) | **-$414 USD** |
+| Hospedaje 19 noches (Hab. Triple) | $1,175 USD | $1,188 USD | +$13 USD |
+| Visas Oficiales (3 adultos) | $303 USD (4 países) | **$195 USD** (3 países) | **-$108 USD** |
+| **TOTAL PRESUPUESTO BASE (3 Adultos)** | **$6,710 USD** (~$133,865 MXN) | **$6,201 USD** (~$123,710 MXN) | **-$509 USD** (~-$10,155 MXN) |
+| **Costo Base por Persona** | $2,237 USD | **$2,067 USD** | **-$170 USD / persona** |
+| *Ahorro extra en destino (no incluido en base)* | — | Sin pases Angkor ($186) ni traslados SAI (~$130) | **~-$316 USD** (~-$6,304 MXN) |
+| **AHORRO REAL COMBINADO ESTIMADO** | — | — | **~-$825 USD (~-$16,459 MXN)** |
+
+### ¿Por qué Siem Reap y no Phuket o Ho Chi Minh?
+- **Vs. quitar Phuket:** Quitar Phuket solo ahorra **~\$145 USD** en presupuesto base (siguen siendo 4 países y se conservan los dos vuelos internos más caros `SGN→SAI` y `SAI→DMK`, sustituyendo `CNX→HKT` + `HKT→KUL` por `CNX→KUL` ~\$117/p). Solo conviene quitar Phuket si Angkor Wat es irrenunciable y prefieren evitar el monzón.
+- **Ventaja del Escenario B:** Reemplaza `SGN→SAI` (\$115/p) + `SAI→DMK` (\$117/p) por un solo vuelo directo *low-cost* **`SGN→DMK` (\$72 base + \$22 maleta = \$94/p)**, elimina la e-Visa de Camboya (\$108 USD) y regala 3 noches extra para disfrutar el **Delta del Mekong**, **Chatuchak** y **Doi Inthanon** con un ritmo mucho más descansado.
+

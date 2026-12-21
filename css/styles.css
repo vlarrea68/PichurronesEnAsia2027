@@ -978,6 +978,139 @@ tbody tr:hover {
   color: var(--text-secondary);
 }
 
+/* Scenario Switcher & Side-by-Side Comparison */
+.scenario-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.scenario-tab {
+  text-align: left;
+  font-family: inherit;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.scenario-tab:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: var(--bg-elevated);
+}
+
+.scenario-tab.active {
+  border-color: var(--accent-cyan);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.08));
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), var(--shadow);
+}
+
+.scenario-tab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.scenario-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.scenario-tab-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.scenario-compare-box {
+  margin-top: 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.2rem;
+}
+
+.compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.compare-head h4 {
+  font-size: 0.98rem;
+  color: var(--accent-emerald);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.compare-metric {
+  background: rgba(7, 11, 20, 0.55);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+}
+
+.compare-metric .label {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.compare-metric .val {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+.compare-reasons {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.compare-reasons li {
+  padding-left: 1rem;
+  position: relative;
+}
+
+.compare-reasons li::before {
+  content: "✓";
+  color: var(--accent-emerald);
+  font-weight: 700;
+  position: absolute;
+  left: 0;
+}
+
+@media (max-width: 820px) {
+  .scenario-switcher {
+    grid-template-columns: 1fr;
+  }
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 1.25rem;

@@ -2,6 +2,7 @@
 
 (function () {
   const state = {
+    scenarioId: "six-cities", // "six-cities" | "five-cities"
     roomMode: "triple", // "triple" | "split"
     intlFlightId: "us-hub",
     bagMode: "20kg", // "20kg" | "carryon"
@@ -11,7 +12,28 @@
   };
 
   let map;
-  const hotelMarkers = {};
+  let routeLayerGroup;
+  let hotelMarkers = {};
+
+  function getActiveData(scenarioId = state.scenarioId) {
+    const sc = TRIP_DATA.scenarios[scenarioId];
+    if (scenarioId === "five-cities") {
+      return {
+        meta: sc,
+        destinations: sc.destinations,
+        internalFlights: sc.internalFlights,
+        visas: sc.visas,
+        itinerary: sc.itinerary
+      };
+    }
+    return {
+      meta: sc,
+      destinations: TRIP_DATA.destinations,
+      internalFlights: TRIP_DATA.internalFlights,
+      visas: TRIP_DATA.visas,
+      itinerary: TRIP_DATA.itinerary
+    };
+  }
 
   // Utilidades de formato
   const fmtUsd = (n) =>
@@ -37,24 +59,33 @@
       }
     ).addTo(map);
 
-    const routeCoords = TRIP_DATA.destinations.map((d) => d.coords);
+    routeLayerGroup = L.layerGroup().addTo(map);
+    renderMapLayers();
+  }
+
+  function renderMapLayers() {
+    if (!map || !routeLayerGroup) return;
+    routeLayerGroup.clearLayers();
+    hotelMarkers = {};
+
+    const active = getActiveData();
+    const routeCoords = active.destinations.map((d) => d.coords);
 
     // Línea secuencial principal
     L.polyline(routeCoords, {
-      color: "#38bdf8",
+      color: state.scenarioId === "five-cities" ? "#10b981" : "#38bdf8",
       weight: 3,
-      opacity: 0.85,
+      opacity: 0.88,
       dashArray: "8, 8"
-    }).addTo(map);
+    }).addTo(routeLayerGroup);
 
     // Marcadores de ciudad + marcadores diferenciados de hotel
-    TRIP_DATA.destinations.forEach((dest) => {
-      // Marcador numerado de ciudad
+    active.destinations.forEach((dest) => {
       const cityIcon = L.divIcon({
         className: "custom-city-pin",
         html: `<div style="
           width:26px;height:26px;border-radius:50%;
-          background:#0284c7;color:#fff;font-weight:700;font-size:12px;
+          background:${state.scenarioId === "five-cities" ? "#059669" : "#0284c7"};color:#fff;font-weight:700;font-size:12px;
           display:grid;place-items:center;border:2px solid #e0f2fe;
           box-shadow:0 0 12px rgba(56,189,248,0.75);
         ">${dest.order}</div>`,
@@ -63,13 +94,12 @@
       });
 
       L.marker(dest.coords, { icon: cityIcon })
-        .addTo(map)
+        .addTo(routeLayerGroup)
         .bindTooltip(`${dest.order}. ${dest.city} (${dest.nights} noches)`, {
           direction: "top",
           offset: [0, -10]
         });
 
-      // Marcador diferenciado de hotel propuesto
       const hotelIcon = L.divIcon({
         className: "custom-hotel-pin",
         html: `<div style="
@@ -95,7 +125,7 @@
       `;
 
       const marker = L.marker(dest.hotelCoords, { icon: hotelIcon })
-        .addTo(map)
+        .addTo(routeLayerGroup)
         .bindPopup(popupHtml, { maxWidth: 290 });
 
       hotelMarkers[dest.id] = marker;
@@ -106,8 +136,9 @@
 
   // 2. Renderizar Lista Lateral del Mapa
   function renderRouteSidebar() {
+    const active = getActiveData();
     const el = document.getElementById("route-sidebar");
-    el.innerHTML = TRIP_DATA.destinations
+    el.innerHTML = active.destinations
       .map((d) => {
         const nightly =
           state.roomMode === "triple"
@@ -140,7 +171,7 @@
       card.addEventListener("click", () => {
         const id = card.dataset.city;
         state.activeCityId = id;
-        const dest = TRIP_DATA.destinations.find((x) => x.id === id);
+        const dest = active.destinations.find((x) => x.id === id);
         if (dest && map) {
           map.flyTo(dest.hotelCoords, 12, { duration: 0.9 });
           setTimeout(() => {
@@ -152,32 +183,33 @@
     });
   }
 
-  // 3. Cálculos del Presupuesto
-  function computeBudget() {
+  // 3. Cálculos del Presupuesto (para cualquier escenario)
+  function computeBudget(scenarioId = state.scenarioId) {
     const n = TRIP_DATA.meta.travelers;
+    const active = getActiveData(scenarioId);
     const intlFlight = TRIP_DATA.internationalFlights.find(
       (f) => f.id === state.intlFlightId
     );
     const intlTotalUsd = intlFlight.pricePerPersonUsd * n;
 
-    const internalPerPersonUsd = TRIP_DATA.internalFlights.reduce((acc, f) => {
+    const internalPerPersonUsd = active.internalFlights.reduce((acc, f) => {
       const bag = state.bagMode === "20kg" ? f.baggage20kgUsd : 0;
       return acc + f.basePriceUsd + bag;
     }, 0);
     const internalTotalUsd = internalPerPersonUsd * n;
 
-    const hotelsTripleTotalUsd = TRIP_DATA.destinations.reduce(
+    const hotelsTripleTotalUsd = active.destinations.reduce(
       (acc, d) => acc + d.hotel.triplePriceNightUsd * d.nights,
       0
     );
-    const hotelsSplitTotalUsd = TRIP_DATA.destinations.reduce(
+    const hotelsSplitTotalUsd = active.destinations.reduce(
       (acc, d) => acc + d.hotel.doublePlusSingleNightUsd * d.nights,
       0
     );
     const hotelsTotalUsd =
       state.roomMode === "triple" ? hotelsTripleTotalUsd : hotelsSplitTotalUsd;
 
-    const visasPerPersonUsd = TRIP_DATA.visas.reduce(
+    const visasPerPersonUsd = active.visas.reduce(
       (acc, v) => acc + v.costUsd,
       0
     );
@@ -196,14 +228,35 @@
       roomSavingsUsd: hotelsSplitTotalUsd - hotelsTripleTotalUsd,
       visasTotalUsd,
       grandTotalUsd,
-      perPersonUsd: grandTotalUsd / n
+      perPersonUsd: grandTotalUsd / n,
+      internalCount: active.internalFlights.length,
+      destCount: active.destinations.length
     };
   }
 
   // 4. Renderizar Presupuesto y Tablas Dinámicas
   function renderBudget() {
-    const b = computeBudget();
+    const active = getActiveData();
+    const b = computeBudget(state.scenarioId);
+    const bSix = computeBudget("six-cities");
+    const bFive = computeBudget("five-cities");
+    const diffUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const n = TRIP_DATA.meta.travelers;
+
+    // Actualizar pestañas del Scenario Switcher y Hero
+    document.getElementById("tab-six-total").textContent = fmtUsd(bSix.grandTotalUsd);
+    document.getElementById("tab-five-total").textContent = fmtUsd(bFive.grandTotalUsd);
+    document.getElementById("tab-five-savings").textContent = fmtUsd(diffUsd);
+
+    document.getElementById("hero-badge").textContent = active.meta.badge;
+    document.getElementById("hero-headline").textContent = active.meta.headline;
+    document.getElementById("hero-summary").textContent = active.meta.summary;
+    document.getElementById("hero-cities-count").textContent = active.meta.citiesCount;
+    document.getElementById("hero-flights-sub").textContent = active.meta.flightsSub;
+    document.getElementById("map-route-badge").textContent =
+      `${b.destCount} Destinos · 0 Retrocesos`;
+    document.getElementById("internal-flights-heading").textContent =
+      `B. Vuelos Internos Directos (${b.internalCount} Tramos)`;
 
     // Hero KPIs
     document.getElementById("hero-total-usd").textContent = fmtUsd(b.grandTotalUsd);
@@ -223,7 +276,7 @@
     document.getElementById("flight-layover-note").textContent =
       b.intlFlight.layoverVisaNote;
 
-    const bagDiffPp = TRIP_DATA.internalFlights.reduce(
+    const bagDiffPp = active.internalFlights.reduce(
       (acc, f) => acc + f.baggage20kgUsd,
       0
     );
@@ -235,9 +288,9 @@
     // KPI Cards
     const kpis = [
       {
-        title: "Total 3 Adultos",
+        title: `Total 3 Adultos (${b.destCount} Dest.)`,
         usd: b.grandTotalUsd,
-        note: "Vuelos + 19 noches + Visas",
+        note: `Vuelos + 19 noches + Visas`,
         highlight: true
       },
       {
@@ -249,7 +302,7 @@
       {
         title: "Vuelos (Int. + Internos)",
         usd: b.intlTotalUsd + b.internalTotalUsd,
-        note: `${fmtUsd((b.intlTotalUsd + b.internalTotalUsd) / n)} / persona`,
+        note: `${fmtUsd((b.intlTotalUsd + b.internalTotalUsd) / n)} / persona (${b.internalCount} internos)`,
         highlight: false
       },
       {
@@ -276,7 +329,7 @@
     // Stacked Bar
     const rows = [
       { label: "Vuelos Internacionales", usd: b.intlTotalUsd, color: "#38bdf8" },
-      { label: "Vuelos Internos (5 tramos)", usd: b.internalTotalUsd, color: "#818cf8" },
+      { label: `Vuelos Internos (${b.internalCount} tramos)`, usd: b.internalTotalUsd, color: "#818cf8" },
       { label: `Hospedaje (${state.roomMode === "triple" ? "Triple" : "Doble + Senc."})`, usd: b.hotelsTotalUsd, color: "#f59e0b" },
       { label: "Visas y Trámites Oficiales", usd: b.visasTotalUsd, color: "#10b981" }
     ];
@@ -325,8 +378,49 @@
         </tr>
       `;
 
+    // Comparativa Directa Escenario A vs Escenario B
+    const extraDest = TRIP_DATA.scenarios["five-cities"].extraDestSavingsUsd;
+    const totalRealSavings = diffUsd + extraDest;
+    const cmpBox = document.getElementById("scenario-compare-box");
+    if (cmpBox) {
+      cmpBox.innerHTML = `
+        <div class="compare-head">
+          <h4>⚖️ Comparativa Directa: 6 Destinos (Escenario A) vs. 5 Destinos Sin Camboya (Escenario B)</h4>
+          <span class="badge badge-emerald">Ahorro Real Combinado: ~${fmtUsd(totalRealSavings)} (~${fmtMxn(totalRealSavings)})</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-metric">
+            <div class="label">Escenario A (6 Destinos)</div>
+            <div class="val mono">${fmtUsd(bSix.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSix.grandTotalUsd)} · 5 vuelos int.</div>
+          </div>
+          <div class="compare-metric">
+            <div class="label">Escenario B (5 Destinos · Sin Camboya)</div>
+            <div class="val mono" style="color:var(--accent-emerald);">${fmtUsd(bFive.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bFive.grandTotalUsd)} · 4 vuelos int.</div>
+          </div>
+          <div class="compare-metric">
+            <div class="label">Ahorro Base Directo</div>
+            <div class="val mono" style="color:var(--accent-cyan);">-${fmtUsd(diffUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">-${fmtMxn(diffUsd)} en vuelos + visas</div>
+          </div>
+          <div class="compare-metric">
+            <div class="label">+ Ahorro en Destino (Angkor)</div>
+            <div class="val mono" style="color:var(--accent-amber);">~-${fmtUsd(extraDest)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">3 pases ($186) + traslados SAI</div>
+          </div>
+        </div>
+        <ul class="compare-reasons">
+          ${TRIP_DATA.scenarios["five-cities"].whyThisCut.map((r) => `<li>${r}</li>`).join("")}
+        </ul>
+      `;
+    }
+
     renderIntlFlightsTable();
     renderLayoverGuides();
+    renderInternalFlightsTable();
+    renderHotelsTable();
+    renderVisasAndLinks();
     renderRouteSidebar();
   }
 
@@ -431,8 +525,9 @@
   }
 
   function renderInternalFlightsTable() {
+    const active = getActiveData();
     document.getElementById("internal-flights-body").innerHTML =
-      TRIP_DATA.internalFlights
+      active.internalFlights
         .map(
           (f) => `
           <tr>
@@ -451,8 +546,9 @@
   }
 
   function renderHotelsTable() {
+    const active = getActiveData();
     document.getElementById("hotels-table-body").innerHTML =
-      TRIP_DATA.destinations
+      active.destinations
         .map((d) => {
           const h = d.hotel;
           const totalTriple = h.triplePriceNightUsd * d.nights;
@@ -479,10 +575,11 @@
 
   // 6. Itinerario Día por Día
   function renderItinerary() {
+    const active = getActiveData();
     const filters = [
       { id: "all", label: "Todos (22 días)" },
       { id: "flight", label: "✈️ Vuelos Int." },
-      ...TRIP_DATA.destinations.map((d) => ({
+      ...active.destinations.map((d) => ({
         id: d.id,
         label: `${d.order}. ${d.city.split(" (")[0]}`
       }))
@@ -508,8 +605,8 @@
 
     const items =
       state.itineraryFilter === "all"
-        ? TRIP_DATA.itinerary
-        : TRIP_DATA.itinerary.filter((i) => i.cityId === state.itineraryFilter);
+        ? active.itinerary
+        : active.itinerary.filter((i) => i.cityId === state.itineraryFilter);
 
     document.getElementById("itinerary-timeline").innerHTML = items
       .map(
@@ -531,8 +628,9 @@
 
   // 7. Visas y Ligas
   function renderVisasAndLinks() {
+    const active = getActiveData();
     const n = TRIP_DATA.meta.travelers;
-    document.getElementById("visas-table-body").innerHTML = TRIP_DATA.visas
+    document.getElementById("visas-table-body").innerHTML = active.visas
       .map(
         (v) => `
         <tr>
@@ -684,6 +782,19 @@
 
   // 9. Listeners de Controles
   function bindControls() {
+    document.querySelectorAll("[data-scenario]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.scenarioId = btn.dataset.scenario;
+        state.itineraryFilter = "all";
+        state.activeCityId = "sgn";
+        document.querySelectorAll("[data-scenario]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMapLayers();
+        renderItinerary();
+        renderBudget();
+      });
+    });
+
     document.querySelectorAll("[data-room]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.roomMode = btn.dataset.room;
