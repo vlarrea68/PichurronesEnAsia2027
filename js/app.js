@@ -199,40 +199,42 @@
         iconAnchor: [13, 13]
       });
 
-      L.marker(dest.coords, { icon: cityIcon })
+      const cityMarker = L.marker(dest.coords, { icon: cityIcon, zIndexOffset: 1000 })
         .addTo(routeLayerGroup)
         .bindTooltip(`${dest.order}. ${dest.city} (${dest.nights} noches)`, {
           direction: "top",
-          offset: [0, -10]
+          offset: [0, -12]
         });
 
       const hotelIcon = L.divIcon({
         className: "custom-hotel-pin",
         html: `<div style="
-          width:28px;height:28px;border-radius:8px;
-          background:#f59e0b;color:#0f172a;font-size:14px;
+          width:24px;height:24px;border-radius:7px;
+          background:#f59e0b;color:#0f172a;font-size:12px;
           display:grid;place-items:center;border:2px solid #fef3c7;
-          box-shadow:0 0 12px rgba(245,158,11,0.75);
+          box-shadow:0 0 10px rgba(245,158,11,0.75);
         ">🏨</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
+        iconSize: [24, 24],
+        iconAnchor: [-10, 12]
       });
 
-      const h = dest.hotel;
+      const h = getEffectiveHotel(dest);
       const popupHtml = `
         <div class="popup-title">🏨 ${h.name}</div>
         <div class="popup-city">${dest.order}. ${dest.city}, ${dest.country} · ${dest.dates} (${dest.nights} noches)</div>
         <div class="popup-row"><strong>Zona:</strong> ${h.zone}</div>
-        <div class="popup-row"><strong>Calificación:</strong> ★ ${h.rating}/10 (${h.platform})</div>
+        <div class="popup-row"><strong>Calificación:</strong> ★ ${h.rating}/10 (Booking.com)</div>
         <div class="popup-row"><strong>Hab. Triple:</strong> ${fmtUsd(h.triplePriceNightUsd)}/noche (Total: ${fmtUsd(h.triplePriceNightUsd * dest.nights)})</div>
         <div class="popup-row"><strong>Doble + Sencilla:</strong> ${fmtUsd(h.doublePlusSingleNightUsd)}/noche</div>
-        <div class="popup-row"><strong>Configuración:</strong> ${h.roomConfig}</div>
+        <div class="popup-row"><strong>Configuración:</strong> 🚿 Baño privado · ${h.roomConfig}</div>
         <a class="popup-link" href="${h.url}" target="_blank" rel="noopener noreferrer">Ver hotel en Booking.com ↗</a>
       `;
 
-      const marker = L.marker(dest.hotelCoords, { icon: hotelIcon })
+      const marker = L.marker(dest.hotelCoords, { icon: hotelIcon, zIndexOffset: 500 })
         .addTo(routeLayerGroup)
         .bindPopup(popupHtml, { maxWidth: 290 });
+
+      cityMarker.bindPopup(popupHtml, { maxWidth: 290 });
 
       hotelMarkers[dest.id] = marker;
     });
