@@ -57,6 +57,7 @@
           <strong class="mono" id="param-nights-label">19 noches en destino (22 días)</strong>
         </div>
         <div class="date-actions">
+          <button type="button" class="filter-pill" id="btn-dynamic-pdf-top" style="border-color:rgba(56,189,248,0.65);color:#7dd3fc;font-weight:600;" title="Abre una vista ejecutiva lista para Guardar como PDF con tus fechas, noches y hoteles seleccionados">🖨️ PDF con mis fechas</button>
           <button type="button" class="filter-pill" id="btn-copy-share-url" title="Copia un enlace con este escenario, fechas y noches exactas">🔗 Copiar liga</button>
           <button type="button" class="filter-pill" id="btn-reset-dates" title="Restaurar fechas y noches originales">↺ Restaurar</button>
           <a id="btn-google-flights-alert" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer" class="filter-pill" style="text-decoration:none;border-color:rgba(16,185,129,0.5);color:#6ee7b7;" title="Abre Google Flights con tus fechas y 3 adultos para activar alertas de precio">🔔 Cotizar / Alerta Google Flights ↗</a>
@@ -178,11 +179,14 @@
           <strong>Triple vs. Doble + Sencilla</strong>.
         </p>
         <div class="pdf-actions-row">
-          <a id="btn-download-pdf" href="pdfs/Escenario_A_6_Destinos_Original.pdf" download="Escenario_A_6_Destinos_Original.pdf" class="pdf-download-btn">
-            ⬇️ Descargar PDF de este Escenario
+          <button type="button" id="btn-dynamic-pdf-hero" class="pdf-download-btn" style="background:linear-gradient(135deg,#0284c7,#0d9488);border:none;cursor:pointer;">
+            🖨️ Generar PDF con mis Fechas Actuales
+          </button>
+          <a id="btn-download-pdf" href="pdfs/Escenario_A_6_Destinos_Original.pdf" download="Escenario_A_6_Destinos_Original.pdf" class="pdf-download-btn pdf-view-btn">
+            ⬇️ PDF Base (16 Jul – 6 Ago)
           </a>
           <a id="btn-view-pdf" href="pdfs/Escenario_A_6_Destinos_Original.pdf" target="_blank" rel="noopener noreferrer" class="pdf-download-btn pdf-view-btn">
-            👁️ Abrir PDF en navegador ↗
+            👁️ Ver PDF Base ↗
           </a>
         </div>
       </div>
@@ -513,7 +517,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="js/data.js?v=21"></script>
-  <script src="js/app.js?v=21"></script>
+  <script src="js/data.js?v=22"></script>
+  <script src="js/app.js?v=22"></script>
 </body>
 </html>

@@ -748,7 +748,7 @@
     if (pdfBtn && pdfInfo) {
       pdfBtn.href = pdfInfo.path;
       pdfBtn.setAttribute("download", pdfInfo.name);
-      pdfBtn.textContent = `⬇️ Descargar PDF (${pdfInfo.label.split(" · ")[0]})`;
+      pdfBtn.textContent = `⬇️ PDF Base (${pdfInfo.label.split(" · ")[0]})`;
     }
     if (pdfViewBtn && pdfInfo) {
       pdfViewBtn.href = pdfInfo.path;
@@ -1711,6 +1711,12 @@
       });
     }
 
+    // Botones de PDF Dinámico con fechas, noches y hoteles actuales
+    const dynPdfTop = document.getElementById("btn-dynamic-pdf-top");
+    const dynPdfHero = document.getElementById("btn-dynamic-pdf-hero");
+    if (dynPdfTop) dynPdfTop.addEventListener("click", openDynamicPrintPdf);
+    if (dynPdfHero) dynPdfHero.addEventListener("click", openDynamicPrintPdf);
+
     const resetBtn = document.getElementById("btn-reset-checklist");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
@@ -1727,6 +1733,402 @@
         link.classList.add("active");
       });
     });
+  }
+
+  // Generador de PDF Ejecutivo Dinámico en Vivo (fechas, noches, hoteles y vuelo activos)
+  function buildDynamicRouteSvg(destinations, accent) {
+    const asiaDests = destinations.filter((d) => !d.excludeFromAsiaMap);
+    const W = 720;
+    const H = 265;
+    const minLon = 96.0;
+    const maxLon = 109.5;
+    const minLat = 0.0;
+    const maxLat = 20.5;
+    const proj = ([lat, lon]) => {
+      const x = 85 + ((lon - minLon) / (maxLon - minLon)) * (W - 170);
+      const y = H - 42 - ((lat - minLat) / (maxLat - minLat)) * (H - 82);
+      return [x, y];
+    };
+    const pts = asiaDests.map((d) => ({ d, xy: proj(d.coords) }));
+    const polyPoints = pts.map((p) => `${p.xy[0].toFixed(1)},${p.xy[1].toFixed(1)}`).join(" ");
+    const altOffsets = [[-17, -11], [-17, 11], [17, -11], [17, 11]];
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="232" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc;border-radius:12px;border:1px solid #cbd5e1;">
+        <defs>
+          <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="${W}" height="${H}" fill="#f8fafc" />
+        <rect width="${W}" height="${H}" fill="url(#grid)" />
+        <text x="16" y="20" fill="#334155" font-size="10.5" font-family="Segoe UI, Arial, sans-serif" font-weight="700">MAPA ESQUEMÁTICO DE RUTA PERSONALIZADA Y 5 HOTELES POR CIUDAD (0 RETROCESOS)</text>
+        <polyline points="${polyPoints}" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="7,6" opacity="0.95" />
+        ${pts
+          .map(({ d, xy }) => {
+            const [x, y] = xy;
+            const optsCount = getHotelOptionsForDest(d).length;
+            const labelX = x + (x > W - 165 ? -24 : 24);
+            const anchor = x > W - 165 ? "end" : "start";
+            const altDots = altOffsets
+              .slice(0, Math.max(0, optsCount - 1))
+              .map(
+                ([dx, dy]) =>
+                  `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="4.3" fill="#10b981" stroke="#ffffff" stroke-width="1.2" />`
+              )
+              .join("");
+            return `
+              ${altDots}
+              <circle cx="${(x + 12).toFixed(1)}" cy="${(y - 12).toFixed(1)}" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.3" />
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${accent}" stroke="#ffffff" stroke-width="2" />
+              <text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, Arial">${d.order}</text>
+              <text x="${labelX.toFixed(1)}" y="${(y - 2).toFixed(1)}" text-anchor="${anchor}" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Segoe UI, Arial">${d.city.split(" (")[0]} (${d.nights}n)</text>
+              <text x="${labelX.toFixed(1)}" y="${(y + 11).toFixed(1)}" text-anchor="${anchor}" fill="#475569" font-size="9" font-family="Segoe UI, Arial">${d.airport} · ${d.dates.replace(" 2027", "")}</text>
+            `;
+          })
+          .join("")}
+        <circle cx="24" cy="${H - 14}" r="5.5" fill="${accent}" />
+        <text x="34" y="${H - 10}" fill="#334155" font-size="9" font-family="Segoe UI, Arial">Ciudad / Orden</text>
+        <circle cx="130" cy="${H - 14}" r="5" fill="#f59e0b" />
+        <text x="140" y="${H - 10}" fill="#334155" font-size="9" font-family="Segoe UI, Arial">Hotel Seleccionado</text>
+        <circle cx="255" cy="${H - 14}" r="4.5" fill="#10b981" />
+        <text x="265" y="${H - 10}" fill="#334155" font-size="9" font-family="Segoe UI, Arial">4 Alternativas Económicas (Baño Privado)</text>
+      </svg>
+    `;
+  }
+
+  function openDynamicPrintPdf() {
+    const win = window.open("", "_blank");
+    if (!win) {
+      alert("Tu navegador bloqueó la ventana emergente. Permite popups para generar el PDF con tus fechas actuales.");
+      return;
+    }
+
+    const active = getActiveData();
+    const b = computeBudget(state.scenarioId);
+    const ts = active.tripStats;
+    const spanRange = fmtRangeDates(ts.departDateObj, ts.returnDateObj);
+    const n = TRIP_DATA.meta.travelers;
+    const roomLabel = state.roomMode === "triple" ? "1 Habitación Triple" : "1 Doble + 1 Sencilla";
+    const bagLabel = state.bagMode === "20kg" ? "Con equipaje 20 kg" : "Solo equipaje de mano (7–10 kg)";
+
+    const accentMap = {
+      "six-cities": "#0284c7",
+      "five-cities": "#059669",
+      "six-cities-ultra": "#d97706",
+      "six-cities-cnx-end": "#4f46e5",
+      "six-cities-disney": "#e11d48",
+      "budget-6500-no-us": "#0d9488",
+      "six-cities-no-us-smart-bag": "#0891b2",
+      "antigravity-signature": "#b45309",
+      "five-cities-no-kul-cnx-end": "#9333ea"
+    };
+    const accent = accentMap[state.scenarioId] || "#0284c7";
+
+    const resolveAsset = (rel) => {
+      try {
+        return new URL(rel, window.location.href).href;
+      } catch {
+        return rel;
+      }
+    };
+
+    const isH = state.scenarioId === "antigravity-signature";
+    const galleryCards = isH
+      ? TRIP_DATA.scenarios["antigravity-signature"].showcaseCards
+      : active.destinations
+          .map((d) => {
+            const m = TRIP_DATA.destinationShowcase && TRIP_DATA.destinationShowcase[d.id];
+            if (!m) return null;
+            return {
+              city: `${d.order === 0 ? "🎢" : d.order + "."} ${d.city}`,
+              nights: `${d.nights} ${d.nights === 1 ? "Noche" : "Noches"} (${d.dates.replace(" 2027", "")})`,
+              image: m.image,
+              tagline: m.tagline,
+              experiences: m.experiences
+            };
+          })
+          .filter(Boolean);
+
+    const hotelsSectionHtml = active.destinations
+      .map((d) => {
+        const opts = getHotelOptionsForDest(d);
+        const eff = getEffectiveHotel(d);
+        return `
+          <div style="margin-bottom:8px;break-inside:avoid;">
+            <div style="font-size:9pt;font-weight:700;color:#0f172a;margin-bottom:3px;">
+              ${d.order === 0 ? "🎢" : d.order + "."} ${d.city} · ${d.nights} ${d.nights === 1 ? "noche" : "noches"} (${d.dates})
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Opción de Hotel (Baño Privado)</th>
+                  <th>Zona</th>
+                  <th>Calif.</th>
+                  <th>Triple / Noche</th>
+                  <th>Doble+Senc / Noche</th>
+                  <th>Total (${d.nights}n · ${state.roomMode === "triple" ? "Triple" : "D+S"})</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${opts
+                  .map((h) => {
+                    const isSelected = h.id === eff.id || h.name === eff.name;
+                    const rate = state.roomMode === "triple" ? h.triplePriceNightUsd : h.doublePlusSingleNightUsd;
+                    return `
+                      <tr style="${isSelected ? "background:#ecfdf5;font-weight:700;" : ""}">
+                        <td>${isSelected ? "✅ " : ""}${h.name}${h.isBase ? " <span style='color:#0284c7;font-size:7.5pt;'>(Base)</span>" : ""}</td>
+                        <td>${h.zone}</td>
+                        <td>${h.rating}/10</td>
+                        <td>${fmtUsd(h.triplePriceNightUsd)}</td>
+                        <td>${fmtUsd(h.doublePlusSingleNightUsd)}</td>
+                        <td>${fmtUsd(rate * d.nights)}</td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      })
+      .join("");
+
+    const internalRowsHtml = active.internalFlights
+      .map((f) => {
+        const baseGroup = f.basePriceUsd * n;
+        const bagGroup =
+          state.bagMode === "20kg"
+            ? typeof f.groupBagTotalUsd === "number"
+              ? f.groupBagTotalUsd
+              : f.baggage20kgUsd * n
+            : 0;
+        const rowTotal = baseGroup + bagGroup;
+        return `
+          <tr>
+            <td><strong>${f.route}</strong></td>
+            <td>${f.date}</td>
+            <td>${f.airline}</td>
+            <td>${f.duration}</td>
+            <td>${fmtUsd(rowTotal)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pichurrones en Asia 2027 · ${active.meta.shortLabel} (${spanRange})</title>
+  <style>
+    @page { size: A4; margin: 13mm 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #ffffff; font-size: 9.8pt; line-height: 1.4; padding: 0 14px 24px; }
+    .toolbar { position: sticky; top: 0; z-index: 99; background: #0f172a; color: #f8fafc; padding: 10px 16px; margin: 0 -14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: 0 4px 12px rgba(15,23,42,0.25); }
+    .toolbar-info { font-size: 9.5pt; }
+    .toolbar-actions { display: flex; gap: 8px; }
+    .tb-btn { border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 9.5pt; cursor: pointer; }
+    .tb-primary { background: #0284c7; color: #ffffff; }
+    .tb-primary:hover { background: #0369a1; }
+    .tb-secondary { background: #334155; color: #f8fafc; }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none !important; }
+    }
+    .header { background: #f1f5f9 !important; color: #0f172a !important; padding: 15px 18px; border-radius: 12px; border: 1px solid #cbd5e1; border-left: 7px solid ${accent}; margin-bottom: 12px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 5px; flex-wrap: wrap; }
+    .header-meta { font-size: 8.5pt; color: #475569; font-weight: 600; }
+    .pill { display: inline-block; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: ${accent}; color: #ffffff; }
+    .header h1 { font-size: 15pt; margin-bottom: 4px; color: #0f172a; }
+    .header p { font-size: 8.8pt; color: #334155; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; }
+    .kpi.main { background: #eff6ff; border-color: ${accent}; }
+    .kpi .lbl { font-size: 7.3pt; text-transform: uppercase; color: #475569; font-weight: 700; }
+    .kpi .val { font-size: 12.5pt; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .kpi .sub { font-size: 7.8pt; color: #059669; font-weight: 600; }
+    h2 { font-size: 11pt; color: #0f172a; border-bottom: 2px solid ${accent}; padding-bottom: 3px; margin: 13px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-bottom: 8px; }
+    th, td { border: 1px solid #cbd5e1; padding: 5px 6.5px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #334155; font-size: 7.4pt; text-transform: uppercase; }
+    tr.total-row { background: #e0f2fe; font-weight: 700; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 6px; }
+    .photo-card { border: 1px solid #cbd5e1; border-radius: 9px; overflow: hidden; break-inside: avoid; background: #fff; }
+    .photo-card img { width: 100%; height: 118px; object-fit: cover; display: block; }
+    .photo-body { padding: 7px 9px; }
+    .photo-title { font-size: 9pt; font-weight: 700; display: flex; justify-content: space-between; }
+    .photo-tag { font-size: 7.8pt; color: ${accent}; font-weight: 600; margin: 2px 0 3px; }
+    .photo-body ul { margin-left: 14px; font-size: 7.8pt; color: #334155; }
+    .page-break { page-break-before: always; }
+    .it-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .it-card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; break-inside: avoid; font-size: 7.9pt; }
+    .it-head { display: flex; justify-content: space-between; font-weight: 700; color: ${accent}; margin-bottom: 2px; }
+    .footer { margin-top: 12px; padding-top: 6px; border-top: 1px solid #cbd5e1; font-size: 7.5pt; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-info">
+      <strong>Vista previa dinámica lista para PDF</strong> · ${active.meta.shortLabel} · ${spanRange} (${ts.totalNights} noches) · ${roomLabel}
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="tb-btn tb-primary" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
+      <button type="button" class="tb-btn tb-secondary" onclick="window.close()">✕ Cerrar</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="header-top">
+      <span class="pill">Pichurrones en Asia 2027 · PDF Dinámico Personalizado</span>
+      <span class="header-meta">3 Adultos · ${spanRange} (${ts.totalNights} noches / ${ts.totalCalDays} días) · TC $${state.fxRate.toFixed(2)} MXN</span>
+    </div>
+    <h1>${active.meta.shortLabel}</h1>
+    <p><strong>Ruta:</strong> ${active.meta.headline}</p>
+    <p style="margin-top:3px;"><strong>Configuración activa:</strong> ${roomLabel} · ${b.intlFlight.name} · ${bagLabel}</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi main">
+      <div class="lbl">Total 3 Adultos</div>
+      <div class="val">${fmtUsd(b.grandTotalUsd)}</div>
+      <div class="sub">${fmtMxn(b.grandTotalUsd)}</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Por Persona</div>
+      <div class="val">${fmtUsd(b.perPersonUsd)}</div>
+      <div class="sub">${fmtMxn(b.perPersonUsd)}</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Hospedaje (${ts.totalNights}n)</div>
+      <div class="val">${fmtUsd(b.hotelsTotalUsd)}</div>
+      <div class="sub">${roomLabel}</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Visas y Trámites</div>
+      <div class="val">${fmtUsd(b.visasTotalUsd)}</div>
+      <div class="sub">${b.needsUsVisa ? "Incluye Visa USA + Gestión" : "$0 Visa EE. UU."}</div>
+    </div>
+  </div>
+
+  ${buildDynamicRouteSvg(active.destinations, accent)}
+
+  <h2>1. Resumen de Presupuesto Personalizado (3 Adultos)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Concepto</th>
+        <th>Detalle Seleccionado</th>
+        <th>Por Persona</th>
+        <th>Total 3 Adultos (USD)</th>
+        <th>Total (MXN)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Vuelo Internacional</strong></td>
+        <td>${b.intlFlight.name} (${b.intlFlight.airlines})</td>
+        <td>${fmtUsd(b.intlFlight.pricePerPersonUsd)}</td>
+        <td>${fmtUsd(b.intlTotalUsd)}</td>
+        <td>${fmtMxn(b.intlTotalUsd)}</td>
+      </tr>
+      <tr>
+        <td><strong>Vuelos Internos (${b.internalCount})</strong></td>
+        <td>${bagLabel}</td>
+        <td>${fmtUsd(b.internalTotalUsd / n)}</td>
+        <td>${fmtUsd(b.internalTotalUsd)}</td>
+        <td>${fmtMxn(b.internalTotalUsd)}</td>
+      </tr>
+      <tr>
+        <td><strong>Hospedaje (${ts.totalNights} noches)</strong></td>
+        <td>${roomLabel} con hoteles activos seleccionados</td>
+        <td>${fmtUsd(b.hotelsTotalUsd / n)}</td>
+        <td>${fmtUsd(b.hotelsTotalUsd)}</td>
+        <td>${fmtMxn(b.hotelsTotalUsd)}</td>
+      </tr>
+      <tr>
+        <td><strong>Visas y Permisos</strong></td>
+        <td>${b.needsUsVisa ? "e-Visas Asia + Visa EE. UU. ($555 + $6,000 MXN gestión)" : "Solo e-Visas / permisos de Asia ($0 Visa EE. UU.)"}</td>
+        <td>${fmtUsd(b.visasTotalUsd / n)}</td>
+        <td>${fmtUsd(b.visasTotalUsd)}</td>
+        <td>${fmtMxn(b.visasTotalUsd)}</td>
+      </tr>
+      ${
+        b.extraActivityUsd > 0
+          ? `<tr><td><strong>Actividad Extra</strong></td><td>${b.extraActivityLabel}</td><td>${fmtUsd(b.extraActivityUsd / n)}</td><td>${fmtUsd(b.extraActivityUsd)}</td><td>${fmtMxn(b.extraActivityUsd)}</td></tr>`
+          : ""
+      }
+      <tr class="total-row">
+        <td colspan="2">TOTAL ESTIMADO PERSONALIZADO</td>
+        <td>${fmtUsd(b.perPersonUsd)}</td>
+        <td>${fmtUsd(b.grandTotalUsd)}</td>
+        <td>${fmtMxn(b.grandTotalUsd)}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Vuelos Internos con tus Fechas Actualizadas</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ruta</th>
+        <th>Fecha Calculada</th>
+        <th>Aerolínea Sugerida</th>
+        <th>Duración</th>
+        <th>Total 3 Adultos</th>
+      </tr>
+    </thead>
+    <tbody>${internalRowsHtml}</tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>3. Comparador de Hoteles con Baño Privado (5 por Ciudad · ✅ Activo)</h2>
+  ${hotelsSectionHtml}
+
+  <div class="page-break"></div>
+  <h2>4. Destinos y Experiencias del Recorrido</h2>
+  <div class="gallery">
+    ${galleryCards
+      .map(
+        (c) => `
+      <div class="photo-card">
+        <img src="${resolveAsset(c.image)}" alt="${c.city}" />
+        <div class="photo-body">
+          <div class="photo-title"><span>${c.city}</span><span style="color:${accent};font-size:8pt;">${c.nights}</span></div>
+          <div class="photo-tag">${c.tagline}</div>
+          <ul>${(c.experiences || []).slice(0, 3).map((e) => `<li>${e}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `
+      )
+      .join("")}
+  </div>
+
+  <div class="page-break"></div>
+  <h2>5. Itinerario Día por Día (${spanRange})</h2>
+  <div class="it-grid">
+    ${active.itinerary
+      .map(
+        (it) => `
+      <div class="it-card">
+        <div class="it-head"><span>Día ${it.day} · ${it.date}</span><span>${it.city}</span></div>
+        <div><strong>${it.title}</strong></div>
+        <div style="color:#475569;margin-top:2px;">${it.details}</div>
+      </div>
+    `
+      )
+      .join("")}
+  </div>
+
+  <div class="footer">
+    Pichurrones en Asia 2027 · PDF dinámico generado desde el dashboard con fechas ${spanRange} · Precios de referencia en USD/MXN sujetos a disponibilidad al reservar.
+  </div>
+</body>
+</html>`;
+
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
   }
 
   // Boot
