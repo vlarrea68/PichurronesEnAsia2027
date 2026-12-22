@@ -784,8 +784,8 @@ const TRIP_DATA = {
         "Fuegos artificiales sobre el castillo antes de recoger maletas y dormir 14h en el vuelo a Asia."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Disneyland California recorrido completo", url: "https://www.youtube.com/results?search_query=Disneyland+Park+California+4K+walking+tour+fireworks" },
-        { label: "▶ Ver video: Star Wars Galaxy's Edge Anaheim", url: "https://www.youtube.com/results?search_query=Disneyland+Star+Wars+Galaxys+Edge+4K+tour" }
+        { label: "▶ Video en español: Disneyland California recorrido y consejos", url: "https://www.youtube.com/results?search_query=Disneyland+California+guia+recorrido+completo+en+español" },
+        { label: "▶ Video en español: Star Wars Galaxy's Edge Anaheim", url: "https://www.youtube.com/results?search_query=Disneyland+Star+Wars+Galaxys+Edge+California+en+español" }
       ]
     },
     sgn: {
@@ -798,8 +798,8 @@ const TRIP_DATA = {
         "Paseo nocturno por Nguyen Hue, Mercado Ben Thanh y gastronomía vietnamita (pho, banh mi y café con huevo)."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Ciudad Ho Chi Minh (Saigón) guía visual", url: "https://www.youtube.com/results?search_query=Ho+Chi+Minh+City+Saigon+Vietnam+4K+travel+guide" },
-        { label: "▶ Ver video: Túneles de Cu Chi y Delta del Mekong", url: "https://www.youtube.com/results?search_query=Cu+Chi+Tunnels+Mekong+Delta+day+trip+Ho+Chi+Minh+4K" }
+        { label: "▶ Video en español: Qué ver en Ciudad Ho Chi Minh (Saigón)", url: "https://www.youtube.com/results?search_query=que+ver+en+Ho+Chi+Minh+Saigon+Vietnam+guia+de+viaje+en+español" },
+        { label: "▶ Video en español: Túneles de Cu Chi y Delta del Mekong", url: "https://www.youtube.com/results?search_query=Tuneles+de+Cu+Chi+y+Delta+del+Mekong+Vietnam+en+español" }
       ]
     },
     sai: {
@@ -812,8 +812,8 @@ const TRIP_DATA = {
         "Templo rosado Banteay Srei y veladas relajadas en Old Market y Pub Street."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Amanecer en Angkor Wat y Ta Prohm", url: "https://www.youtube.com/results?search_query=Angkor+Wat+sunrise+Siem+Reap+Cambodia+4K+travel+guide" },
-        { label: "▶ Ver video: Siem Reap Pub Street y templos de Angkor", url: "https://www.youtube.com/results?search_query=Siem+Reap+Angkor+Thom+Bayon+Ta+Prohm+4K" }
+        { label: "▶ Video en español: Amanecer en Angkor Wat y Ta Prohm", url: "https://www.youtube.com/results?search_query=Angkor+Wat+Camboya+amanecer+guia+de+viaje+en+español" },
+        { label: "▶ Video en español: Qué ver en Siem Reap y templos de Angkor", url: "https://www.youtube.com/results?search_query=que+ver+en+Siem+Reap+templos+de+Angkor+Camboya+en+español" }
       ]
     },
     bkk: {
@@ -826,8 +826,8 @@ const TRIP_DATA = {
         "Mercado flotante interior de ICONSIAM, Chinatown (Yaowarat) y ropa a súper precio en Pratunam / Platinum Mall."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Bangkok y Wat Arun al atardecer", url: "https://www.youtube.com/results?search_query=Bangkok+Chao+Phraya+River+Wat+Arun+sunset+4K+travel+guide" },
-        { label: "▶ Ver video: Comida y ICONSIAM Bangkok", url: "https://www.youtube.com/results?search_query=Bangkok+ICONSIAM+indoor+floating+market+tour+4K" }
+        { label: "▶ Video en español: Qué ver en Bangkok y Wat Arun", url: "https://www.youtube.com/results?search_query=que+ver+en+Bangkok+Tailandia+Wat+Arun+guia+de+viaje+en+español" },
+        { label: "▶ Video en español: Comida callejera e ICONSIAM Bangkok", url: "https://www.youtube.com/results?search_query=Bangkok+ICONSIAM+mercado+flotante+comida+en+español" }
       ]
     },
     cnx: {
@@ -840,8 +840,8 @@ const TRIP_DATA = {
         "Clase de cocina en granja orgánica, Sunday Walking Street, noche de Jazz y opción de Templo Blanco (Chiang Rai)."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=Chiang+Mai+Thailand+4K+travel+guide+Doi+Suthep+Elephant+Nature+Park" },
-        { label: "▶ Ver video 4K: Templo Blanco Chiang Rai", url: "https://www.youtube.com/results?search_query=Wat+Rong+Khun+White+Temple+Chiang+Rai+4K" }
+        { label: "▶ Video en español: Qué ver en Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=que+ver+en+Chiang+Mai+Tailandia+santuario+elefantes+en+español" },
+        { label: "▶ Video en español: Templo Blanco de Chiang Rai", url: "https://www.youtube.com/results?search_query=Templo+Blanco+Chiang+Rai+Tailandia+guia+en+español" }
       ]
     },
     hkt: {
@@ -854,8 +854,8 @@ const TRIP_DATA = {
         "Tardes relajadas en Kata Beach, Templo Wat Chalong y atardecer en Cabo Promthep."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Bahía de Phang Nga y Phuket", url: "https://www.youtube.com/results?search_query=Phuket+Phang+Nga+Bay+Thailand+4K+travel+guide" },
-        { label: "▶ Ver video 4K: Phuket Old Town y Kata Beach", url: "https://www.youtube.com/results?search_query=Phuket+Old+Town+Sunday+Market+Kata+Beach+4K" }
+        { label: "▶ Video en español: Qué ver en Phuket y Bahía de Phang Nga", url: "https://www.youtube.com/results?search_query=que+ver+en+Phuket+Bahia+Phang+Nga+Tailandia+en+español" },
+        { label: "▶ Video en español: Phuket Old Town y playas", url: "https://www.youtube.com/results?search_query=Phuket+Old+Town+playas+consejos+viaje+en+español" }
       ]
     },
     kul: {
@@ -868,8 +868,8 @@ const TRIP_DATA = {
         "Chinatown (Petaling Street), Mercado Central y gastronomía malaya/china/india en Jalan Alor."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Kuala Lumpur y Torres Petronas de noche", url: "https://www.youtube.com/results?search_query=Kuala+Lumpur+Petronas+Twin+Towers+night+4K+travel+guide" },
-        { label: "▶ Ver video 4K: Cuevas de Batu y Jalan Alor", url: "https://www.youtube.com/results?search_query=Batu+Caves+Jalan+Alor+Kuala+Lumpur+4K" }
+        { label: "▶ Video en español: Qué ver en Kuala Lumpur y Torres Petronas", url: "https://www.youtube.com/results?search_query=que+ver+en+Kuala+Lumpur+Torres+Petronas+Malasia+en+español" },
+        { label: "▶ Video en español: Cuevas de Batu y comida en Jalan Alor", url: "https://www.youtube.com/results?search_query=Cuevas+de+Batu+Jalan+Alor+Kuala+Lumpur+en+español" }
       ]
     },
     usm: {
@@ -882,8 +882,8 @@ const TRIP_DATA = {
         "Templo del Gran Buda, Wat Plai Laem y vuelos boutique con sala VIP de Bangkok Airways gratis."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Koh Samui y Fisherman's Village", url: "https://www.youtube.com/results?search_query=Koh+Samui+Thailand+Fishermans+Village+Bophut+4K+travel" },
-        { label: "▶ Ver video 4K: Parque Marino Ang Thong", url: "https://www.youtube.com/results?search_query=Ang+Thong+National+Marine+Park+Koh+Samui+4K" }
+        { label: "▶ Video en español: Qué ver en Koh Samui y Fisherman's Village", url: "https://www.youtube.com/results?search_query=que+ver+en+Koh+Samui+Tailandia+guia+de+viaje+en+español" },
+        { label: "▶ Video en español: Excursión Parque Marino Ang Thong", url: "https://www.youtube.com/results?search_query=Parque+Nacional+Marino+Ang+Thong+Koh+Samui+en+español" }
       ]
     },
     sin: {
@@ -896,8 +896,8 @@ const TRIP_DATA = {
         "Cierre inolvidable en Jewel Changi Airport (cascada interior Rain Vortex de 40 m)."
       ],
       videos: [
-        { label: "▶ Ver video 4K: Singapur Gardens by the Bay y Marina Bay", url: "https://www.youtube.com/results?search_query=Singapore+Gardens+by+the+Bay+Supertree+Grove+light+show+4K" },
-        { label: "▶ Ver video 4K: Jewel Changi Airport Rain Vortex", url: "https://www.youtube.com/results?search_query=Jewel+Changi+Airport+Singapore+Rain+Vortex+4K" }
+        { label: "▶ Video en español: Qué ver en Singapur y Gardens by the Bay", url: "https://www.youtube.com/results?search_query=que+ver+en+Singapur+Gardens+by+the+Bay+guia+en+español" },
+        { label: "▶ Video en español: Aeropuerto Jewel Changi y cascada", url: "https://www.youtube.com/results?search_query=Aeropuerto+Jewel+Changi+Singapur+cascada+en+español" }
       ]
     }
   },
@@ -2474,8 +2474,8 @@ const TRIP_DATA = {
             "Excursión cómoda a las ruinas Patrimonio UNESCO de Ayutthaya."
           ],
           videos: [
-            { label: "▶ Ver video 4K: Bangkok y Wat Arun al atardecer", url: "https://www.youtube.com/results?search_query=Bangkok+Chao+Phraya+River+Wat+Arun+sunset+4K+travel+guide" },
-            { label: "▶ Ver video: Comida y ICONSIAM Bangkok", url: "https://www.youtube.com/results?search_query=Bangkok+ICONSIAM+indoor+floating+market+tour+4K" }
+            { label: "▶ Video en español: Qué ver en Bangkok y Wat Arun", url: "https://www.youtube.com/results?search_query=que+ver+en+Bangkok+Tailandia+Wat+Arun+guia+de+viaje+en+español" },
+            { label: "▶ Video en español: Comida callejera e ICONSIAM Bangkok", url: "https://www.youtube.com/results?search_query=Bangkok+ICONSIAM+mercado+flotante+comida+en+español" }
           ]
         },
         {
@@ -2490,8 +2490,8 @@ const TRIP_DATA = {
             "Vuelos directos con Bangkok Airways (incluye 20 kg y sala VIP boutique con snacks gratis)."
           ],
           videos: [
-            { label: "▶ Ver video 4K: Koh Samui y Fisherman's Village", url: "https://www.youtube.com/results?search_query=Koh+Samui+Thailand+Fishermans+Village+Bophut+4K+travel" },
-            { label: "▶ Ver video 4K: Parque Marino Ang Thong", url: "https://www.youtube.com/results?search_query=Ang+Thong+National+Marine+Park+Koh+Samui+4K" }
+            { label: "▶ Video en español: Qué ver en Koh Samui y Fisherman's Village", url: "https://www.youtube.com/results?search_query=que+ver+en+Koh+Samui+Tailandia+guia+de+viaje+en+español" },
+            { label: "▶ Video en español: Excursión Parque Marino Ang Thong", url: "https://www.youtube.com/results?search_query=Parque+Nacional+Marino+Ang+Thong+Koh+Samui+en+español" }
           ]
         },
         {
@@ -2506,8 +2506,8 @@ const TRIP_DATA = {
             "Cita de tatuaje hacia el cierre de Chiang Mai (ambiente limpio y sin playa después)."
           ],
           videos: [
-            { label: "▶ Ver video 4K: Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=Chiang+Mai+Thailand+4K+travel+guide+Doi+Suthep+Elephant+Nature+Park" },
-            { label: "▶ Ver video 4K: Templo Blanco Chiang Rai", url: "https://www.youtube.com/results?search_query=Wat+Rong+Khun+White+Temple+Chiang+Rai+4K" }
+            { label: "▶ Video en español: Qué ver en Chiang Mai, Doi Suthep y Elefantes", url: "https://www.youtube.com/results?search_query=que+ver+en+Chiang+Mai+Tailandia+santuario+elefantes+en+español" },
+            { label: "▶ Video en español: Templo Blanco de Chiang Rai", url: "https://www.youtube.com/results?search_query=Templo+Blanco+Chiang+Rai+Tailandia+guia+en+español" }
           ]
         },
         {
@@ -2522,8 +2522,8 @@ const TRIP_DATA = {
             "Cierre épico en Jewel Changi Airport (cascada interior Rain Vortex de 40 m) antes del vuelo directo."
           ],
           videos: [
-            { label: "▶ Ver video 4K: Singapur Gardens by the Bay y Marina Bay", url: "https://www.youtube.com/results?search_query=Singapore+Gardens+by+the+Bay+Supertree+Grove+light+show+4K" },
-            { label: "▶ Ver video 4K: Jewel Changi Airport Rain Vortex", url: "https://www.youtube.com/results?search_query=Jewel+Changi+Airport+Singapore+Rain+Vortex+4K" }
+            { label: "▶ Video en español: Qué ver en Singapur y Gardens by the Bay", url: "https://www.youtube.com/results?search_query=que+ver+en+Singapur+Gardens+by+the+Bay+guia+en+español" },
+            { label: "▶ Video en español: Aeropuerto Jewel Changi y cascada", url: "https://www.youtube.com/results?search_query=Aeropuerto+Jewel+Changi+Singapur+cascada+en+español" }
           ]
         }
       ],
