@@ -1,8 +1,13 @@
 // Lógica interactiva del Dashboard Sudeste Asiático 2027
 
 (function () {
+  const DEFAULT_DEPART = "2027-07-16";
+  const DEFAULT_RETURN = "2027-08-06";
+
   const state = {
-    scenarioId: "six-cities", // "six-cities" | ...
+    scenarioId: "six-cities",
+    departDate: DEFAULT_DEPART,
+    returnDate: DEFAULT_RETURN,
     roomMode: "triple", // "triple" | "split"
     intlFlightId: "us-hub",
     bagMode: "20kg", // "20kg" | "carryon"
@@ -12,6 +17,243 @@
     hotelCompareCityId: null,
     selectedHotels: {} // { [cityId]: hotelId } — overrides base hotel per city
   };
+
+  // Utilidades de fechas dinámicas (sin problemas de zona horaria usando mediodía UTC)
+  const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const DAYS_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+  function parseIsoDate(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  }
+
+  function addDays(dateObj, days) {
+    const d = new Date(dateObj.getTime());
+    d.setUTCDate(d.getUTCDate() + days);
+    return d;
+  }
+
+  function diffDays(a, b) {
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  function fmtShortDate(d, includeYear = false) {
+    const day = d.getUTCDate();
+    const mon = MONTHS_ES[d.getUTCMonth()];
+    return includeYear ? `${day} ${mon} ${d.getUTCFullYear()}` : `${day} ${mon}`;
+  }
+
+  function fmtDayDate(d) {
+    return `${DAYS_ES[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS_ES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  }
+
+  function fmtRangeDates(startD, endD) {
+    const sameMonth = startD.getUTCMonth() === endD.getUTCMonth() && startD.getUTCFullYear() === endD.getUTCFullYear();
+    if (sameMonth) {
+      return `${startD.getUTCDate()} – ${endD.getUTCDate()} ${MONTHS_ES[endD.getUTCMonth()]} ${endD.getUTCFullYear()}`;
+    }
+    return `${fmtShortDate(startD)} – ${fmtShortDate(endD, true)}`;
+  }
+
+  function getSeasonalAdvice(departIso) {
+    const d = parseIsoDate(departIso);
+    const m = d.getUTCMonth() + 1; // 1..12
+    const buyStart = addDays(d, -240);
+    const buyEnd = addDays(d, -150);
+    const visaWindow = addDays(d, -25);
+    const buyStr = `${MONTHS_ES[buyStart.getUTCMonth()]} ${buyStart.getUTCFullYear()} – ${MONTHS_ES[buyEnd.getUTCMonth()]} ${buyEnd.getUTCFullYear()}`;
+    const visaStr = fmtShortDate(visaWindow, true);
+
+    if (m >= 11 || m <= 2) {
+      return {
+        season: "Temporada Seca / Alta (Nov–Feb)",
+        weather: "Clima fresco y seco ideal en Bangkok, Chiang Mai, Angkor y Phuket; en Koh Samui puede llover en nov–dic.",
+        priceTip: "Vuelos y hoteles suelen subir +15% a +25% (especialmente dic–ene). Reservar con máxima anticipación.",
+        buyWindow: buyStr,
+        visaDate: visaStr,
+        badgeClass: "badge-amber"
+      };
+    }
+    if (m >= 3 && m <= 5) {
+      return {
+        season: "Temporada Cálida / Intermedia (Mar–May)",
+        weather: "Muy soleado y seco (33–38 °C). En abril se celebra Songkran (Año Nuevo Tailandés). Mar calmo en ambas costas.",
+        priceTip: "Tarifas intermedias con buenas ofertas hoteleras fuera de Semana Santa / Songkran.",
+        buyWindow: buyStr,
+        visaDate: visaStr,
+        badgeClass: "badge-cyan"
+      };
+    }
+    return {
+      season: "Verano / Temporada Verde (Jun–Oct)",
+      weather: "Lluvias breves vespertinas en Bangkok/Phuket (monzón Andamán), pero Koh Samui en temporada seca y Angkor verde espectacular.",
+      priceTip: "Hoteles en Asia más económicos; vuelos internacionales en temporada alta escolar (jul–ago).",
+      buyWindow: buyStr,
+      visaDate: visaStr,
+      badgeClass: "badge-emerald"
+    };
+  }
+
+  // Redistribuir noches proporcionalmente si el usuario cambia la duración total
+  function allocateNights(baseDests, targetNights) {
+    const baseTotal = baseDests.reduce((a, d) => a + d.nights, 0);
+    if (targetNights === baseTotal) return baseDests.map((d) => d.nights);
+
+    // Mantener fija 1 noche en Anaheim si es Escenario E
+    const fixedLax = baseDests[0] && baseDests[0].id === "lax";
+    const poolDests = fixedLax ? baseDests.slice(1) : baseDests;
+    const poolTarget = Math.max(poolDests.length, fixedLax ? targetNights - 1 : targetNights);
+    const poolBase = poolDests.reduce((a, d) => a + d.nights, 0);
+
+    const raw = poolDests.map((d) => (d.nights / poolBase) * poolTarget);
+    const floors = raw.map((v) => Math.max(1, Math.floor(v)));
+    let diff = poolTarget - floors.reduce((a, b) => a + b, 0);
+
+    // Repartir sobrante a los decimales más altos (o quitar de los mayores si diff < 0)
+    const orderIdx = raw
+      .map((v, i) => ({ i, frac: v - Math.floor(v), val: floors[i] }))
+      .sort((a, b) => (diff > 0 ? b.frac - a.frac : b.val - a.val));
+
+    let guard = 0;
+    while (diff !== 0 && guard < 100) {
+      for (const item of orderIdx) {
+        if (diff === 0) break;
+        if (diff > 0) {
+          floors[item.i] += 1;
+          diff -= 1;
+        } else if (floors[item.i] > 1) {
+          floors[item.i] -= 1;
+          diff += 1;
+        }
+      }
+      guard += 1;
+    }
+
+    return fixedLax ? [1, ...floors] : floors;
+  }
+
+  function applyDynamicDates(raw, scenarioId) {
+    const depD = parseIsoDate(state.departDate);
+    const retD = parseIsoDate(state.returnDate);
+    const totalCalDays = Math.max(7, diffDays(depD, retD) + 1);
+    const isDisney = scenarioId === "six-cities-disney";
+    // En Escenario E llegan a LAX la misma noche (depD), duermen 1n, vuelan a Asia día +1 y llegan día +3 (total noches = retD - depD - 2)
+    // En el resto, llegan a Asia depD + 2 días (total noches = retD - (depD + 2))
+    const arrivalD = addDays(depD, isDisney ? 0 : 2);
+    const effectiveNights = Math.max(
+      raw.destinations.length,
+      isDisney ? diffDays(depD, retD) - 2 : diffDays(arrivalD, retD)
+    );
+
+    const newNightsArr = allocateNights(raw.destinations, effectiveNights);
+
+    let cursor = new Date(arrivalD.getTime());
+    const destinations = raw.destinations.map((d, idx) => {
+      const n = newNightsArr[idx];
+      const start = new Date(cursor.getTime());
+      const end = addDays(start, n);
+      // En Escenario E, después de la noche en Anaheim (idx 0) hay 2 días de vuelo hacia Ho Chi Minh
+      cursor = isDisney && idx === 0 ? addDays(end, 2) : new Date(end.getTime());
+      return {
+        ...d,
+        nights: n,
+        dates: fmtRangeDates(start, end),
+        startDateObj: start,
+        endDateObj: end
+      };
+    });
+
+    // Actualizar fechas de vuelos internos según el checkout de cada ciudad origen
+    const asiaDests = destinations.filter((d) => !d.excludeFromAsiaMap);
+    const internalFlights = raw.internalFlights.map((f, idx) => {
+      const originDest = asiaDests[idx];
+      const flightDateStr = originDest ? fmtDayDate(originDest.endDateObj) : f.date;
+      return { ...f, date: flightDateStr };
+    });
+
+    // Actualizar fechas reales en el itinerario día por día
+    const itinerary = raw.itinerary.map((item, idx) => {
+      const itemDate = idx === raw.itinerary.length - 1 ? retD : addDays(depD, idx);
+      return {
+        ...item,
+        date: fmtDayDate(itemDate)
+      };
+    });
+
+    return {
+      ...raw,
+      destinations,
+      internalFlights,
+      itinerary,
+      tripStats: {
+        departDateObj: depD,
+        arrivalDateObj: isDisney ? depD : arrivalD,
+        returnDateObj: retD,
+        totalNights: destinations.reduce((a, d) => a + d.nights, 0),
+        totalCalDays
+      }
+    };
+  }
+
+  function syncUrlParams() {
+    try {
+      const url = new URL(window.location.href);
+      const letterMap = {
+        "six-cities": "A",
+        "five-cities": "B",
+        "six-cities-ultra": "C",
+        "six-cities-cnx-end": "D",
+        "six-cities-disney": "E",
+        "budget-6500-no-us": "F",
+        "six-cities-no-us-smart-bag": "G",
+        "antigravity-signature": "H",
+        "five-cities-no-kul-cnx-end": "I"
+      };
+      url.searchParams.set("escenario", letterMap[state.scenarioId] || "A");
+      url.searchParams.set("salida", state.departDate);
+      url.searchParams.set("regreso", state.returnDate);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Ignorar en file://
+    }
+  }
+
+  function loadUrlParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const esc = (params.get("escenario") || "").toUpperCase();
+      const idByLetter = {
+        A: "six-cities",
+        B: "five-cities",
+        C: "six-cities-ultra",
+        D: "six-cities-cnx-end",
+        E: "six-cities-disney",
+        F: "budget-6500-no-us",
+        G: "six-cities-no-us-smart-bag",
+        H: "antigravity-signature",
+        I: "five-cities-no-kul-cnx-end"
+      };
+      if (idByLetter[esc]) {
+        state.scenarioId = idByLetter[esc];
+        if (state.scenarioId === "six-cities-ultra" || state.scenarioId === "six-cities-disney") {
+          state.intlFlightId = "lax-hack";
+        } else if (
+          state.scenarioId === "budget-6500-no-us" ||
+          state.scenarioId === "six-cities-no-us-smart-bag" ||
+          state.scenarioId === "antigravity-signature" ||
+          state.scenarioId === "five-cities-no-kul-cnx-end"
+        ) {
+          state.intlFlightId = "turkish-ist";
+        }
+      }
+      const sal = params.get("salida");
+      const reg = params.get("regreso");
+      if (sal && /^\d{4}-\d{2}-\d{2}$/.test(sal)) state.departDate = sal;
+      if (reg && /^\d{4}-\d{2}-\d{2}$/.test(reg)) state.returnDate = reg;
+    } catch {
+      // Ignorar
+    }
+  }
 
   function getHotelOptionsForDest(dest) {
     const baseOpt = {
@@ -47,68 +289,24 @@
 
   function getActiveData(scenarioId = state.scenarioId) {
     const sc = TRIP_DATA.scenarios[scenarioId];
+    let raw;
     if (scenarioId === "five-cities") {
-      return {
-        meta: sc,
-        destinations: sc.destinations,
-        internalFlights: sc.internalFlights,
-        visas: sc.visas,
-        itinerary: sc.itinerary
-      };
-    }
-    if (scenarioId === "six-cities-cnx-end") {
-      return {
-        meta: sc,
-        destinations: sc.destinations,
-        internalFlights: sc.internalFlights,
-        visas: TRIP_DATA.visas,
-        itinerary: sc.itinerary
-      };
-    }
-    if (scenarioId === "six-cities-disney") {
-      return {
-        meta: sc,
-        destinations: sc.destinations,
-        internalFlights: TRIP_DATA.internalFlights,
-        visas: TRIP_DATA.visas,
-        itinerary: sc.itinerary
-      };
-    }
-    if (scenarioId === "budget-6500-no-us") {
+      raw = { meta: sc, destinations: sc.destinations, internalFlights: sc.internalFlights, visas: sc.visas, itinerary: sc.itinerary };
+    } else if (scenarioId === "six-cities-cnx-end") {
+      raw = { meta: sc, destinations: sc.destinations, internalFlights: sc.internalFlights, visas: TRIP_DATA.visas, itinerary: sc.itinerary };
+    } else if (scenarioId === "six-cities-disney") {
+      raw = { meta: sc, destinations: sc.destinations, internalFlights: TRIP_DATA.internalFlights, visas: TRIP_DATA.visas, itinerary: sc.itinerary };
+    } else if (scenarioId === "budget-6500-no-us") {
       const five = TRIP_DATA.scenarios["five-cities"];
-      return {
-        meta: sc,
-        destinations: sc.destinations,
-        internalFlights: five.internalFlights,
-        visas: five.visas,
-        itinerary: five.itinerary
-      };
+      raw = { meta: sc, destinations: sc.destinations, internalFlights: five.internalFlights, visas: five.visas, itinerary: five.itinerary };
+    } else if (scenarioId === "six-cities-no-us-smart-bag") {
+      raw = { meta: sc, destinations: sc.destinations, internalFlights: sc.internalFlights, visas: TRIP_DATA.visas, itinerary: TRIP_DATA.itinerary };
+    } else if (scenarioId === "antigravity-signature" || scenarioId === "five-cities-no-kul-cnx-end") {
+      raw = { meta: sc, destinations: sc.destinations, internalFlights: sc.internalFlights, visas: sc.visas, itinerary: sc.itinerary };
+    } else {
+      raw = { meta: sc, destinations: TRIP_DATA.destinations, internalFlights: TRIP_DATA.internalFlights, visas: TRIP_DATA.visas, itinerary: TRIP_DATA.itinerary };
     }
-    if (scenarioId === "six-cities-no-us-smart-bag") {
-      return {
-        meta: sc,
-        destinations: sc.destinations,
-        internalFlights: sc.internalFlights,
-        visas: TRIP_DATA.visas,
-        itinerary: TRIP_DATA.itinerary
-      };
-    }
-    if (scenarioId === "antigravity-signature" || scenarioId === "five-cities-no-kul-cnx-end") {
-      return {
-        meta: sc,
-        destinations: sc.destinations,
-        internalFlights: sc.internalFlights,
-        visas: sc.visas,
-        itinerary: sc.itinerary
-      };
-    }
-    return {
-      meta: sc,
-      destinations: TRIP_DATA.destinations,
-      internalFlights: TRIP_DATA.internalFlights,
-      visas: TRIP_DATA.visas,
-      itinerary: TRIP_DATA.itinerary
-    };
+    return applyDynamicDates(raw, scenarioId);
   }
 
   // Utilidades de formato
@@ -438,6 +636,29 @@
     document.getElementById("hero-summary").textContent = active.meta.summary;
     document.getElementById("hero-cities-count").textContent = active.meta.citiesCount;
     document.getElementById("hero-flights-sub").textContent = active.meta.flightsSub;
+
+    // Actualizar fechas dinámicas en Header, Barra de Fechas, Asesor Estacional y Hero
+    const ts = active.tripStats;
+    const spanRange = fmtRangeDates(ts.departDateObj, ts.returnDateObj);
+    const brandSpan = document.getElementById("brand-date-span");
+    if (brandSpan) brandSpan.textContent = `Viaje Familiar · 3 Adultos · ${spanRange}`;
+    const heroNightsVal = document.getElementById("hero-nights-val");
+    if (heroNightsVal) heroNightsVal.textContent = `${ts.totalNights} Noches`;
+    const heroDatesSub = document.getElementById("hero-dates-sub");
+    if (heroDatesSub) heroDatesSub.textContent = `${fmtShortDate(ts.arrivalDateObj)} – ${fmtShortDate(ts.returnDateObj)} (${ts.totalCalDays} días totales)`;
+    const paramLabel = document.getElementById("param-nights-label");
+    if (paramLabel) paramLabel.textContent = `${ts.totalNights} noches en destino (${ts.totalCalDays} días)`;
+    const adv = getSeasonalAdvice(state.departDate);
+    const advEl = document.getElementById("season-advisor-strip");
+    if (advEl) {
+      advEl.innerHTML = `
+        <span class="badge ${adv.badgeClass}">${adv.season}</span>
+        <span>🌦️ <strong>Clima:</strong> ${adv.weather}</span>
+        <span>🎟️ <strong>Compra óptima de vuelos:</strong> ${adv.buyWindow}</span>
+        <span>🛂 <strong>Tramitar e-Visas:</strong> ~${adv.visaDate}</span>
+      `;
+    }
+    syncUrlParams();
     const pdfMap = {
       "six-cities": { path: "pdfs/Escenario_A_6_Destinos_Original.pdf?v=18", name: "Escenario_A_6_Destinos_Original.pdf", label: "Escenario A · 6 Destinos (Original)" },
       "five-cities": { path: "pdfs/Escenario_B_5_Destinos_Sin_Camboya.pdf?v=18", name: "Escenario_B_5_Destinos_Sin_Camboya.pdf", label: "Escenario B · 5 Destinos (Sin Camboya)" },
@@ -530,9 +751,9 @@
         highlight: false
       },
       {
-        title: "Hospedaje (19 Noches)",
+        title: `Hospedaje (${ts.totalNights} Noches)`,
         usd: b.hotelsTotalUsd,
-        note: `${state.roomMode === "triple" ? "1 Hab. Triple" : "1 Doble + 1 Sencilla"} · ${fmtUsd(b.hotelsTotalUsd / 19)}/noche prom.`,
+        note: `${state.roomMode === "triple" ? "1 Hab. Triple" : "1 Doble + 1 Sencilla"} · ${fmtUsd(b.hotelsTotalUsd / ts.totalNights)}/noche prom.`,
         highlight: false
       }
     ];
@@ -1365,6 +1586,56 @@
       });
     }
 
+    // Listeners de Fechas Parametrizables
+    const depInput = document.getElementById("input-depart-date");
+    const retInput = document.getElementById("input-return-date");
+    const applyDateChange = () => {
+      if (!depInput.value || !retInput.value) return;
+      const d1 = parseIsoDate(depInput.value);
+      const d2 = parseIsoDate(retInput.value);
+      if (diffDays(d1, d2) < 9) {
+        const minRet = addDays(d1, 10);
+        retInput.value = minRet.toISOString().slice(0, 10);
+      }
+      state.departDate = depInput.value;
+      state.returnDate = retInput.value;
+      renderMapLayers();
+      renderItinerary();
+      renderBudget();
+    };
+    if (depInput) depInput.addEventListener("change", applyDateChange);
+    if (retInput) retInput.addEventListener("change", applyDateChange);
+
+    const resetDatesBtn = document.getElementById("btn-reset-dates");
+    if (resetDatesBtn) {
+      resetDatesBtn.addEventListener("click", () => {
+        state.departDate = DEFAULT_DEPART;
+        state.returnDate = DEFAULT_RETURN;
+        if (depInput) depInput.value = DEFAULT_DEPART;
+        if (retInput) retInput.value = DEFAULT_RETURN;
+        renderMapLayers();
+        renderItinerary();
+        renderBudget();
+      });
+    }
+
+    const copyUrlBtn = document.getElementById("btn-copy-share-url");
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener("click", () => {
+        syncUrlParams();
+        const urlStr = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlStr).then(() => {
+            const orig = copyUrlBtn.textContent;
+            copyUrlBtn.textContent = "✓ ¡Liga copiada!";
+            setTimeout(() => (copyUrlBtn.textContent = orig), 2200);
+          });
+        } else {
+          window.prompt("Copia esta liga con tus fechas:", urlStr);
+        }
+      });
+    }
+
     const resetBtn = document.getElementById("btn-reset-checklist");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
@@ -1385,6 +1656,14 @@
 
   // Boot
   document.addEventListener("DOMContentLoaded", () => {
+    loadUrlParams();
+    const depInput = document.getElementById("input-depart-date");
+    const retInput = document.getElementById("input-return-date");
+    if (depInput) depInput.value = state.departDate;
+    if (retInput) retInput.value = state.returnDate;
+    document.querySelectorAll("[data-scenario]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.scenario === state.scenarioId);
+    });
     renderIntlFlightsSelect();
     initMap();
     renderInternalFlightsTable();

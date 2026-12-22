@@ -13,7 +13,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
 </head>
 <body>
   <header class="top-nav">
@@ -22,7 +22,7 @@
         <div class="brand-icon" aria-hidden="true">✈️</div>
         <div>
           <h1>Pichurrones en Asia 2027</h1>
-          <span>Viaje Familiar · 3 Adultos · 16 Jul – 6 Ago 2027</span>
+          <span id="brand-date-span">Viaje Familiar · 3 Adultos · 16 Jul – 6 Ago 2027</span>
         </div>
       </div>
       <nav class="nav-links" aria-label="Secciones principales">
@@ -41,6 +41,29 @@
   </header>
 
   <main class="container">
+    <!-- Barra de Fechas Parametrizables y Asesor Estacional -->
+    <section class="date-params-bar" aria-label="Selector de fechas del viaje">
+      <div class="date-params-inputs">
+        <div class="date-field">
+          <label for="input-depart-date">🛫 Salida desde CDMX</label>
+          <input type="date" id="input-depart-date" class="rate-input mono" value="2027-07-16" min="2026-12-25" max="2029-12-31" />
+        </div>
+        <div class="date-field">
+          <label for="input-return-date">🛬 Regreso desde Asia</label>
+          <input type="date" id="input-return-date" class="rate-input mono" value="2027-08-06" min="2027-01-05" max="2029-12-31" />
+        </div>
+        <div class="date-summary-pill">
+          <span class="label">Duración Calculada</span>
+          <strong class="mono" id="param-nights-label">19 noches en destino (22 días)</strong>
+        </div>
+        <div class="date-actions">
+          <button type="button" class="filter-pill" id="btn-copy-share-url" title="Copia un enlace con este escenario y fechas exactas">🔗 Copiar liga con fechas</button>
+          <button type="button" class="filter-pill" id="btn-reset-dates" title="Restaurar fechas originales (16 jul – 6 ago 2027)">↺ Fechas base</button>
+        </div>
+      </div>
+      <div class="season-advisor-strip" id="season-advisor-strip"></div>
+    </section>
+
     <!-- Selector de Escenario / Presupuesto -->
     <section class="scenario-switcher" aria-label="Selector de escenario de viaje">
       <button type="button" class="scenario-tab active" data-scenario="six-cities" id="tab-six-cities">
@@ -165,8 +188,8 @@
       <div class="hero-stats">
         <div class="stat-pill">
           <div class="label">Duración en Destino</div>
-          <div class="value">19 Noches</div>
-          <div class="sub">18 jul – 6 ago (22 días totales)</div>
+          <div class="value" id="hero-nights-val">19 Noches</div>
+          <div class="sub" id="hero-dates-sub">18 jul – 6 ago (22 días totales)</div>
         </div>
         <div class="stat-pill">
           <div class="label">Destinos / Países</div>
@@ -489,7 +512,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="js/data.js?v=19"></script>
-  <script src="js/app.js?v=19"></script>
+  <script src="js/data.js?v=20"></script>
+  <script src="js/app.js?v=20"></script>
 </body>
 </html>

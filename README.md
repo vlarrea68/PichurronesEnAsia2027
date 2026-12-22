@@ -4,6 +4,7 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 
 ### Acceso Rápido en Línea
 - **Dashboard Interactivo en Vivo (GitHub Pages):** [https://vlarrea68.github.io/PichurronesEnAsia2027/](https://vlarrea68.github.io/PichurronesEnAsia2027/)
+  - *Soporta fechas parametrizables y ligas compartibles por URL*, por ejemplo: `?escenario=I&salida=2027-07-23&regreso=2027-08-13` (recalcula automáticamente noches por ciudad, hospedaje total, fechas de vuelos, itinerario, clima estacional y ventana óptima de compra/visas).
 - **Plan Ejecutivo Completo:** [`plan_viaje_sudeste_asiatico_2027.md`](./plan_viaje_sudeste_asiatico_2027.md)
 - **Checklist Cronológico y Notas Tácticas:** [`checklist_y_notas_viaje.md`](./checklist_y_notas_viaje.md)
 - **PDFs Ejecutivos por Escenario (`pdfs/`):**
