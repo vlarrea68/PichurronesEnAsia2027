@@ -19,6 +19,7 @@
       isBase: true,
       name: dest.hotel.name,
       zone: dest.hotel.zone,
+      coords: dest.hotelCoords,
       rating: dest.hotel.rating,
       triplePriceNightUsd: dest.hotel.triplePriceNightUsd,
       doublePlusSingleNightUsd: dest.hotel.doublePlusSingleNightUsd,
@@ -206,41 +207,82 @@
           offset: [0, -12]
         });
 
-      const hotelIcon = L.divIcon({
-        className: "custom-hotel-pin",
-        html: `<div style="
-          width:24px;height:24px;border-radius:7px;
-          background:#f59e0b;color:#0f172a;font-size:12px;
-          display:grid;place-items:center;border:2px solid #fef3c7;
-          box-shadow:0 0 10px rgba(245,158,11,0.75);
-        ">🏨</div>`,
-        iconSize: [24, 24],
-        iconAnchor: [-10, 12]
-      });
+      const allOpts = getHotelOptionsForDest(dest);
+      const activeH = getEffectiveHotel(dest);
 
-      const h = getEffectiveHotel(dest);
-      const popupHtml = `
-        <div class="popup-title">🏨 ${h.name}</div>
+      const buildHotelPopup = (hOpt, isSelected) => `
+        <div class="popup-title">${isSelected ? "🏨" : "💸"} ${hOpt.name}</div>
         <div class="popup-city">${dest.order}. ${dest.city}, ${dest.country} · ${dest.dates} (${dest.nights} noches)</div>
-        <div class="popup-row"><strong>Zona:</strong> ${h.zone}</div>
-        <div class="popup-row"><strong>Calificación:</strong> ★ ${h.rating}/10 (Booking.com)</div>
-        <div class="popup-row"><strong>Hab. Triple:</strong> ${fmtUsd(h.triplePriceNightUsd)}/noche (Total: ${fmtUsd(h.triplePriceNightUsd * dest.nights)})</div>
-        <div class="popup-row"><strong>Doble + Sencilla:</strong> ${fmtUsd(h.doublePlusSingleNightUsd)}/noche</div>
-        <div class="popup-row"><strong>Configuración:</strong> 🚿 Baño privado · ${h.roomConfig}</div>
-        <a class="popup-link" href="${h.url}" target="_blank" rel="noopener noreferrer">Ver hotel en Booking.com ↗</a>
+        <div class="popup-row"><strong>Zona:</strong> ${hOpt.zone}</div>
+        <div class="popup-row"><strong>Calificación:</strong> ★ ${hOpt.rating}/10 (Booking.com)</div>
+        <div class="popup-row"><strong>Hab. Triple:</strong> ${fmtUsd(hOpt.triplePriceNightUsd)}/noche (Total: ${fmtUsd(hOpt.triplePriceNightUsd * dest.nights)})</div>
+        <div class="popup-row"><strong>Doble + Sencilla:</strong> ${fmtUsd(hOpt.doublePlusSingleNightUsd)}/noche</div>
+        <div class="popup-row"><strong>Configuración:</strong> 🚿 Baño privado · ${hOpt.roomConfig}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+          <button type="button" onclick="window.__selectHotelFromMap('${dest.id}','${hOpt.id}')" style="background:${isSelected ? "#059669" : "#0284c7"};color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;">
+            ${isSelected ? "✓ En presupuesto" : "Usar en presupuesto"}
+          </button>
+          <a class="popup-link" style="margin-top:0;" href="${hOpt.url}" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+        </div>
       `;
 
-      const marker = L.marker(dest.hotelCoords, { icon: hotelIcon, zIndexOffset: 500 })
-        .addTo(routeLayerGroup)
-        .bindPopup(popupHtml, { maxWidth: 290 });
+      allOpts.forEach((hOpt) => {
+        const isSel = hOpt.id === activeH.id;
+        const pos = hOpt.coords || dest.hotelCoords;
+        const icon = isSel
+          ? L.divIcon({
+              className: "custom-hotel-pin",
+              html: `<div style="
+                width:24px;height:24px;border-radius:7px;
+                background:#f59e0b;color:#0f172a;font-size:12px;
+                display:grid;place-items:center;border:2px solid #fef3c7;
+                box-shadow:0 0 10px rgba(245,158,11,0.85);
+              ">🏨</div>`,
+              iconSize: [24, 24],
+              iconAnchor: [-10, 12]
+            })
+          : L.divIcon({
+              className: "custom-alt-hotel-pin",
+              html: `<div style="
+                width:20px;height:20px;border-radius:50%;
+                background:#10b981;color:#052e16;font-size:11px;font-weight:800;
+                display:grid;place-items:center;border:2px solid #d1fae5;
+                box-shadow:0 0 8px rgba(16,185,129,0.75);
+              ">$</div>`,
+              iconSize: [20, 20],
+              iconAnchor: [10, 10]
+            });
 
-      cityMarker.bindPopup(popupHtml, { maxWidth: 290 });
+        const m = L.marker(pos, { icon, zIndexOffset: isSel ? 700 : 300 })
+          .addTo(routeLayerGroup)
+          .bindPopup(buildHotelPopup(hOpt, isSel), { maxWidth: 300 });
+
+        if (isSel) {
+          hotelMarkers[dest.id] = m;
+        }
+      });
+
+      cityMarker.bindPopup(buildHotelPopup(activeH, true), { maxWidth: 300 });
 
       hotelMarkers[dest.id] = marker;
     });
 
     map.fitBounds(L.latLngBounds(routeCoords).pad(0.18));
   }
+
+  // Permitir seleccionar un hotel directo desde el popup del mapa
+  window.__selectHotelFromMap = function (cityId, hotelId) {
+    state.selectedHotels[cityId] = hotelId;
+    renderMapLayers();
+    renderBudget();
+    const active = getActiveData();
+    const dest = active.destinations.find((d) => d.id === cityId);
+    if (dest && map) {
+      const h = getEffectiveHotel(dest);
+      map.setView(h.coords || dest.hotelCoords, 13);
+      if (hotelMarkers[cityId]) hotelMarkers[cityId].openPopup();
+    }
+  };
 
   // 2. Renderizar Lista Lateral del Mapa
   function renderRouteSidebar() {
@@ -886,6 +928,7 @@
     tbody.querySelectorAll(".hotel-inline-select").forEach((sel) => {
       sel.addEventListener("change", () => {
         state.selectedHotels[sel.dataset.hotelCity] = sel.value;
+        renderMapLayers();
         renderBudget();
       });
     });
@@ -1000,6 +1043,7 @@
     gridEl.querySelectorAll(".btn-pick-hotel").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.selectedHotels[btn.dataset.pickCity] = btn.dataset.pickHotel;
+        renderMapLayers();
         renderBudget();
       });
     });
@@ -1295,6 +1339,7 @@
           );
           state.selectedHotels[d.id] = cheapest.id;
         });
+        renderMapLayers();
         renderBudget();
       });
     }
@@ -1303,6 +1348,7 @@
     if (resetHotelsBtn) {
       resetHotelsBtn.addEventListener("click", () => {
         state.selectedHotels = {};
+        renderMapLayers();
         renderBudget();
       });
     }
