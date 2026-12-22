@@ -2722,6 +2722,268 @@ const TRIP_DATA = {
         { day: 21, date: "Jue 5 ago 2027", cityId: "sin", location: "Singapur", title: "Jardín Botánico (Orquídeas UNESCO) y compras finales", transport: "MRT directo a Botanic Gardens", details: "Paseo matutino por el Jardín Nacional de Orquídeas y tarde libre en Orchard Road / Chinatown." },
         { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Singapur (Jewel Changi) → CDMX", title: "Cierre épico en Jewel Changi y vuelo directo a Estambul/CDMX", transport: "Turkish Airlines SIN → IST → MEX (llegar 4.5 h antes para Jewel Changi)", details: "Admirar la cascada interior Rain Vortex de 40 m en Jewel Changi antes de abordar el regreso a México." }
       ]
+    },
+    "five-cities-no-kul-cnx-end": {
+      id: "five-cities-no-kul-cnx-end",
+      shortLabel: "Escenario I · Base G sin KL (Final Chiang Mai)",
+      badge: "9ª Opción · 5 Destinos · Sin Visa USA · Final Chiang Mai Post-Playa · ≤$6,500",
+      headline: "CDMX → [Estambul Gratis] → Ho Chi Minh (4n) → Siem Reap (3n) → Bangkok (4n · Compras) → Phuket (4n · Playa) → Chiang Mai (4n · Cierre) → CDMX",
+      summary: "Basado en el Escenario G (Turkish Airlines sin visa EE. UU. + hoteles verificados 8.3–9.4/10 + 2 maletas 20 kg desde Bangkok), eliminando Kuala Lumpur y cerrando en Chiang Mai justo después de la playa de Phuket (tatuaje 100% seguro). Queda en $6,455 USD — ¡debajo de $6,500 USD conservando Angkor Wat!",
+      citiesCount: "5 Ciudades · 3 Países (+Estambul)",
+      flightsSub: "Turkish vía IST + 4 internos (2×20kg post-BKK)",
+      extraDestSavingsUsd: 0,
+      noKulCnxNotes: [
+        "Debajo de $6,500 USD conservando Angkor Wat: $6,455 USD total ($2,152/p) — y con los hoteles más económicos (baño privado) baja hasta $6,099 USD.",
+        "Cero Visa de EE. UU. ($0 USD): ahorran $856 USD en visas/gestión americana y disfrutan Touristanbul GRATIS en Estambul (equipaje 23–30 kg incluido de regreso).",
+        "Chiang Mai al final después de la playa: primero 4 noches de playa en Phuket, luego vuelo directo HKT → CNX para cerrar con 4 noches en Chiang Mai (tatuaje sin riesgo marino).",
+        "Equipaje inteligente para compras en Tailandia: ligeros en SGN→SAI y SAI→DMK, y 2 maletas compartidas de 20 kg desde Bangkok (Pratunam) hasta México (ahorra $224 USD en vuelos internos vs. Escenario G)."
+      ],
+      internalFlights: [
+        {
+          id: "i-leg-1",
+          order: 1,
+          from: "Ciudad Ho Chi Minh (SGN)",
+          to: "Siem Reap (SAI)",
+          date: "Jue 22 jul 2027",
+          airlines: "Cambodia Angkor Air / Vietnam Airlines",
+          duration: "1h 15m (Directo)",
+          suggestedTime: "11:30 – 12:45",
+          basePriceUsd: 115,
+          baggage20kgUsd: 0,
+          groupBagTotalUsd: 0,
+          notes: "Ida ligera (~7–10 kg); aerolínea tradicional ya incluye equipaje."
+        },
+        {
+          id: "i-leg-2",
+          order: 2,
+          from: "Siem Reap (SAI)",
+          to: "Bangkok Don Mueang (DMK)",
+          date: "Dom 25 jul 2027",
+          airlines: "Thai AirAsia",
+          duration: "1h 10m (Directo)",
+          suggestedTime: "10:45 – 11:55",
+          basePriceUsd: 95,
+          baggage20kgUsd: 0,
+          groupBagTotalUsd: 0,
+          notes: "Solo cabina (límite AirAsia 7 kg, o +$22 USD por 1 maleta compartida). Entrada única a Tailandia."
+        },
+        {
+          id: "i-leg-3",
+          order: 3,
+          from: "Bangkok (DMK/BKK)",
+          to: "Phuket (HKT)",
+          date: "Jue 29 jul 2027",
+          airlines: "Thai AirAsia / Thai VietJet Air",
+          duration: "1h 25m (Directo)",
+          suggestedTime: "09:45 – 11:10",
+          basePriceUsd: 45,
+          baggage20kgUsd: 13.33,
+          groupBagTotalUsd: 40,
+          notes: "Tras compras de ropa en Pratunam: incluye 2 maletas compartidas de 20 kg ($20 × 2 = $40 USD grupo)."
+        },
+        {
+          id: "i-leg-4",
+          order: 4,
+          from: "Phuket (HKT)",
+          to: "Chiang Mai (CNX)",
+          date: "Lun 2 ago 2027",
+          airlines: "Thai AirAsia / Thai VietJet Air",
+          duration: "2h 05m (Directo)",
+          suggestedTime: "11:00 – 13:05",
+          basePriceUsd: 65,
+          baggage20kgUsd: 13.33,
+          groupBagTotalUsd: 40,
+          notes: "Directo de la playa al norte con 2 maletas de 20 kg ($40 USD grupo) para cerrar en Chiang Mai."
+        }
+      ],
+      destinations: [
+        {
+          order: 1,
+          id: "sgn",
+          city: "Ciudad Ho Chi Minh (Saigón)",
+          country: "Vietnam",
+          airport: "SGN",
+          dates: "18 – 22 jul 2027",
+          nights: 4,
+          coords: [10.7769, 106.7009],
+          hotelCoords: [10.7676, 106.6939],
+          weatherNote: "Con 4 noches se incluye excursión tranquila al Delta del Mekong.",
+          highlights: ["Museo de Vestigios de la Guerra", "Túneles de Cu Chi", "Delta del Mekong", "Mercado Ben Thanh"],
+          hotel: {
+            name: "KOVA Hotel - Bui Vien Central",
+            zone: "Distrito 1 (céntrico, a pasos de cafés y restaurantes)",
+            rating: 8.8,
+            platform: "Booking.com",
+            triplePriceNightUsd: 45,
+            doublePlusSingleNightUsd: 74,
+            roomConfig: "1 Habitación Triple funcional con baño privado y terraza",
+            alternative: "Nu Hotel (~8.1/10, ~$30 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=KOVA+Hotel+Bui+Vien+Central+Ho+Chi+Minh"
+          }
+        },
+        {
+          order: 2,
+          id: "sai",
+          city: "Siem Reap / Angkor Wat",
+          country: "Camboya",
+          airport: "SAI",
+          dates: "22 – 25 jul 2027",
+          nights: 3,
+          coords: [13.3633, 103.8564],
+          hotelCoords: [13.3568, 103.8602],
+          weatherNote: "Templos milenarios rodeados de selva verde intensa.",
+          highlights: ["Amanecer en Angkor Wat", "Angkor Thom y Bayon", "Ta Prohm", "Pub Street y Old Market"],
+          hotel: {
+            name: "Lub d Siem Reap (Hab. Privada)",
+            zone: "Wat Bo (a 5 min caminando de Old Market)",
+            rating: 9.4,
+            platform: "Booking.com",
+            triplePriceNightUsd: 48,
+            doublePlusSingleNightUsd: 78,
+            roomConfig: "1 Habitación Privada Familiar/Triple con baño privado + alberca",
+            alternative: "Onederz Siem Reap (~9.0/10, ~$30 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Lub+d+Siem+Reap"
+          }
+        },
+        {
+          order: 3,
+          id: "bkk",
+          city: "Bangkok (Compras Pratunam)",
+          country: "Tailandia",
+          airport: "DMK / BKK",
+          dates: "25 – 29 jul 2027",
+          nights: 4,
+          coords: [13.7563, 100.5018],
+          hotelCoords: [13.7516, 100.5415],
+          weatherNote: "Entrada única a Tailandia; ubicación perfecta para comprar ropa en Pratunam.",
+          highlights: ["Gran Palacio, Wat Pho y Wat Arun", "Compras de ropa en Pratunam / Platinum Mall", "Ayutthaya", "Chinatown"],
+          hotel: {
+            name: "The Cozi Inn Hotel Pratunam",
+            zone: "Pratunam (a pasos de Platinum Fashion Mall y Pratunam Market)",
+            rating: 8.3,
+            platform: "Booking.com",
+            triplePriceNightUsd: 52,
+            doublePlusSingleNightUsd: 86,
+            roomConfig: "1 Habitación Triple / Familiar con baño privado en corazón comercial",
+            alternative: "398 Hostel Hab. Privada (~8.4/10, ~$32 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=The+Cozi+Inn+Hotel+Pratunam+Bangkok"
+          }
+        },
+        {
+          order: 4,
+          id: "hkt",
+          city: "Phuket (Playa Primero)",
+          country: "Tailandia",
+          airport: "HKT",
+          dates: "29 jul – 2 ago 2027",
+          nights: 4,
+          coords: [7.8804, 98.3923],
+          hotelCoords: [7.8845, 98.3892],
+          weatherNote: "4 noches de playa, Bahía de Phang Nga y Old Town ANTES de viajar a Chiang Mai.",
+          highlights: ["Bahía de Phang Nga (aguas protegidas)", "Phuket Old Town y Mercado Dominical", "Playa Kata y miradores", "Wat Chalong"],
+          hotel: {
+            name: "Twelve 8 Boutique House",
+            zone: "Phuket Old Town (junto a Thalang Road y restaurantes locales)",
+            rating: 8.4,
+            platform: "Booking.com",
+            triplePriceNightUsd: 52,
+            doublePlusSingleNightUsd: 84,
+            roomConfig: "1 Habitación Triple / Familiar con baño privado en zona histórica",
+            alternative: "GP House Phuket (~8.1/10, ~$34 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Twelve+8+Boutique+House+Phuket"
+          }
+        },
+        {
+          order: 5,
+          id: "cnx",
+          city: "Chiang Mai (Cierre Post-Playa)",
+          country: "Tailandia",
+          airport: "CNX",
+          dates: "2 – 6 ago 2027",
+          nights: 4,
+          coords: [18.7883, 98.9853],
+          hotelCoords: [18.7852, 98.9865],
+          weatherNote: "4 noches frescas al final del viaje (tatuaje 100% seguro sin mar después).",
+          highlights: ["Santuario Ético de Elefantes", "Wat Phra That Doi Suthep (funicular)", "Clase de cocina y Night Bazaar", "Cita de tatuaje sin riesgo marino"],
+          hotel: {
+            name: "Nine Hotel Chiangmai",
+            zone: "Ciudad Antigua (excelente acceso a templos y mercados)",
+            rating: 8.6,
+            platform: "Booking.com",
+            triplePriceNightUsd: 58,
+            doublePlusSingleNightUsd: 94,
+            roomConfig: "1 Habitación Triple boutique con baño privado y alberca exterior",
+            alternative: "All in 1 Guest House (~8.3/10, ~$28 USD/noche)",
+            url: "https://www.booking.com/searchresults.html?ss=Nine+Hotel+Chiangmai"
+          }
+        }
+      ],
+      visas: [
+        {
+          country: "Vietnam",
+          requirement: "e-Visa Obligatoria",
+          costUsd: 25,
+          validity: "Entrada única hasta 90 días",
+          extraForm: "Pasaporte vigente ≥ 6 meses",
+          portalName: "Portal Oficial e-Visa Vietnam",
+          portalUrl: "https://evisa.gov.vn",
+          status: "required"
+        },
+        {
+          country: "Camboya",
+          requirement: "e-Visa o Visa on Arrival",
+          costUsd: 36,
+          validity: "Turista Tipo T (30 días). $30 USD VoA o $36 USD online",
+          extraForm: "Cambodia e-Arrival (arrival.gov.kh) 7 días antes",
+          portalName: "Portal Oficial e-Visa Camboya",
+          portalUrl: "https://www.evisa.gov.kh",
+          status: "required"
+        },
+        {
+          country: "Tailandia",
+          requirement: "e-Visa Obligatoria (Entrada Única)",
+          costUsd: 40,
+          validity: "Visa Turista TR (entrada única). Cubre Bangkok, Phuket y Chiang Mai.",
+          extraForm: "Thailand Digital Arrival Card (TDAC) 3 días antes",
+          portalName: "Portal Oficial Thai e-Visa",
+          portalUrl: "https://www.thaievisa.go.th",
+          status: "required"
+        },
+        {
+          country: "Escala: Turquía (Estambul)",
+          requirement: "e-Visa GRATIS ($0 USD)",
+          costUsd: 0,
+          validity: "Gratuita para mexicanos + Touristanbul gratis en escalas de 6–24h.",
+          extraForm: "Tramitar solo en portal oficial evisa.gov.tr",
+          portalName: "Portal Oficial e-Visa Turquía",
+          portalUrl: "https://www.evisa.gov.tr",
+          status: "free"
+        }
+      ],
+      itinerary: [
+        { day: 1, date: "Vie 16 jul 2027", cityId: "flight", location: "CDMX (MEX) → Estambul", title: "Salida nocturna en Turkish Airlines (Sin Visa EE. UU.)", transport: "Vuelo Turkish Airlines MEX → IST (equipaje 23–30 kg incluido)", details: "Inicio del viaje sin pasar por EE. UU. (ahorro de $856 USD en visas americanas)." },
+        { day: 2, date: "Sáb 17 jul 2027", cityId: "flight", location: "Estambul (Escala Turística Gratis)", title: "Touristanbul GRATIS en Estambul", transport: "Autobús, guía, entradas y comida gratis por Turkish Airlines", details: "Recorrido por Mezquita Azul, Santa Sofía (exterior) y Gran Bazar antes de volar IST → SGN." },
+        { day: 3, date: "Dom 18 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Llegada a Saigón y adaptación", transport: "Grab oficial aeropuerto SGN → Distrito 1 (~35 min)", details: "Check-in en KOVA Hotel (4 noches). Paseo suave por Nguyen Hue y cena vietnamita." },
+        { day: 4, date: "Lun 19 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Historia y arquitectura del Distrito 1", transport: "Caminata + Grab económico", details: "Palacio de la Reunificación, Oficina Central de Correos, Museo de Vestigios de la Guerra y Mercado Ben Thanh." },
+        { day: 5, date: "Mar 20 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Túneles de Cu Chi (medio día)", transport: "Tour guiado con A/C (08:00–14:30)", details: "Recorrido histórico por la mañana y tarde libre de descanso." },
+        { day: 6, date: "Mié 21 jul 2027", cityId: "sgn", location: "Ciudad Ho Chi Minh (Vietnam)", title: "Excursión al Delta del Mekong", transport: "Tour con A/C + paseo en bote por canales", details: "Día extra gracias a quitar Kuala Lumpur: navegación por canales del Mekong y aldeas locales." },
+        { day: 7, date: "Jue 22 jul 2027", cityId: "sai", location: "Ho Chi Minh → Siem Reap (Camboya)", title: "Vuelo directo a Camboya (ida ligera)", transport: "Vuelo SGN → SAI (11:30–12:45, 1h 15m) + taxi a centro", details: "Check-in en Lub d Siem Reap hab. privada (3 noches). Alberca y paseo nocturno por Pub Street." },
+        { day: 8, date: "Vie 23 jul 2027", cityId: "sai", location: "Siem Reap / Angkor Wat (Camboya)", title: "Circuito Corto: Angkor Wat, Bayon y Ta Prohm", transport: "Auto privado con A/C para los 3", details: "Amanecer en Angkor Wat, pausa al mediodía en el hotel y por la tarde Bayon y Ta Prohm." },
+        { day: 9, date: "Sáb 24 jul 2027", cityId: "sai", location: "Siem Reap / Angkor Wat (Camboya)", title: "Circuito Largo y Banteay Srei", transport: "Auto privado con A/C", details: "Templo rosado Banteay Srei y Preah Khan; tarde de descanso o masaje jemer." },
+        { day: 10, date: "Dom 25 jul 2027", cityId: "bkk", location: "Siem Reap → Bangkok (Tailandia)", title: "Vuelo a Bangkok (entrada única + compras Pratunam)", transport: "Thai AirAsia SAI → DMK (10:45–11:55, solo cabina) + Grab", details: "Migración con Thai e-Visa entrada única + TDAC. Check-in en The Cozi Inn Pratunam (4 noches) a pasos de Platinum Mall." },
+        { day: 11, date: "Lun 26 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Gran Palacio, Wat Pho y Wat Arun", transport: "BTS + barco Chao Phraya Express", details: "Bangkok histórico por la mañana y atardecer/cena en Chinatown (Yaowarat)." },
+        { day: 12, date: "Mar 27 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Excursión a Ayutthaya", transport: "Van privada con A/C (~1h 15m)", details: "Ruinas Patrimonio UNESCO y regreso por la tarde para descansar." },
+        { day: 13, date: "Mié 28 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia · Compras)", title: "Compras de ropa en Pratunam / Platinum Mall e ICONSIAM", transport: "Caminata desde el hotel + ferry", details: "Día para comprar ropa a excelente precio y empacar en las 2 maletas de 20 kg." },
+        { day: 14, date: "Jue 29 jul 2027", cityId: "hkt", location: "Bangkok → Phuket (Playa Primero)", title: "Vuelo a Phuket con 2 maletas de 20 kg", transport: "Thai AirAsia / VietJet DMK → HKT (09:45–11:10) + Grab", details: "Check-in en Twelve 8 Boutique House en Phuket Old Town (4 noches). Caminata nocturna por Thalang Road." },
+        { day: 15, date: "Vie 30 jul 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Bahía de Phang Nga (aguas protegidas)", transport: "Excursión en barco cómodo", details: "Navegación por Bahía de Phang Nga (Isla James Bond y cuevas marinas) antes de viajar a Chiang Mai." },
+        { day: 16, date: "Sáb 31 jul 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Día de playa en Kata Beach y miradores", transport: "Grab / taxi por horas", details: "Playa Kata, miradores Karon/Promthep y masaje tailandés (disfrutando el mar ANTES del tatuaje)." },
+        { day: 17, date: "Dom 1 ago 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Wat Chalong, playa y Mercado Dominical de Old Town", transport: "Local / caminata", details: "Último día de playa y cierre festivo en el famoso Mercado Dominical a pasos del hotel." },
+        { day: 18, date: "Lun 2 ago 2027", cityId: "cnx", location: "Phuket → Chiang Mai (Cierre Post-Playa)", title: "Vuelo directo al norte con 2 maletas de 20 kg", transport: "Thai AirAsia / VietJet HKT → CNX (11:00–13:05, 2h 05m)", details: "Check-in en Nine Hotel Chiangmai (4 noches). Templos de la Ciudad Antigua y cena de Khao Soi." },
+        { day: 19, date: "Mar 3 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre)", title: "Templo Doi Suthep (funicular) y barrio Nimman", transport: "Auto privado con A/C (~40 min)", details: "Subida cómoda en funicular al templo dorado y tarde de cafés/artesanías en Nimman." },
+        { day: 20, date: "Mié 4 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre)", title: "Santuario Ético de Elefantes (Elephant Nature Park)", transport: "Traslado incluido en van con A/C", details: "Observación ética de elefantes en montañas verdes (sin montar) y noche de Jazz." },
+        { day: 21, date: "Jue 5 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre · Tatuaje Seguro)", title: "Cita de tatuaje + últimas compras en Night Bazaar", transport: "Caminata / Grab local", details: "Día perfecto para el tatuaje en Chiang Mai (sin mar ni albercas después!) + empaque de las 2 maletas de 20 kg." },
+        { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Chiang Mai (CNX) → BKK → Estambul → CDMX", title: "Regreso internacional en Turkish Airlines (Star Alliance)", transport: "CNX → BKK → IST → MEX (equipaje 23–30 kg incluido hasta CDMX)", details: "Aeropuerto CNX a solo 15 min del hotel; maletas documentadas directo a CDMX." }
+      ]
     }
   }
 };

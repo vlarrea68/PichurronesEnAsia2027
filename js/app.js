@@ -93,7 +93,7 @@
         itinerary: TRIP_DATA.itinerary
       };
     }
-    if (scenarioId === "antigravity-signature") {
+    if (scenarioId === "antigravity-signature" || scenarioId === "five-cities-no-kul-cnx-end") {
       return {
         meta: sc,
         destinations: sc.destinations,
@@ -165,7 +165,8 @@
       "six-cities-disney": "#f43f5e",
       "budget-6500-no-us": "#14b8a6",
       "six-cities-no-us-smart-bag": "#06b6d4",
-      "antigravity-signature": "#fbbf24"
+      "antigravity-signature": "#fbbf24",
+      "five-cities-no-kul-cnx-end": "#a855f7"
     };
     const pinColorMap = {
       "six-cities": "#0284c7",
@@ -175,7 +176,8 @@
       "six-cities-disney": "#e11d48",
       "budget-6500-no-us": "#0d9488",
       "six-cities-no-us-smart-bag": "#0891b2",
-      "antigravity-signature": "#d97706"
+      "antigravity-signature": "#d97706",
+      "five-cities-no-kul-cnx-end": "#9333ea"
     };
 
     // Línea secuencial principal
@@ -412,6 +414,7 @@
     const bNoUs = computeBudget("budget-6500-no-us", "turkish-ist");
     const bSmartBag = computeBudget("six-cities-no-us-smart-bag", "turkish-ist");
     const bSignature = computeBudget("antigravity-signature", "turkish-ist");
+    const bNoKulCnx = computeBudget("five-cities-no-kul-cnx-end", "turkish-ist");
     const diffFiveUsd = bSix.grandTotalUsd - bFive.grandTotalUsd;
     const diffUltraUsd = bSix.grandTotalUsd - bUltra.grandTotalUsd;
     const diffDisneyUsd = bDisney.grandTotalUsd - bSix.grandTotalUsd;
@@ -428,6 +431,7 @@
     document.getElementById("tab-f-total").textContent = fmtUsd(bNoUs.grandTotalUsd);
     document.getElementById("tab-g-total").textContent = fmtUsd(bSmartBag.grandTotalUsd);
     document.getElementById("tab-h-total").textContent = fmtUsd(bSignature.grandTotalUsd);
+    document.getElementById("tab-i-total").textContent = fmtUsd(bNoKulCnx.grandTotalUsd);
 
     document.getElementById("hero-badge").textContent = active.meta.badge;
     document.getElementById("hero-headline").textContent = active.meta.headline;
@@ -442,7 +446,8 @@
       "six-cities-disney": { path: "pdfs/Escenario_E_6_Destinos_Disneyland_LAX.pdf?v=18", name: "Escenario_E_6_Destinos_Disneyland_LAX.pdf", label: "Escenario E · +Disneyland (LAX)" },
       "budget-6500-no-us": { path: "pdfs/Escenario_F_Meta_6500_Sin_Visa_USA.pdf?v=18", name: "Escenario_F_Meta_6500_Sin_Visa_USA.pdf", label: "Escenario F · Meta ≤$6,500 Sin USA" },
       "six-cities-no-us-smart-bag": { path: "pdfs/Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf?v=18", name: "Escenario_G_6_Destinos_Sin_Visa_USA_Compras.pdf", label: "Escenario G · 6 Dest. Sin USA (Compras)" },
-      "antigravity-signature": { path: "pdfs/Escenario_H_Propuesta_Autor_Antigravity.pdf?v=18", name: "Escenario_H_Propuesta_Autor_Antigravity.pdf", label: "Escenario H · Propuesta de Autor ✨" }
+      "antigravity-signature": { path: "pdfs/Escenario_H_Propuesta_Autor_Antigravity.pdf?v=18", name: "Escenario_H_Propuesta_Autor_Antigravity.pdf", label: "Escenario H · Propuesta de Autor ✨" },
+      "five-cities-no-kul-cnx-end": { path: "pdfs/Escenario_I_5_Destinos_Sin_KUL_Final_Chiang_Mai.pdf?v=19", name: "Escenario_I_5_Destinos_Sin_KUL_Final_Chiang_Mai.pdf", label: "Escenario I · Base G sin KL (Final Chiang Mai)" }
     };
     const pdfInfo = pdfMap[state.scenarioId];
     const pdfBtn = document.getElementById("btn-download-pdf");
@@ -634,6 +639,9 @@
       } else if (state.scenarioId === "antigravity-signature") {
         reasonsList = TRIP_DATA.scenarios["antigravity-signature"].signatureNotes;
         cmpSubtitle = "Por qué Antigravity diseñó el Escenario H (Ritmo Familiar · 3 Adultos)";
+      } else if (state.scenarioId === "five-cities-no-kul-cnx-end") {
+        reasonsList = TRIP_DATA.scenarios["five-cities-no-kul-cnx-end"].noKulCnxNotes;
+        cmpSubtitle = "Claves del Escenario I (Base G sin KL · Final Chiang Mai Post-Playa · ≤$6,500)";
       }
 
       cmpBox.innerHTML = `
@@ -681,6 +689,11 @@
             <div class="label">Escenario H · Autor ✨</div>
             <div class="val mono" style="color:#fbbf24;">${fmtUsd(bSignature.grandTotalUsd)}</div>
             <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bSignature.grandTotalUsd)} · 1 Visa · Sol seco</div>
+          </div>
+          <div class="compare-metric" style="border-color: rgba(168, 85, 247, 0.65);">
+            <div class="label">Escenario I · Sin KL / CNX</div>
+            <div class="val mono" style="color:#a855f7;">${fmtUsd(bNoKulCnx.grandTotalUsd)}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">${fmtMxn(bNoKulCnx.grandTotalUsd)} · ≤$6,500 · Post-playa</div>
           </div>
         </div>
         <ul class="compare-reasons">
@@ -1280,7 +1293,8 @@
         } else if (
           state.scenarioId === "budget-6500-no-us" ||
           state.scenarioId === "six-cities-no-us-smart-bag" ||
-          state.scenarioId === "antigravity-signature"
+          state.scenarioId === "antigravity-signature" ||
+          state.scenarioId === "five-cities-no-kul-cnx-end"
         ) {
           state.intlFlightId = "turkish-ist";
         } else if (state.intlFlightId === "lax-hack") {

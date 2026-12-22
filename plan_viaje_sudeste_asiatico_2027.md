@@ -185,6 +185,7 @@ Como los **vuelos intercontinentales representan ~57% del presupuesto total**, l
 | **Escenario F** *(Meta ≤\$6,500 · Sin Visa EE. UU.)* | **5 / 3 + IST** | \$4,140 *(Turkish)* | **\$978 (4)** | **\$993** | **\$195** *(\$0 EE. UU.)* | **\$6,306 USD** (~\$125,805 MXN) | **\$2,102 USD** |
 | **Escenario G** *(6 Dest. Sin EE. UU. · Compras)* | **6 / 4 + IST** | \$4,140 *(Turkish)* | **\$1,264 (5)** | **\$982** | **\$303** *(\$0 EE. UU.)* | **\$6,689 USD** (~\$133,446 MXN) | **\$2,230 USD** |
 | **Escenario H** *(Autor Antigravity ✨ · Sin EE. UU.)* | **4 Joyas + IST** | \$4,140 *(Turkish)* | \$1,569 *(3)* | \$1,580 | **\$120** *(¡1 sola visa!)* | **\$7,409 USD** (~\$147,810 MXN) | **\$2,470 USD** |
+| **Escenario I** *(Base G sin KL · Final CNX)* | **5 / 3 + IST** | \$4,140 *(Turkish)* | **\$1,040 (4)** | **\$972** | **\$303** *(\$0 EE. UU.)* | **\$6,455 USD** (~\$128,777 MXN) | **\$2,152 USD** |
 
 > **Regla obligatoria de seguridad para el Escenario C (Self-Transfer):** Al ser dos boletos independientes sin protección entre aerolíneas, es indispensable dejar **mínimo 6 a 8 horas de colchón en LAX** (para pasar migración con **visa de EE. UU. vigente**, recoger equipaje y documentar de nuevo) y contratar seguro de viaje con cobertura por retraso de vuelo.
 
@@ -261,6 +262,20 @@ Diseñado a la medida para **3 adultos en viaje familiar** con **Chiang Mai como
   3. **Chiang Mai (6n · *POR Thapae Gate* 9.2/10 · Post-Mar):** Vuelo directo `USM → CNX` (Bangkok Airways con sala VIP gratis) → Santuario Ético de Elefantes, Clase de Cocina en Granja Orgánica, **Templo Blanco (Chiang Rai)**, Doi Suthep en funicular, Jazz en vivo y **cita de tatuaje sin riesgo de infección marina**.
   4. **Singapur (4n · *Hotel 1900 Chinatown* 8.2/10 · Libre de Visa):** Vuelo directo `CNX → SIN` (Scoot) → ciudad limpia y climatizada ideal para cuidar el tatuaje recién hecho mientras disfrutan **Gardens by the Bay**, Marina Bay Sands, Hawker Centres Michelin (\$4 USD) y cierre en **Jewel Changi** antes del vuelo directo `SIN → IST → MEX`.
 - **TOTAL CONSOLIDADO ESCENARIO H (3 Adultos · Sin Visa EE. UU.):** **\$7,409 USD** (~**\$147,810 MXN** · **\$2,470 USD/persona**) — todavía **\$157 USD más barato** que el Escenario A vía EE. UU. (\$7,566 USD). Incluye galería fotográfica y videos 4K interactivos en el dashboard web.
+
+---
+
+## 15. Escenario I (9ª Opción): Base G sin Kuala Lumpur + Cierre en Chiang Mai (Post-Playa · ≤ \$6,500 USD)
+
+Basado en el **Escenario G** (Turkish Airlines vía Estambul sin visa de EE. UU. + hoteles económicos verificados 8.3–9.4/10 + equipaje inteligente con **2 maletas de 20 kg desde Bangkok**), eliminando Kuala Lumpur y reorganizando el final para cerrar en **Chiang Mai justo después de la playa de Phuket**:
+
+- **Ruta secuencial (19 noches · 5 destinos · 3 países):** `Ho Chi Minh (4n) → Siem Reap (3n) → Bangkok Pratunam (4n) → Phuket (4n · Playa) → Chiang Mai (4n · Cierre Post-Playa)`
+- **Vuelo Internacional (Sin EE. UU.):** Turkish Airlines (`MEX → IST → SGN` / `CNX → BKK → IST → MEX` Star Alliance) = **\$4,140 USD** (+Touristanbul gratis y equipaje 23–30 kg incluido de regreso).
+- **4 Vuelos Internos Directos (\$1,040 USD total — ahorra \$224 USD vs. Escenario G):** `SGN→SAI` (\$345), `SAI→DMK` (\$285, cabina), `DMK→HKT` (\$175 con 2×20 kg) y `HKT→CNX` (\$235 con 2×20 kg).
+- **Hospedaje (19 noches · 1 Hab. Triple = \$972 USD):** *KOVA Hotel* (\$180), *Lub d Siem Reap* (\$144), *The Cozi Inn Pratunam* (\$208), *Twelve 8 Phuket Old Town* (\$208), *Nine Hotel Chiangmai* (\$232). *(Con los hoteles más económicos con baño privado baja a **\$616 USD** → total **\$6,099 USD**).*
+- **Visas Oficiales (3 países · \$0 EE. UU.):** **\$303 USD**.
+- **TOTAL CONSOLIDADO ESCENARIO I (3 Adultos):** **\$6,455 USD** (~**\$128,777 MXN** · **\$2,152 USD/persona**) — **por debajo de \$6,500 USD conservando Angkor Wat, sin visa de EE. UU. y con Chiang Mai después de la playa**.
+
 
 
 
