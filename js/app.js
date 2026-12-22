@@ -263,8 +263,6 @@
       });
 
       cityMarker.bindPopup(buildHotelPopup(activeH, true), { maxWidth: 300 });
-
-      hotelMarkers[dest.id] = marker;
     });
 
     map.fitBounds(L.latLngBounds(routeCoords).pad(0.18));
