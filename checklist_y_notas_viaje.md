@@ -28,7 +28,11 @@ Guía práctica de referencia para **3 adultos (viaje familiar)** con todas las 
 - [ ] **Camboya e-Visa (\$36 USD/persona):** [evisa.gov.kh](https://www.evisa.gov.kh) *(o \$30 USD en efectivo a la llegada en aeropuerto SAI)*.
 - [ ] **Turquía e-Visa (\$0 USD — GRATIS para mexicanos):** Solo si vuelan con Turkish Airlines → [evisa.gov.tr](https://www.evisa.gov.tr) *(evitar agencias que cobran comisión)*.
 - [ ] **Angkor Wat 3-Day Pass (\$62 USD/persona):** [tickets.angkorenterprise.gov.kh](https://tickets.angkorenterprise.gov.kh).
-- [ ] **Seguro médico de viaje internacional** con cobertura en Asia y cancelación/retrasos.
+- [ ] **Seguro médico de viaje internacional** con cobertura en Asia y cancelación/retrasos (o confirmar cobertura incluida en tarjeta de crédito).
+- [ ] **Verificar 3 iPhones liberados:** En cada iPhone revisar `Configuración → General → Información → Bloqueo de operador: Sin restricciones de SIM`.
+- [ ] **Comprar e instalar eSIM regional de Asia** (Airalo Asialink / Holafly / Nomad / Saily · 10–20 GB por 30 días, ~\$20–\$37 USD c/u) + opcional 1 GB para Turquía (~\$4–\$5 USD) en un iPhone si hacen Touristanbul.
+- [ ] **Instalar apps desde México (piden verificación por SMS):** **Grab** con tarjeta vinculada, **Google Translate** con idiomas offline (tailandés, vietnamita, jemer y malayo) y **Google Maps** con mapas descargados.
+- [ ] **Adaptadores y pagos:** Empacar **2 adaptadores universales con USB-C** (Malasia/Singapur usan Tipo G; Turquía Tipo C/F), avisar al banco del viaje y llevar dólares en billetes nuevos sin doblar.
 
 ### 7 a 3 días antes de cada entrada (Julio – Agosto 2027)
 - [ ] **Visit Japan Web** (si escalan en Tokio con ANA): [vjw.digital.go.jp](https://www.vjw.digital.go.jp)
@@ -72,9 +76,16 @@ Guía práctica de referencia para **3 adultos (viaje familiar)** con todas las 
 
 ---
 
-## 3. Tips de Comodidad y Logística para 3 Adultos
+## 3. Tips de Comodidad, 3 iPhones (eSIM) y Logística
 
-- **Apps imprescindibles en el celular:** **Grab** (el Uber del Sudeste Asiático — baratísimo y con aire acondicionado en Vietnam, Camboya, Tailandia y Malasia), **Google Maps**, **Google Translate** (descargar idiomas offline) y **eSIM regional Asia** (Airalo / Holafly) para tener internet desde que aterricen.
+- **Guía rápida para 3 iPhones con eSIM Regional de Asia:**
+  - Comprar **1 eSIM regional de Asia por iPhone** (10–20 GB / 30 días, ~\$20–\$37 USD c/u; total ~\$60–\$110 USD) que cubre Tailandia, Vietnam, Camboya, Malasia y Singapur sin cambiar chips.
+  - En cada iPhone: dejar la línea mexicana con **Roaming de Datos DESACTIVADO** y asignar la **eSIM de Asia** como *Datos Celulares* (WhatsApp sigue funcionando con el mismo número mexicano).
+  - *Nota Estambul:* La eSIM regional de Asia no suele incluir Turquía; usar Wi-Fi de `IST` + mapa offline, o comprar 1 GB para Turquía (~\$4–\$5 USD) en un iPhone y compartir internet.
+- **Adaptadores de corriente, pagos y clima:**
+  - Tailandia y Vietnam aceptan clavija mexicana (Tipo A/B), pero **Malasia y Singapur usan clavija británica (Tipo G)** y **Turquía usa europea (Tipo C/F)** → llevar **2 adaptadores universales con puertos USB-C**.
+  - Llevar al menos 1 tarjeta sin comisión por cambio de divisa (ej. Nu / Wise), dólares en billetes nuevos sin dobleces (casas de cambio *SuperRich* / Camboya), calzado cómodo fácil de quitar para templos y poncho o paraguas compacto.
+- **Apps imprescindibles (instalar desde México):** **Grab** (el Uber del Sudeste Asiático — baratísimo y con aire acondicionado), **Google Maps** offline y **Google Translate** offline (cámara para traducir menús y letreros en vivo).
 - **Angkor Wat (Siem Reap):** En lugar de tuk-tuk abierto todo el día bajo calor húmedo, rentar **auto privado con aire acondicionado** (~\$35–40 USD/día dividido entre 3) y hacer pausa de descanso/alberca de 12:30 a 15:00.
 - **Chiang Mai (Doi Suthep):** El templo cuenta con **funicular/elevador** para subir cómodamente sin hacer los 300 escalones.
 - **Phuket en julio–agosto:** Evitar excursiones a mar abierto si hay bandera roja en playas oeste; priorizar **Bahía de Phang Nga** (aguas calmas protegidas por acantilados) y **Phuket Old Town** (mercado dominical).

@@ -694,6 +694,11 @@ const TRIP_DATA = {
       type: "tip",
       title: "Ventana óptima de compra de boletos",
       text: "Las tarifas para julio–agosto 2027 (temporada alta vacacional) se liberan ~11 meses antes (agosto–septiembre 2026) y suelen ofrecer mejores precios entre 5 y 8 meses antes de la salida (noviembre 2026 – febrero 2027). Activar alertas en Google Flights desde ahora."
+    },
+    {
+      type: "info",
+      title: "Conectividad (3 iPhones / eSIM) y Seguro Médico (Gasto Adicional)",
+      text: "Adicional al presupuesto base, conviene considerar: 3 eSIM regionales de Asia de 10–20 GB por 30 días (~$60–$110 USD total por los 3 iPhones, más ~$4–$5 USD opcional de 1 GB para Estambul si hacen Touristanbul) y seguro médico internacional (~$180–$270 USD total si no lo cubre la tarjeta de crédito). Verificar antes del viaje que los 3 iPhones estén liberados (sin bloqueo de operador)."
     }
   ],
 
@@ -722,14 +727,18 @@ const TRIP_DATA = {
     {
       phase: "4 a 2 semanas antes",
       window: "Junio – Inicios de Julio 2027",
-      badge: "e-Visas y Seguro",
+      badge: "e-Visas, iPhones y Seguro",
       items: [
         { id: "chk-vn-visa", text: "Tramitar Vietnam e-Visa ($25 USD/persona) en evisa.gov.vn (entrada única)." },
         { id: "chk-th-visa", text: "Tramitar Tailandia e-Visa ($40 USD/persona) en thaievisa.go.th (entrada única TR)." },
         { id: "chk-kh-visa", text: "Tramitar Camboya e-Visa ($36 USD/persona) en evisa.gov.kh (o llevar $30 USD en efectivo para VoA)." },
         { id: "chk-tr-visa", text: "Si vuelan con Turkish Airlines: tramitar e-Visa Turquía GRATIS ($0 USD) en evisa.gov.tr." },
         { id: "chk-angkor", text: "Comprar Angkor Wat 3-Day Pass ($62 USD/persona) en tickets.angkorenterprise.gov.kh." },
-        { id: "chk-insurance", text: "Contratar seguro médico de viaje internacional con cobertura en Asia y retrasos." }
+        { id: "chk-insurance", text: "Contratar seguro médico de viaje internacional con cobertura en Asia y retrasos (o confirmar cobertura de tarjeta de crédito)." },
+        { id: "chk-iphones-unlock", text: "Confirmar que los 3 iPhones estén liberados (Configuración → General → Información → Bloqueo de operador: Sin restricciones de SIM)." },
+        { id: "chk-esim-asia", text: "Comprar e instalar eSIM regional de Asia (Airalo Asialink / Holafly / Nomad / Saily · 10–20 GB / 30 días) + eSIM opcional de 1 GB para Estambul." },
+        { id: "chk-apps-mx", text: "Instalar y verificar desde México (piden SMS): Grab con tarjeta vinculada, Google Translate offline (tailandés, vietnamita, jemer, malayo) y mapas offline en Google Maps." },
+        { id: "chk-adapters-bank", text: "Empacar 2 adaptadores universales con USB-C (Malasia/Singapur Tipo G; Turquía Tipo C/F), avisar al banco del viaje y llevar USD en billetes nuevos sin doblar." }
       ]
     },
     {
@@ -748,8 +757,13 @@ const TRIP_DATA = {
   practicalTips: [
     {
       icon: "📱",
-      title: "Apps y Conectividad",
-      text: "Instalar Grab (Uber del Sudeste Asiático, económico y con A/C en los 4 países), Google Maps, Google Translate offline y contratar una eSIM regional de Asia (Airalo / Holafly) antes de despegar."
+      title: "3 iPhones en Asia: eSIM Regional sin Roaming",
+      text: "Usar eSIM regional de Asia (Airalo Asialink / Holafly / Nomad / Saily · 10–20 GB, ~$20–$37 USD c/u): cubre Tailandia, Vietnam, Camboya, Malasia y Singapur sin cambiar chip. Dejar la línea mexicana con Roaming de Datos APAGADO y datos en la eSIM (WhatsApp mantiene el mismo número). Para Estambul, agregar 1 GB de Turquía (~$4–$5 USD) en un iPhone o usar Wi-Fi de IST."
+    },
+    {
+      icon: "🔌",
+      title: "Adaptadores, Pagos y Clima (Julio–Agosto)",
+      text: "Tailandia y Vietnam aceptan clavija mexicana (Tipo A/B), pero Malasia/Singapur usan Tipo G británico y Turquía Tipo C/F: llevar 2 adaptadores universales con USB-C. Llevar tarjeta sin comisión por divisa (Nu/Wise), dólares en billetes nuevos sin dobleces, calzado fácil de quitar para templos y poncho compacto."
     },
     {
       icon: "🚗",
