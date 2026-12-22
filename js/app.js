@@ -633,7 +633,7 @@
         cmpSubtitle = "Estrategia del Escenario G (6 Destinos Sin Visa USA · 2 Maletas 20 kg desde Tailandia)";
       } else if (state.scenarioId === "antigravity-signature") {
         reasonsList = TRIP_DATA.scenarios["antigravity-signature"].signatureNotes;
-        cmpSubtitle = "Por qué Antigravity diseñó el Escenario H para Víctor (58), Aurora (57) y Natalia (25)";
+        cmpSubtitle = "Por qué Antigravity diseñó el Escenario H (Ritmo Familiar · 3 Adultos)";
       }
 
       cmpBox.innerHTML = `
@@ -727,7 +727,7 @@
       <div class="section-header">
         <div>
           <h3>📸 Galería Visual de Experiencias y Videos 4K — ${active.meta.shortLabel}</h3>
-          <p>Postales, experiencias seleccionadas para Víctor (58), Aurora (57) y Natalia (25) y videos en 4K en el orden exacto de este escenario.</p>
+          <p>Postales, experiencias seleccionadas para 3 adultos (ritmo familiar) y videos en 4K en el orden exacto de este escenario.</p>
         </div>
         <span class="badge badge-amber">${cards.length} Destinos con Fotos & Videos 4K</span>
       </div>

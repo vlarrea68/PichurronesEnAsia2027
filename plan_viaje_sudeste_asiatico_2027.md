@@ -1,6 +1,6 @@
 # Plan Ejecutivo de Viaje Familiar: Sudeste Asiático (Julio–Agosto 2027)
 
-> **Viajeros:** 3 adultos — Víctor (58 años), Aurora (57 años) y Natalia (25 años)  
+> **Viajeros:** 3 adultos (viaje familiar)  
 > **Origen y Retorno:** Ciudad de México (MEX)  
 > **Fechas:** Salida la noche del **viernes 16 de julio de 2027** · Regreso el **jueves 5 o viernes 6 de agosto de 2027** (19 noches efectivas en destino / 22 días totales)  
 > **Documentación:** Pasaporte mexicano vigente + Visa de EE. UU. en trámite  
@@ -28,7 +28,7 @@
 1. **Cero retrocesos geográficos:** Todos los desplazamientos entre ciudades se realizan mediante **vuelos directos de 1 a 2 horas**. En particular, el vuelo directo `Chiang Mai (CNX) → Phuket (HKT)` evita volver a pasar por Bangkok y ahorra medio día de traslados.
 2. **Ahorro de $480 USD (~$9,576 MXN) en visas de Tailandia:** Al agrupar **Bangkok → Chiang Mai → Phuket** de forma consecutiva, solo se ingresa **una vez** a Tailandia. Con pasaporte mexicano, la e-Visa de entrada única cuesta **$40 USD** por persona frente a **$200 USD** por la de entrada múltiple (ahorro directo de $160 USD × 3 adultos).
 3. **Ajuste inteligente en Phuket (3 noches):** Julio y agosto corresponden a la temporada de monzón en el Mar de Andamán. Ajustar Phuket a **3 noches** (en lugar de 4) y asignar **4 noches a Bangkok** optimiza el viaje: da margen para disfrutar Bangkok + excursión a Ayutthaya sin prisas, mientras que en Phuket se priorizan actividades protegidas del oleaje (Bahía de Phang Nga y Phuket Old Town).
-4. **Ritmo progresivo para 3 adultos (58, 57 y 25 años):** Se abordan primero los destinos culturales más activos (Saigón, templos de Angkor, Bangkok y Chiang Mai), se descansa en playa (Phuket) y se cierra en Kuala Lumpur con excelente infraestructura aeroportuaria (`KLIA Ekspres`) para el vuelo de regreso.
+4. **Ritmo progresivo para 3 adultos:** Se abordan primero los destinos culturales más activos (Saigón, templos de Angkor, Bangkok y Chiang Mai), se descansa en playa (Phuket) y se cierra en Kuala Lumpur con excelente infraestructura aeroportuaria (`KLIA Ekspres`) para el vuelo de regreso.
 
 ---
 
@@ -127,7 +127,7 @@
    - Reducir Phuket a **3 noches** acierta en mitigar el riesgo de lluvia/oleaje del Mar de Andamán. Durante esas 3 noches conviene priorizar la **Bahía de Phang Nga** (aguas calmas todo el año) y **Phuket Old Town**.
    - *Ajuste opcional para 2ª iteración:* Si desean playa garantizada con sol y mar tranquilo en julio–agosto, sustituir Phuket por **Koh Samui** (Golfo de Tailandia, estación seca), aunque los vuelos a `USM` (Bangkok Airways) suelen costar ~$80–$120 USD más por tramo.
 2. **Ritmo del viaje (6 destinos en 19 noches):**
-   - Con 5 vuelos internos en 19 noches, aproximadamente cada 3 días hay un día de traslado aéreo (check-out + aeropuerto + vuelo + check-in). Es completamente viable con vuelos matutinos directos y viajes en Grab/auto con aire acondicionado, especialmente para comodidad de Víctor (58) y Aurora (57).
+   - Con 5 vuelos internos en 19 noches, aproximadamente cada 3 días hay un día de traslado aéreo (check-out + aeropuerto + vuelo + check-in). Es completamente viable con vuelos matutinos directos y viajes en Grab/auto con aire acondicionado para mayor comodidad del grupo.
    - *Ajuste opcional para 2ª iteración:* Si prefieren menos días de aeropuerto y más descanso, eliminar 1 destino (por ejemplo Phuket o Ciudad Ho Chi Minh) permitiría estancias de 4 noches por ciudad.
 3. **Flexibilidad de fecha de regreso (5 vs. 6 de agosto):**
    - El itinerario actual contempla salida de Kuala Lumpur el **viernes 6 de agosto** (llegada a CDMX el mismo viernes 6 si se regresa vía Tokio o EE. UU.). Si prefieren regresar el **jueves 5 de agosto**, basta ajustar Kuala Lumpur de 3 a 2 noches (18 noches totales, reduciendo $55 USD en hotel).
@@ -253,12 +253,12 @@ Basado en el **Escenario F** (sin visa de EE. UU. con **Turkish Airlines vía Es
 
 ## 14. Escenario H (Propuesta de Autor Antigravity ✨): Lo Mejor de Asia a Ritmo Familiar
 
-Diseñado a la medida para **Víctor (58), Aurora (57) y Natalia (25)** con **Chiang Mai como protagonista**, clima seco garantizado en playa durante julio–agosto, solo **3 vuelos internos** y **1 SOLA visa en todo el viaje (\$120 USD)**:
+Diseñado a la medida para **3 adultos en viaje familiar** con **Chiang Mai como protagonista**, clima seco garantizado en playa durante julio–agosto, solo **3 vuelos internos** y **1 SOLA visa en todo el viaje (\$120 USD)**:
 
-- **Ruta de 4 Joyas (19 noches · Sin Visa de EE. UU. · Mar antes del tatuaje de Natalia):**
+- **Ruta de 4 Joyas (19 noches · Sin Visa de EE. UU. · Mar antes del tatuaje en Chiang Mai):**
   1. **Bangkok (4n · *Tints of Blue* 8.6/10):** Crucero nocturno con cena frente a Wat Arun iluminado, Gran Palacio, Wat Pho, Ayutthaya e ICONSIAM.
   2. **Koh Samui (5n · *Maya Resort Samui* 8.5/10 en Fisherman's Village):** Primero disfrutan el sol seco y mar calmo de verano + **Parque Nacional Marino Ang Thong** (42 islas y Emerald Lake) **antes del tatuaje**.
-  3. **Chiang Mai (6n · *POR Thapae Gate* 9.2/10 · Post-Mar):** Vuelo directo `USM → CNX` (Bangkok Airways con sala VIP gratis) → Santuario Ético de Elefantes, Clase de Cocina en Granja Orgánica, **Templo Blanco (Chiang Rai)**, Doi Suthep en funicular, Jazz en vivo y **el tatuaje de Natalia sin riesgo de infección marina**.
+  3. **Chiang Mai (6n · *POR Thapae Gate* 9.2/10 · Post-Mar):** Vuelo directo `USM → CNX` (Bangkok Airways con sala VIP gratis) → Santuario Ético de Elefantes, Clase de Cocina en Granja Orgánica, **Templo Blanco (Chiang Rai)**, Doi Suthep en funicular, Jazz en vivo y **cita de tatuaje sin riesgo de infección marina**.
   4. **Singapur (4n · *Hotel 1900 Chinatown* 8.2/10 · Libre de Visa):** Vuelo directo `CNX → SIN` (Scoot) → ciudad limpia y climatizada ideal para cuidar el tatuaje recién hecho mientras disfrutan **Gardens by the Bay**, Marina Bay Sands, Hawker Centres Michelin (\$4 USD) y cierre en **Jewel Changi** antes del vuelo directo `SIN → IST → MEX`.
 - **TOTAL CONSOLIDADO ESCENARIO H (3 Adultos · Sin Visa EE. UU.):** **\$7,409 USD** (~**\$147,810 MXN** · **\$2,470 USD/persona**) — todavía **\$157 USD más barato** que el Escenario A vía EE. UU. (\$7,566 USD). Incluye galería fotográfica y videos 4K interactivos en el dashboard web.
 

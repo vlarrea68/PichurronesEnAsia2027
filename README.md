@@ -1,6 +1,6 @@
 # Pichurrones en Asia 2027 — Planificador de Viaje Familiar
 
-Proyecto integral de planificación logística y financiera para el viaje familiar de **3 adultos** — **Víctor (58 años), Aurora (57 años) y Natalia (25 años)** — al Sudeste Asiático del **16 de julio al 5/6 de agosto de 2027**.
+Proyecto integral de planificación logística y financiera para el viaje familiar de **3 adultos** al Sudeste Asiático del **16 de julio al 5/6 de agosto de 2027**.
 
 ### Acceso Rápido en Línea
 - **Dashboard Interactivo en Vivo (GitHub Pages):** [https://vlarrea68.github.io/PichurronesEnAsia2027/](https://vlarrea68.github.io/PichurronesEnAsia2027/)

@@ -1,6 +1,6 @@
 # Checklist Cronológico y Notas Tácticas de Viaje (Sudeste Asiático 2027)
 
-Guía práctica de referencia para **Víctor, Aurora y Natalia** con todas las notas clave de logística, trámites, escalas largas y posibles ajustes para la segunda iteración.
+Guía práctica de referencia para **3 adultos (viaje familiar)** con todas las notas clave de logística, trámites, escalas largas y posibles ajustes para la segunda iteración.
 
 ---
 
@@ -72,7 +72,7 @@ Guía práctica de referencia para **Víctor, Aurora y Natalia** con todas las n
 
 ---
 
-## 3. Tips de Comodidad y Logística para 3 Adultos (58, 57 y 25 años)
+## 3. Tips de Comodidad y Logística para 3 Adultos
 
 - **Apps imprescindibles en el celular:** **Grab** (el Uber del Sudeste Asiático — baratísimo y con aire acondicionado en Vietnam, Camboya, Tailandia y Malasia), **Google Maps**, **Google Translate** (descargar idiomas offline) y **eSIM regional Asia** (Airalo / Holafly) para tener internet desde que aterricen.
 - **Angkor Wat (Siem Reap):** En lugar de tuk-tuk abierto todo el día bajo calor húmedo, rentar **auto privado con aire acondicionado** (~\$35–40 USD/día dividido entre 3) y hacer pausa de descanso/alberca de 12:30 a 15:00.
