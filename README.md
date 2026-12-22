@@ -34,8 +34,8 @@ Proyecto integral de planificación logística y financiera para el viaje famili
 
 1. **Ahorro de \$480 USD (~\$9,576 MXN) en visas de Tailandia:**  
    Agrupar **Bangkok, Chiang Mai y Phuket** de forma consecutiva permite entrar **una sola vez** a Tailandia (e-Visa entrada única **\$40 USD/p** vs. entrada múltiple **\$200 USD/p**).
-2. **Ahorro de \$703 USD (~\$14,025 MXN) en hospedaje:**  
-   Elegir **1 habitación triple** (\$1,175 USD) frente a **1 doble + 1 sencilla** (\$1,878 USD) ahorra 37% en 19 noches.
+2. **Ahorro de \$703 USD (~\$14,025 MXN) en hospedaje (y hasta \$585 USD extra con el Comparador de Hoteles Económicos):**  
+   Elegir **1 habitación triple** (\$1,175 USD) frente a **1 doble + 1 sencilla** (\$1,878 USD) ahorra 37% en 19 noches. Además, el dashboard ahora incluye **4 opciones de hoteles más económicos verificados con baño privado en cada destino (36 hoteles adicionales en los 9 destinos)** con selector en vivo y botón **«Aplicar Hoteles Más Económicos»** para recalcular cualquier escenario al instante.
 3. **Impacto real de la Visa de EE. UU. (\$185 USD × 3 = \$555 USD, vigencia 10 años):**
    - **Rutas SIN visa de EE. UU.:** **Turkish Airlines** (Estambul, e-Visa \$0 + Touristanbul gratis), **ANA** (Tokio directo, sin visa) y **Emirates** (Dubái, sin visa). Al sumar el costo de las 3 visas americanas, **Turkish Airlines (\$7,010 USD) y ANA (\$7,220 USD) salen más baratos que volar vía EE. UU. (\$7,265 USD)** en el Escenario A.
    - **Rutas CON visa de EE. UU.:** **Escenario C** (posicionamiento `MEX↔LAX` + `LAX↔Asia`, **\$6,575 USD**) es el más económico con los 6 destinos, y **Escenario E** (**\$7,392 USD**) suma **1 día completo en Disneyland California** por solo **+\$127 USD** más que el Escenario A vía EE. UU.

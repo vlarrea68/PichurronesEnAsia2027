@@ -13,7 +13,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
 </head>
 <body>
   <header class="top-nav">
@@ -29,6 +29,7 @@
         <a href="#mapa" class="active">Mapa y Hoteles</a>
         <a href="#presupuesto">Presupuesto</a>
         <a href="#vuelos">Vuelos</a>
+        <a href="#hoteles-comparador">Hoteles $</a>
         <a href="#escalas">Escalas Largas</a>
         <a href="#itinerario">Día por Día</a>
         <a href="#visas">Visas y Ligas</a>
@@ -327,14 +328,20 @@
         </table>
       </div>
 
-      <h4 style="margin-bottom: 0.6rem; color: var(--accent-amber);">C. Hoteles Propuestos (Triple vs. Doble + Sencilla)</h4>
-      <div class="table-wrap">
+      <div class="hotels-toolbar">
+        <h4 style="color: var(--accent-amber);">C. Hoteles Propuestos (Selector en Vivo: Recomendado + 4 Opciones Más Económicas con Baño Privado)</h4>
+        <div class="hotels-quick-btns">
+          <button type="button" class="filter-pill" id="btn-apply-cheapest-hotels">💸 Aplicar Hoteles Más Económicos</button>
+          <button type="button" class="filter-pill" id="btn-reset-base-hotels">⭐ Restaurar Recomendados</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom: 1.5rem;">
         <table>
           <thead>
             <tr>
               <th>Ciudad</th>
               <th>Noches</th>
-              <th>Hotel Propuesto y Zona</th>
+              <th>Hotel Seleccionado (Cambiar opción aquí)</th>
               <th>Calif.</th>
               <th>Triple / Noche</th>
               <th>Total Triple</th>
@@ -344,6 +351,19 @@
           </thead>
           <tbody id="hotels-table-body"></tbody>
         </table>
+      </div>
+
+      <!-- Comparador Visual de 5 Hoteles con Baño Privado por Ciudad -->
+      <div id="hoteles-comparador" class="hotel-comparator-wrap" style="scroll-margin-top: 84px;">
+        <div class="section-header" style="margin-bottom: 0.75rem;">
+          <div>
+            <h4 style="font-size: 1.08rem; color: var(--accent-emerald);">🏨 Comparador de Hoteles Económicos con Baño Privado (5 Opciones por Ciudad)</h4>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Selecciona cualquier ciudad de este escenario para comparar el hotel recomendado contra 4 alternativas más económicas (todas con baño privado en la habitación) y activarlas en tu presupuesto con un clic.</p>
+          </div>
+          <span class="badge badge-emerald" id="hotel-savings-badge">🚿 100% Baño Privado</span>
+        </div>
+        <div class="filter-bar" id="hotel-city-tabs"></div>
+        <div class="hotel-compare-grid" id="hotel-compare-grid"></div>
       </div>
     </section>
 
@@ -458,7 +478,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="js/data.js?v=11"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/data.js?v=12"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>

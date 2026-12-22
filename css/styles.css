@@ -1330,6 +1330,124 @@ tbody tr:hover {
   padding: 0.42rem 0.6rem;
 }
 
+/* Budget Hotel Comparator (5 Private-Bath Options per City) */
+.hotels-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.hotels-quick-btns {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.hotel-inline-select {
+  width: 100%;
+  max-width: 310px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 0.38rem 0.55rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.hotel-comparator-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.hotel-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 0.85rem;
+}
+
+.hotel-opt-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.hotel-opt-card.selected {
+  border-color: var(--accent-emerald);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), var(--bg-elevated) 55%);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+
+.hotel-opt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.hotel-opt-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hotel-opt-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.hotel-opt-zone {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+
+.hotel-opt-bath {
+  font-size: 0.74rem;
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+.hotel-opt-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-pick-hotel {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hotel-opt-card.selected .btn-pick-hotel {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--accent-emerald);
+  color: #a7f3d0;
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 1.25rem;

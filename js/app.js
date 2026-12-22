@@ -2,14 +2,43 @@
 
 (function () {
   const state = {
-    scenarioId: "six-cities", // "six-cities" | "five-cities" | "six-cities-ultra"
+    scenarioId: "six-cities", // "six-cities" | ...
     roomMode: "triple", // "triple" | "split"
     intlFlightId: "us-hub",
     bagMode: "20kg", // "20kg" | "carryon"
     fxRate: TRIP_DATA.meta.defaultExchangeRate,
     itineraryFilter: "all",
-    activeCityId: "sgn"
+    activeCityId: "sgn",
+    hotelCompareCityId: null,
+    selectedHotels: {} // { [cityId]: hotelId } — overrides base hotel per city
   };
+
+  function getHotelOptionsForDest(dest) {
+    const baseOpt = {
+      id: "base",
+      isBase: true,
+      name: dest.hotel.name,
+      zone: dest.hotel.zone,
+      rating: dest.hotel.rating,
+      triplePriceNightUsd: dest.hotel.triplePriceNightUsd,
+      doublePlusSingleNightUsd: dest.hotel.doublePlusSingleNightUsd,
+      roomConfig: dest.hotel.roomConfig,
+      url: dest.hotel.url
+    };
+    const extras = (TRIP_DATA.budgetHotelCatalog && TRIP_DATA.budgetHotelCatalog[dest.id]) || [];
+    // Evitar duplicado exacto por nombre si un escenario ya usa uno económico como base (ej. F/G)
+    const filteredExtras = extras.filter(
+      (e) => e.name.toLowerCase() !== baseOpt.name.toLowerCase()
+    );
+    return [baseOpt, ...filteredExtras];
+  }
+
+  function getEffectiveHotel(dest) {
+    const opts = getHotelOptionsForDest(dest);
+    const chosenId = state.selectedHotels[dest.id];
+    if (!chosenId) return opts[0];
+    return opts.find((o) => o.id === chosenId) || opts[0];
+  }
 
   let map;
   let routeLayerGroup;
@@ -207,10 +236,11 @@
     const el = document.getElementById("route-sidebar");
     el.innerHTML = active.destinations
       .map((d) => {
+        const h = getEffectiveHotel(d);
         const nightly =
           state.roomMode === "triple"
-            ? d.hotel.triplePriceNightUsd
-            : d.hotel.doublePlusSingleNightUsd;
+            ? h.triplePriceNightUsd
+            : h.doublePlusSingleNightUsd;
         const isActive = d.id === state.activeCityId ? "active" : "";
         return `
           <div class="city-stop-card ${isActive}" data-city="${d.id}">
@@ -226,8 +256,8 @@
               <span>${d.dates}</span>
             </div>
             <div class="stop-hotel">
-              <span>🏨 ${d.hotel.name} · <strong>${fmtUsd(nightly)}/n</strong></span>
-              <span class="rating-badge">★ ${d.hotel.rating}</span>
+              <span>🏨 ${h.name} · <strong>${fmtUsd(nightly)}/n</strong></span>
+              <span class="rating-badge">★ ${h.rating}</span>
             </div>
           </div>
         `;
@@ -270,14 +300,14 @@
       return acc + baseGroup + bagGroup;
     }, 0);
 
-    const hotelsTripleTotalUsd = active.destinations.reduce(
-      (acc, d) => acc + d.hotel.triplePriceNightUsd * d.nights,
-      0
-    );
-    const hotelsSplitTotalUsd = active.destinations.reduce(
-      (acc, d) => acc + d.hotel.doublePlusSingleNightUsd * d.nights,
-      0
-    );
+    const hotelsTripleTotalUsd = active.destinations.reduce((acc, d) => {
+      const h = scenarioId === state.scenarioId ? getEffectiveHotel(d) : d.hotel;
+      return acc + h.triplePriceNightUsd * d.nights;
+    }, 0);
+    const hotelsSplitTotalUsd = active.destinations.reduce((acc, d) => {
+      const h = scenarioId === state.scenarioId ? getEffectiveHotel(d) : d.hotel;
+      return acc + h.doublePlusSingleNightUsd * d.nights;
+    }, 0);
     const hotelsTotalUsd =
       state.roomMode === "triple" ? hotelsTripleTotalUsd : hotelsSplitTotalUsd;
 
@@ -612,6 +642,7 @@
     renderLayoverGuides();
     renderInternalFlightsTable();
     renderHotelsTable();
+    renderHotelComparator();
     renderVisasAndLinks();
     renderRouteSidebar();
   }
@@ -804,30 +835,162 @@
 
   function renderHotelsTable() {
     const active = getActiveData();
-    document.getElementById("hotels-table-body").innerHTML =
-      active.destinations
-        .map((d) => {
-          const h = d.hotel;
-          const totalTriple = h.triplePriceNightUsd * d.nights;
-          const totalSplit = h.doublePlusSingleNightUsd * d.nights;
-          return `
-            <tr>
-              <td><strong>${d.order}. ${d.city}</strong><br/><span style="color:var(--text-muted);font-size:0.76rem;">${d.dates}</span></td>
-              <td class="mono">${d.nights}</td>
-              <td>
-                <strong>${h.name}</strong><br/>
-                <span style="color:var(--text-secondary);font-size:0.78rem;">${h.zone}</span><br/>
-                <span style="color:var(--text-muted);font-size:0.74rem;">${h.roomConfig}</span>
-              </td>
-              <td><span class="badge badge-emerald">★ ${h.rating}</span></td>
-              <td class="mono">${fmtUsd(h.triplePriceNightUsd)}</td>
-              <td class="mono" style="color:var(--accent-amber);"><strong>${fmtUsd(totalTriple)}</strong></td>
-              <td class="mono" style="color:var(--text-secondary);">${fmtUsd(totalSplit)}</td>
-              <td><a href="${h.url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:600;text-decoration:none;">Booking ↗</a></td>
-            </tr>
-          `;
-        })
-        .join("");
+    const tbody = document.getElementById("hotels-table-body");
+    tbody.innerHTML = active.destinations
+      .map((d) => {
+        const opts = getHotelOptionsForDest(d);
+        const h = getEffectiveHotel(d);
+        const totalTriple = h.triplePriceNightUsd * d.nights;
+        const totalSplit = h.doublePlusSingleNightUsd * d.nights;
+        const selectHtml = `
+          <select class="hotel-inline-select" data-hotel-city="${d.id}" aria-label="Elegir hotel en ${d.city}">
+            ${opts
+              .map(
+                (o) =>
+                  `<option value="${o.id}" ${o.id === h.id ? "selected" : ""}>${o.isBase ? "⭐ " : "💸 "}${o.name} ($${o.triplePriceNightUsd}/n · ★${o.rating})</option>`
+              )
+              .join("")}
+          </select>
+        `;
+        return `
+          <tr>
+            <td><strong>${d.order === 0 ? "🎢" : d.order + "."} ${d.city}</strong><br/><span style="color:var(--text-muted);font-size:0.76rem;">${d.dates}</span></td>
+            <td class="mono">${d.nights}</td>
+            <td>
+              ${selectHtml}<br/>
+              <span style="color:var(--text-secondary);font-size:0.78rem;">${h.zone}</span><br/>
+              <span style="color:var(--accent-emerald);font-size:0.73rem;">🚿 Baño privado · ${h.roomConfig}</span>
+            </td>
+            <td><span class="badge badge-emerald">★ ${h.rating}</span></td>
+            <td class="mono">${fmtUsd(h.triplePriceNightUsd)}</td>
+            <td class="mono" style="color:var(--accent-amber);"><strong>${fmtUsd(totalTriple)}</strong></td>
+            <td class="mono" style="color:var(--text-secondary);">${fmtUsd(totalSplit)}</td>
+            <td><a href="${h.url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-weight:600;text-decoration:none;">Booking ↗</a></td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    tbody.querySelectorAll(".hotel-inline-select").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        state.selectedHotels[sel.dataset.hotelCity] = sel.value;
+        renderBudget();
+      });
+    });
+  }
+
+  function renderHotelComparator() {
+    const active = getActiveData();
+    const tabsEl = document.getElementById("hotel-city-tabs");
+    const gridEl = document.getElementById("hotel-compare-grid");
+    const badgeEl = document.getElementById("hotel-savings-badge");
+    if (!tabsEl || !gridEl) return;
+
+    if (
+      !state.hotelCompareCityId ||
+      !active.destinations.some((d) => d.id === state.hotelCompareCityId)
+    ) {
+      state.hotelCompareCityId = active.destinations[0].id;
+    }
+
+    // Calcular ahorro total actual vs hoteles base del escenario
+    const baseTotal = active.destinations.reduce(
+      (acc, d) =>
+        acc +
+        (state.roomMode === "triple"
+          ? d.hotel.triplePriceNightUsd
+          : d.hotel.doublePlusSingleNightUsd) *
+          d.nights,
+      0
+    );
+    const currentTotal = active.destinations.reduce((acc, d) => {
+      const h = getEffectiveHotel(d);
+      return (
+        acc +
+        (state.roomMode === "triple"
+          ? h.triplePriceNightUsd
+          : h.doublePlusSingleNightUsd) *
+          d.nights
+      );
+    }, 0);
+    const savedHotels = baseTotal - currentTotal;
+    if (badgeEl) {
+      badgeEl.textContent =
+        savedHotels > 0
+          ? `💸 Ahorro activo en hoteles: -${fmtUsd(savedHotels)} (~-${fmtMxn(savedHotels)})`
+          : `🚿 100% Baño Privado · 5 opciones/ciudad`;
+    }
+
+    tabsEl.innerHTML = active.destinations
+      .map(
+        (d) => `
+        <button type="button" class="filter-pill ${d.id === state.hotelCompareCityId ? "active" : ""}" data-compare-city="${d.id}">
+          ${d.order === 0 ? "🎢" : d.order + "."} ${d.city.split(" (")[0]} (${d.nights}n)
+        </button>
+      `
+      )
+      .join("");
+
+    tabsEl.querySelectorAll("[data-compare-city]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.hotelCompareCityId = btn.dataset.compareCity;
+        renderHotelComparator();
+      });
+    });
+
+    const dest = active.destinations.find((d) => d.id === state.hotelCompareCityId);
+    const opts = getHotelOptionsForDest(dest);
+    const current = getEffectiveHotel(dest);
+    const baseNightly =
+      state.roomMode === "triple"
+        ? dest.hotel.triplePriceNightUsd
+        : dest.hotel.doublePlusSingleNightUsd;
+
+    gridEl.innerHTML = opts
+      .map((o) => {
+        const nightly =
+          state.roomMode === "triple"
+            ? o.triplePriceNightUsd
+            : o.doublePlusSingleNightUsd;
+        const stayTotal = nightly * dest.nights;
+        const diffStay = (baseNightly - nightly) * dest.nights;
+        const isSel = o.id === current.id;
+        return `
+          <article class="hotel-opt-card ${isSel ? "selected" : ""}">
+            <div class="hotel-opt-top">
+              <div class="hotel-opt-name">${o.isBase ? "⭐ " : ""}${o.name}</div>
+              <span class="badge badge-emerald">★ ${o.rating}</span>
+            </div>
+            <div class="hotel-opt-price mono">${fmtUsd(nightly)}<span style="font-size:0.75rem;color:var(--text-secondary);font-weight:400;"> / noche</span></div>
+            <div style="font-size:0.78rem;color:var(--text-primary);">
+              Total ${dest.nights}n: <strong class="mono">${fmtUsd(stayTotal)}</strong> (${fmtMxn(stayTotal)})
+              ${
+                diffStay > 0
+                  ? `<br/><span style="color:var(--accent-emerald);font-weight:600;">Ahorras ${fmtUsd(diffStay)} vs. recomendado</span>`
+                  : o.isBase
+                  ? `<br/><span style="color:var(--accent-cyan);">Opción base recomendada</span>`
+                  : ""
+              }
+            </div>
+            <div class="hotel-opt-zone">📍 ${o.zone}</div>
+            <div class="hotel-opt-bath">🚿 Baño privado en la habitación · ${o.roomConfig}</div>
+            <div class="hotel-opt-actions">
+              <button type="button" class="btn-pick-hotel" data-pick-city="${dest.id}" data-pick-hotel="${o.id}">
+                ${isSel ? "✓ Seleccionado" : "Usar en Presupuesto"}
+              </button>
+              <a href="${o.url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);font-size:0.78rem;font-weight:600;text-decoration:none;">Booking ↗</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    gridEl.querySelectorAll(".btn-pick-hotel").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedHotels[btn.dataset.pickCity] = btn.dataset.pickHotel;
+        renderBudget();
+      });
+    });
   }
 
   // 6. Itinerario Día por Día
@@ -1108,6 +1271,29 @@
         renderBudget();
       }
     });
+
+    const cheapHotelsBtn = document.getElementById("btn-apply-cheapest-hotels");
+    if (cheapHotelsBtn) {
+      cheapHotelsBtn.addEventListener("click", () => {
+        const active = getActiveData();
+        active.destinations.forEach((d) => {
+          const opts = getHotelOptionsForDest(d);
+          const cheapest = opts.reduce((best, cur) =>
+            cur.triplePriceNightUsd < best.triplePriceNightUsd ? cur : best
+          );
+          state.selectedHotels[d.id] = cheapest.id;
+        });
+        renderBudget();
+      });
+    }
+
+    const resetHotelsBtn = document.getElementById("btn-reset-base-hotels");
+    if (resetHotelsBtn) {
+      resetHotelsBtn.addEventListener("click", () => {
+        state.selectedHotels = {};
+        renderBudget();
+      });
+    }
 
     const resetBtn = document.getElementById("btn-reset-checklist");
     if (resetBtn) {

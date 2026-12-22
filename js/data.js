@@ -902,6 +902,389 @@ const TRIP_DATA = {
     }
   },
 
+  // 4 opciones económicas adicionales VERIFICADAS con BAÑO PRIVADO en la habitación por destino
+  // Fecha de consulta de referencia: 22 de diciembre de 2026
+  budgetHotelCatalog: {
+    sgn: [
+      {
+        id: "sgn-nu",
+        name: "Nu Hotel (Distrito 1)",
+        zone: "Distrito 1 (cerca de Pham Ngu Lao, calle tranquila)",
+        rating: 8.1,
+        triplePriceNightUsd: 30,
+        doublePlusSingleNightUsd: 50,
+        roomConfig: "Hab. Triple económica con baño privado, A/C y Wi-Fi",
+        url: "https://www.booking.com/searchresults.html?ss=Nu+Hotel+Ho+Chi+Minh+City"
+      },
+      {
+        id: "sgn-mimosa",
+        name: "Chez Mimosa Local",
+        zone: "Distrito 1 (céntrico y moderno)",
+        rating: 8.7,
+        triplePriceNightUsd: 34,
+        doublePlusSingleNightUsd: 56,
+        roomConfig: "Hab. Triple/Familiar con baño privado, A/C y lavandería gratis",
+        url: "https://www.booking.com/searchresults.html?ss=Chez+Mimosa+Local+Ho+Chi+Minh"
+      },
+      {
+        id: "sgn-indochine",
+        name: "Indochine Ben Thanh Hotel & Apartments",
+        zone: "Distrito 1 (a pasos del Mercado Ben Thanh)",
+        rating: 8.2,
+        triplePriceNightUsd: 38,
+        doublePlusSingleNightUsd: 62,
+        roomConfig: "Hab. Triple amplia con baño privado y ducha moderna",
+        url: "https://www.booking.com/searchresults.html?ss=Indochine+Ben+Thanh+Hotel+Ho+Chi+Minh"
+      },
+      {
+        id: "sgn-kova",
+        name: "KOVA Hotel - Bui Vien Central",
+        zone: "Distrito 1 (zona Bui Vien, con terraza)",
+        rating: 8.8,
+        triplePriceNightUsd: 45,
+        doublePlusSingleNightUsd: 74,
+        roomConfig: "Hab. Triple funcional con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=KOVA+Hotel+Bui+Vien+Central+Ho+Chi+Minh"
+      }
+    ],
+    sai: [
+      {
+        id: "sai-onederz",
+        name: "Onederz Siem Reap (Hab. Privada Triple)",
+        zone: "Centro (a pasos de Pub Street y Night Market)",
+        rating: 9.0,
+        triplePriceNightUsd: 30,
+        doublePlusSingleNightUsd: 48,
+        roomConfig: "Hab. Privada Triple con baño privado en suite + alberca",
+        url: "https://www.booking.com/searchresults.html?ss=Onederz+Siem+Reap"
+      },
+      {
+        id: "sai-twizt",
+        name: "The Twizt Lifestyle (Hab. Privada)",
+        zone: "Centro Siem Reap (zona tranquila con rooftop)",
+        rating: 8.9,
+        triplePriceNightUsd: 34,
+        doublePlusSingleNightUsd: 55,
+        roomConfig: "Hab. Privada Familiar/Triple con baño privado + alberca en azotea",
+        url: "https://www.booking.com/searchresults.html?ss=The+Twizt+Lifestyle+Hostel+Siem+Reap"
+      },
+      {
+        id: "sai-watbo",
+        name: "Villa Wat Bo",
+        zone: "Wat Bo (barrio tranquilo cruzando el río de Pub Street)",
+        rating: 8.6,
+        triplePriceNightUsd: 38,
+        doublePlusSingleNightUsd: 62,
+        roomConfig: "Hab. Triple boutique con baño privado + alberca y jardín",
+        url: "https://www.booking.com/searchresults.html?ss=Villa+Wat+Bo+Siem+Reap"
+      },
+      {
+        id: "sai-lubd",
+        name: "Lub d Siem Reap (Hab. Privada)",
+        zone: "Wat Bo (a 5 min caminando de Old Market)",
+        rating: 9.4,
+        triplePriceNightUsd: 48,
+        doublePlusSingleNightUsd: 78,
+        roomConfig: "Hab. Privada Familiar/Triple con baño privado + alberca moderna",
+        url: "https://www.booking.com/searchresults.html?ss=Lub+d+Siem+Reap"
+      }
+    ],
+    bkk: [
+      {
+        id: "bkk-398",
+        name: "398 Hostel (Hab. Privada Triple · MRT Bang O)",
+        zone: "Junto a estación MRT Bang O (Línea Azul)",
+        rating: 8.4,
+        triplePriceNightUsd: 32,
+        doublePlusSingleNightUsd: 54,
+        roomConfig: "Hab. Privada Triple (3 camas ind.) con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=398+Hostel+Bangkok"
+      },
+      {
+        id: "bkk-hide",
+        name: "Hide Bangkok (Comfort Triple Privada)",
+        zone: "Cerca de BTS On Nut (acceso directo en tren aéreo)",
+        rating: 8.5,
+        triplePriceNightUsd: 36,
+        doublePlusSingleNightUsd: 60,
+        roomConfig: "Comfort Triple Privada (3 camas) con baño privado y TV",
+        url: "https://www.booking.com/searchresults.html?ss=Hide+Bangkok+Hostel"
+      },
+      {
+        id: "bkk-travelier",
+        name: "Travelier Hostel (Hab. Privada Triple · BTS)",
+        zone: "A 5 min caminando de estación BTS Phaya Thai",
+        rating: 8.7,
+        triplePriceNightUsd: 40,
+        doublePlusSingleNightUsd: 66,
+        roomConfig: "Hab. Privada Triple (1 Queen + 1 ind.) con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Travelier+Hostel+Bangkok"
+      },
+      {
+        id: "bkk-cozi",
+        name: "The Cozi Inn Hotel Pratunam",
+        zone: "Pratunam (a pasos de Platinum Fashion Mall y mercados)",
+        rating: 8.3,
+        triplePriceNightUsd: 52,
+        doublePlusSingleNightUsd: 86,
+        roomConfig: "Hab. Triple/Familiar con baño privado en zona de compras",
+        url: "https://www.booking.com/searchresults.html?ss=The+Cozi+Inn+Hotel+Pratunam+Bangkok"
+      }
+    ],
+    cnx: [
+      {
+        id: "cnx-allin1",
+        name: "All in 1 Guest House & Tours",
+        zone: "Ciudad Antigua (a pasos de Tha Phae Gate)",
+        rating: 8.3,
+        triplePriceNightUsd: 28,
+        doublePlusSingleNightUsd: 46,
+        roomConfig: "Hab. Triple con baño privado, A/C y agencia de tours local",
+        url: "https://www.booking.com/searchresults.html?ss=All+in+1+Guesthouse+Chiang+Mai"
+      },
+      {
+        id: "cnx-collectiono",
+        name: "Collection O Chiangmai Old City",
+        zone: "Ciudad Antigua (acceso directo a templos)",
+        rating: 8.0,
+        triplePriceNightUsd: 34,
+        doublePlusSingleNightUsd: 56,
+        roomConfig: "Hab. Triple/Familiar económica con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Collection+O+Chiangmai+Old+City"
+      },
+      {
+        id: "cnx-ma",
+        name: "Ma Guesthouse Chiang Mai",
+        zone: "Zona Wat Phra Singh (corazón de la Ciudad Antigua)",
+        rating: 8.5,
+        triplePriceNightUsd: 38,
+        doublePlusSingleNightUsd: 62,
+        roomConfig: "Hab. Triple estilo Lanna tradicional con baño privado",
+        url: "https://www.booking.com/searchresults.html?ss=Ma+Guesthouse+Chiang+Mai"
+      },
+      {
+        id: "cnx-oldcity",
+        name: "The Old City Rooms",
+        zone: "Centro de la Ciudad Antigua (patio tranquilo)",
+        rating: 8.8,
+        triplePriceNightUsd: 42,
+        doublePlusSingleNightUsd: 68,
+        roomConfig: "Hab. Triple moderna y limpia con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=The+Old+City+Rooms+Chiang+Mai"
+      }
+    ],
+    hkt: [
+      {
+        id: "hkt-gp",
+        name: "GP House Phuket",
+        zone: "Patong (zona tranquila caminable a la playa)",
+        rating: 8.1,
+        triplePriceNightUsd: 34,
+        doublePlusSingleNightUsd: 56,
+        roomConfig: "Hab. Triple sencilla y limpia con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=GP+House+Phuket"
+      },
+      {
+        id: "hkt-kataview",
+        name: "Kata View Guest House",
+        zone: "Kata Beach (a pasos de tiendas y caminata a la playa)",
+        rating: 8.3,
+        triplePriceNightUsd: 38,
+        doublePlusSingleNightUsd: 62,
+        roomConfig: "Hab. Triple con baño privado, balcón y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Kata+View+Guest+House+Phuket"
+      },
+      {
+        id: "hkt-baansutra",
+        name: "Baan Sutra Guest House",
+        zone: "Phuket Old Town (junto a Soi Romanee y mercado dominical)",
+        rating: 8.5,
+        triplePriceNightUsd: 42,
+        doublePlusSingleNightUsd: 68,
+        roomConfig: "Hab. Triple sino-portuguesa con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Baan+Sutra+Guest+House+Phuket"
+      },
+      {
+        id: "hkt-nonnee",
+        name: "Nonnee Hotel Kata Beach",
+        zone: "Kata Beach (moderno con alberca exterior)",
+        rating: 8.6,
+        triplePriceNightUsd: 45,
+        doublePlusSingleNightUsd: 74,
+        roomConfig: "Hab. Triple moderna con baño privado + alberca",
+        url: "https://www.booking.com/searchresults.html?ss=Nonnee+Hotel+Kata+Beach+Phuket"
+      }
+    ],
+    kul: [
+      {
+        id: "kul-elite",
+        name: "Elite Hotel KL Sentral",
+        zone: "Brickfields (a pasos de la estación central KL Sentral)",
+        rating: 7.9,
+        triplePriceNightUsd: 32,
+        doublePlusSingleNightUsd: 54,
+        roomConfig: "Hab. Triple práctica con baño privado y conexión directa al aeropuerto",
+        url: "https://www.booking.com/searchresults.html?ss=Elite+Hotel+KL+Sentral+Kuala+Lumpur"
+      },
+      {
+        id: "kul-scc",
+        name: "SCC Gateway Chinatown Hotel",
+        zone: "Chinatown (a pasos de Petaling Street y MRT)",
+        rating: 8.1,
+        triplePriceNightUsd: 36,
+        doublePlusSingleNightUsd: 60,
+        roomConfig: "Hab. Triple minimalista con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=SCC+Gateway+Chinatown+Hotel+Kuala+Lumpur"
+      },
+      {
+        id: "kul-nu",
+        name: "NU Hotel @ KL Sentral",
+        zone: "KL Sentral (junto al centro comercial NU Sentral y tren KLIA)",
+        rating: 8.2,
+        triplePriceNightUsd: 42,
+        doublePlusSingleNightUsd: 68,
+        roomConfig: "Hab. Triple moderna con baño privado y excelente conectividad",
+        url: "https://www.booking.com/searchresults.html?ss=NU+Hotel+KL+Sentral+Kuala+Lumpur"
+      },
+      {
+        id: "kul-mov",
+        name: "MOV Hotel Kuala Lumpur",
+        zone: "Bukit Bintang (corazón comercial y gastronómico)",
+        rating: 8.1,
+        triplePriceNightUsd: 50,
+        doublePlusSingleNightUsd: 82,
+        roomConfig: "Hab. Familiar/Triple boutique con baño privado + alberca en azotea",
+        url: "https://www.booking.com/searchresults.html?ss=MOV+Hotel+Kuala+Lumpur"
+      }
+    ],
+    usm: [
+      {
+        id: "usm-chaweng",
+        name: "Chaweng Budget Hotel",
+        zone: "Chaweng (cerca de la playa y acceso a alberca hermana)",
+        rating: 8.0,
+        triplePriceNightUsd: 48,
+        doublePlusSingleNightUsd: 78,
+        roomConfig: "Hab. Triple económica con baño privado, refrigerador y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Chaweng+Budget+Hotel+Koh+Samui"
+      },
+      {
+        id: "usm-socialtel",
+        name: "SocialTel Koh Samui (Hab. Privada)",
+        zone: "Centro de Chaweng (caminable a la playa)",
+        rating: 8.3,
+        triplePriceNightUsd: 55,
+        doublePlusSingleNightUsd: 88,
+        roomConfig: "Hab. Privada Triple moderna con baño privado + alberca",
+        url: "https://www.booking.com/searchresults.html?ss=SocialTel+Koh+Samui"
+      },
+      {
+        id: "usm-cosi",
+        name: "COSI Samui Chaweng Beach",
+        zone: "Chaweng (hotel moderno de cadena Centara)",
+        rating: 8.6,
+        triplePriceNightUsd: 62,
+        doublePlusSingleNightUsd: 98,
+        roomConfig: "Hab. Familiar/Triple moderna con baño privado + alberca en azotea",
+        url: "https://www.booking.com/searchresults.html?ss=COSI+Samui+Chaweng+Beach"
+      },
+      {
+        id: "usm-goodthings",
+        name: "GOODTHINGS Cafe & Hotel",
+        zone: "Fisherman's Village, Bophut (a pasos de la playa)",
+        rating: 8.9,
+        triplePriceNightUsd: 72,
+        doublePlusSingleNightUsd: 115,
+        roomConfig: "Hab. Triple boutique con baño privado en zona familiar",
+        url: "https://www.booking.com/searchresults.html?ss=GOODTHINGS+Cafe+Hotel+Koh+Samui"
+      }
+    ],
+    sin: [
+      {
+        id: "sin-h81princess",
+        name: "Hotel 81 Premier Princess",
+        zone: "Geylang (zona económica, 10 min en MRT al centro)",
+        rating: 7.6,
+        triplePriceNightUsd: 88,
+        doublePlusSingleNightUsd: 142,
+        roomConfig: "Hab. Triple compacta con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Hotel+81+Premier+Princess+Singapore"
+      },
+      {
+        id: "sin-h81elegance",
+        name: "Hotel 81 Elegance",
+        zone: "Lavender / borde de Bugis (cerca de MRT Lavender)",
+        rating: 7.8,
+        triplePriceNightUsd: 95,
+        doublePlusSingleNightUsd: 154,
+        roomConfig: "Hab. Triple práctica con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Hotel+81+Elegance+Singapore"
+      },
+      {
+        id: "sin-ibisbugis",
+        name: "ibis budget Singapore Bugis",
+        zone: "Bugis (Middle Rd, a 7 min a pie de Bugis MRT)",
+        rating: 7.9,
+        triplePriceNightUsd: 102,
+        doublePlusSingleNightUsd: 164,
+        roomConfig: "Hab. Triple estándar internacional con baño privado",
+        url: "https://www.booking.com/searchresults.html?ss=ibis+budget+Singapore+Bugis"
+      },
+      {
+        id: "sin-classic",
+        name: "Hotel Classic by Venue",
+        zone: "Joo Chiat (barrio patrimonial tranquilo y seguro)",
+        rating: 8.1,
+        triplePriceNightUsd: 108,
+        doublePlusSingleNightUsd: 172,
+        roomConfig: "Hab. Triple limpia con baño privado y A/C",
+        url: "https://www.booking.com/searchresults.html?ss=Hotel+Classic+by+Venue+Singapore"
+      }
+    ],
+    lax: [
+      {
+        id: "lax-budgetinn",
+        name: "Budget Inn Anaheim near Disneyland Dr",
+        zone: "Anaheim (a 10 min caminando de Disneyland)",
+        rating: 7.8,
+        triplePriceNightUsd: 125,
+        doublePlusSingleNightUsd: 220,
+        roomConfig: "2 camas Queen con baño privado, microondas, frigo y alberca",
+        url: "https://www.booking.com/searchresults.html?ss=Budget+Inn+Anaheim+Disneyland+Drive"
+      },
+      {
+        id: "lax-ramada",
+        name: "Ramada by Wyndham Convention Center",
+        zone: "Anaheim (10–15 min a pie de Disneyland)",
+        rating: 8.1,
+        triplePriceNightUsd: 135,
+        doublePlusSingleNightUsd: 235,
+        roomConfig: "2 camas Queen con baño privado y alberca exterior",
+        url: "https://www.booking.com/searchresults.html?ss=Ramada+by+Wyndham+Anaheim+Convention+Center"
+      },
+      {
+        id: "lax-astoria",
+        name: "Anaheim Astoria Inn & Suites",
+        zone: "Anaheim (15 min a pie de Disneyland)",
+        rating: 8.0,
+        triplePriceNightUsd: 145,
+        doublePlusSingleNightUsd: 255,
+        roomConfig: "2 camas Queen con baño privado, cafetera y alberca",
+        url: "https://www.booking.com/searchresults.html?ss=Anaheim+Astoria+Inn+Suites"
+      },
+      {
+        id: "lax-travelodge",
+        name: "Travelodge Inn & Suites on Disneyland Dr",
+        zone: "Anaheim (sobre Disneyland Dr, ~12 min a pie)",
+        rating: 8.0,
+        triplePriceNightUsd: 155,
+        doublePlusSingleNightUsd: 270,
+        roomConfig: "2 camas Queen con baño privado y alberca climatizada",
+        url: "https://www.booking.com/searchresults.html?ss=Travelodge+Inn+Suites+Anaheim+Disneyland+Dr"
+      }
+    ]
+  },
+
   scenarios: {
     "six-cities": {
       id: "six-cities",
