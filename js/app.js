@@ -125,13 +125,23 @@
       scrollWheelZoom: true
     });
 
-    L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    const primaryTiles = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
       {
-        attribution: "&copy; OpenStreetMap contributors",
-        maxZoom: 19
+        attribution: "Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap",
+        maxZoom: 18
       }
     ).addTo(map);
+
+    let fallbackLoaded = false;
+    primaryTiles.on("tileerror", () => {
+      if (fallbackLoaded) return;
+      fallbackLoaded = true;
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+      }).addTo(map);
+    });
 
     routeLayerGroup = L.layerGroup().addTo(map);
     renderMapLayers();
