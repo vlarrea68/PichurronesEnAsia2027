@@ -15,7 +15,8 @@
     itineraryFilter: "all",
     activeCityId: "sgn",
     hotelCompareCityId: null,
-    selectedHotels: {} // { [cityId]: hotelId } — overrides base hotel per city
+    selectedHotels: {}, // { [cityId]: hotelId } — overrides base hotel per city
+    customNights: {} // { [cityId]: number } — overrides nights per city
   };
 
   // Utilidades de fechas dinámicas (sin problemas de zona horaria usando mediodía UTC)
@@ -145,14 +146,23 @@
       isDisney ? diffDays(depD, retD) - 2 : diffDays(arrivalD, retD)
     );
 
-    const newNightsArr = allocateNights(raw.destinations, effectiveNights);
+    const hasCustomNights =
+      scenarioId === state.scenarioId &&
+      Object.keys(state.customNights).length > 0;
+
+    const newNightsArr = hasCustomNights
+      ? raw.destinations.map((d) =>
+          typeof state.customNights[d.id] === "number"
+            ? state.customNights[d.id]
+            : d.nights
+        )
+      : allocateNights(raw.destinations, effectiveNights);
 
     let cursor = new Date(arrivalD.getTime());
     const destinations = raw.destinations.map((d, idx) => {
       const n = newNightsArr[idx];
       const start = new Date(cursor.getTime());
       const end = addDays(start, n);
-      // En Escenario E, después de la noche en Anaheim (idx 0) hay 2 días de vuelo hacia Ho Chi Minh
       cursor = isDisney && idx === 0 ? addDays(end, 2) : new Date(end.getTime());
       return {
         ...d,
@@ -162,6 +172,10 @@
         endDateObj: end
       };
     });
+
+    const computedReturnD = destinations.length > 0 ? destinations[destinations.length - 1].endDateObj : retD;
+    const finalRetD = hasCustomNights ? computedReturnD : retD;
+    const finalCalDays = Math.max(7, diffDays(depD, finalRetD) + 1);
 
     // Actualizar fechas de vuelos internos según el checkout de cada ciudad origen
     const asiaDests = destinations.filter((d) => !d.excludeFromAsiaMap);
@@ -173,7 +187,7 @@
 
     // Actualizar fechas reales en el itinerario día por día
     const itinerary = raw.itinerary.map((item, idx) => {
-      const itemDate = idx === raw.itinerary.length - 1 ? retD : addDays(depD, idx);
+      const itemDate = idx === raw.itinerary.length - 1 ? finalRetD : addDays(depD, idx);
       return {
         ...item,
         date: fmtDayDate(itemDate)
@@ -188,9 +202,9 @@
       tripStats: {
         departDateObj: depD,
         arrivalDateObj: isDisney ? depD : arrivalD,
-        returnDateObj: retD,
+        returnDateObj: finalRetD,
         totalNights: destinations.reduce((a, d) => a + d.nights, 0),
-        totalCalDays
+        totalCalDays: finalCalDays
       }
     };
   }
@@ -212,6 +226,15 @@
       url.searchParams.set("escenario", letterMap[state.scenarioId] || "A");
       url.searchParams.set("salida", state.departDate);
       url.searchParams.set("regreso", state.returnDate);
+      const customEntries = Object.entries(state.customNights);
+      if (customEntries.length > 0) {
+        url.searchParams.set(
+          "noches",
+          customEntries.map(([k, v]) => `${k}:${v}`).join(",")
+        );
+      } else {
+        url.searchParams.delete("noches");
+      }
       window.history.replaceState({}, "", url.toString());
     } catch {
       // Ignorar en file://
@@ -250,6 +273,16 @@
       const reg = params.get("regreso");
       if (sal && /^\d{4}-\d{2}-\d{2}$/.test(sal)) state.departDate = sal;
       if (reg && /^\d{4}-\d{2}-\d{2}$/.test(reg)) state.returnDate = reg;
+      const nochesParam = params.get("noches");
+      if (nochesParam) {
+        nochesParam.split(",").forEach((pair) => {
+          const [cid, val] = pair.split(":");
+          const num = parseInt(val, 10);
+          if (cid && !isNaN(num) && num >= 1 && num <= 10) {
+            state.customNights[cid] = num;
+          }
+        });
+      }
     } catch {
       // Ignorar
     }
@@ -501,7 +534,11 @@
                 <span class="stop-num">${d.order === 0 ? "🎢" : d.order}</span>
                 <span>${d.city}</span>
               </div>
-              <span class="stop-nights">${d.nights} noches</span>
+              <div class="nights-stepper" title="Ajustar noches en ${d.city}">
+                <button type="button" class="night-step-btn" data-night-city="${d.id}" data-night-delta="-1" aria-label="Quitar 1 noche">−</button>
+                <span class="night-step-val mono">${d.nights}n</span>
+                <button type="button" class="night-step-btn" data-night-city="${d.id}" data-night-delta="1" aria-label="Agregar 1 noche">+</button>
+              </div>
             </div>
             <div class="stop-meta">
               <span>${d.country} (${d.airport})</span>
@@ -515,6 +552,30 @@
         `;
       })
       .join("");
+
+    el.querySelectorAll(".night-step-btn").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const cid = btn.dataset.nightCity;
+        const delta = parseInt(btn.dataset.nightDelta, 10);
+        const curDest = active.destinations.find((x) => x.id === cid);
+        if (!curDest) return;
+        const nextVal = Math.max(1, Math.min(10, curDest.nights + delta));
+        if (nextVal === curDest.nights) return;
+        // Guardar todas las noches actuales para que solo cambie esta ciudad
+        active.destinations.forEach((d) => {
+          state.customNights[d.id] = d.id === cid ? nextVal : d.nights;
+        });
+        const updated = getActiveData();
+        const retIso = updated.tripStats.returnDateObj.toISOString().slice(0, 10);
+        state.returnDate = retIso;
+        const retInput = document.getElementById("input-return-date");
+        if (retInput) retInput.value = retIso;
+        renderMapLayers();
+        renderItinerary();
+        renderBudget();
+      });
+    });
 
     el.querySelectorAll(".city-stop-card").forEach((card) => {
       card.addEventListener("click", () => {
@@ -654,9 +715,20 @@
       advEl.innerHTML = `
         <span class="badge ${adv.badgeClass}">${adv.season}</span>
         <span>🌦️ <strong>Clima:</strong> ${adv.weather}</span>
-        <span>🎟️ <strong>Compra óptima de vuelos:</strong> ${adv.buyWindow}</span>
+        <span>🎟️ <strong>Ventana óptima de compra:</strong> ${adv.buyWindow} (¡ya hay tarifas reales disponibles!)</span>
         <span>🛂 <strong>Tramitar e-Visas:</strong> ~${adv.visaDate}</span>
       `;
+    }
+    // Actualizar enlace en vivo de Google Flights para cotizar y activar alertas de precio
+    const gfBtn = document.getElementById("btn-google-flights-alert");
+    if (gfBtn) {
+      const asiaDests = active.destinations.filter((d) => !d.excludeFromAsiaMap);
+      const firstHub = (asiaDests[0]?.airport || "SGN").split(" ")[0];
+      const lastHub = (asiaDests[asiaDests.length - 1]?.airport || "KUL").split(" ")[0];
+      const q = encodeURIComponent(
+        `Flights from MEX to ${firstHub} on ${state.departDate} and from ${lastHub} to MEX on ${state.returnDate} for 3 adults`
+      );
+      gfBtn.href = `https://www.google.com/travel/flights?q=${q}`;
     }
     syncUrlParams();
     const pdfMap = {
@@ -1509,6 +1581,7 @@
         state.scenarioId = btn.dataset.scenario;
         state.itineraryFilter = "all";
         state.activeCityId = "sgn";
+        state.customNights = {};
         if (state.scenarioId === "six-cities-ultra" || state.scenarioId === "six-cities-disney") {
           state.intlFlightId = "lax-hack";
         } else if (
@@ -1599,6 +1672,7 @@
       }
       state.departDate = depInput.value;
       state.returnDate = retInput.value;
+      state.customNights = {};
       renderMapLayers();
       renderItinerary();
       renderBudget();
@@ -1611,6 +1685,7 @@
       resetDatesBtn.addEventListener("click", () => {
         state.departDate = DEFAULT_DEPART;
         state.returnDate = DEFAULT_RETURN;
+        state.customNights = {};
         if (depInput) depInput.value = DEFAULT_DEPART;
         if (retInput) retInput.value = DEFAULT_RETURN;
         renderMapLayers();
