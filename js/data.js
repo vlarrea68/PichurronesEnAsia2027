@@ -327,7 +327,7 @@ const TRIP_DATA = {
       coords: [18.7883, 98.9853],
       hotelCoords: [18.7877, 98.9931],
       weatherNote: "Más fresco y montañoso que el sur (23–31 °C). Ritmo relajado y cultural.",
-      highlights: ["Wat Phra That Doi Suthep", "Ciudad Antigua (Old City)", "Santuario ético de elefantes", "Night Bazaar y templos"],
+      highlights: ["Wat Phra That Doi Suthep", "Templo Blanco (Wat Rong Khun · Chiang Rai)", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar"],
       hotel: {
         name: "POR Thapae Gate",
         zone: "Ciudad Antigua (a pasos de Tha Phae Gate)",
@@ -574,10 +574,10 @@ const TRIP_DATA = {
       day: 15,
       date: "Vie 30 jul 2027",
       cityId: "cnx",
-      location: "Chiang Mai (Tailandia)",
-      title: "Santuario ético de elefantes o clase de cocina",
-      transport: "Traslado incluido por el santuario (ej. Elephant Nature Park)",
-      details: "Experiencia ética de observación (sin montar elefantes) en medio de las montañas verdes, o clase de cocina tailandesa en granja orgánica. Noche tranquila."
+      location: "Chiang Mai / Chiang Rai (Tailandia)",
+      title: "Templo Blanco (Wat Rong Khun · Chiang Rai) o Santuario de Elefantes",
+      transport: "Van privada con A/C a Chiang Rai (~3 h c/sentido) o traslado al santuario",
+      details: "Excursión de día completo al famoso Templo Blanco (Wat Rong Khun) y Templo Azul en Chiang Rai (a ~3 h en van cómoda con A/C), o experiencia ética de elefantes en Elephant Nature Park. Si agregan 1 noche extra en Chiang Mai con el selector +, pueden hacer ambos sin prisa."
     },
     {
       day: 16,
@@ -1474,8 +1474,8 @@ const TRIP_DATA = {
           nights: 4,
           coords: [18.7883, 98.9853],
           hotelCoords: [18.7877, 98.9931],
-          weatherNote: "4 noches dan margen para Doi Suthep, santuario de elefantes y Parque Nacional Doi Inthanon o clase de cocina.",
-          highlights: ["Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Parque Nacional Doi Inthanon / cascadas", "Ciudad Antigua y Night Bazaar"],
+          weatherNote: "4 noches dan margen ideal para Doi Suthep, santuario de elefantes y excursión de día completo al Templo Blanco (Chiang Rai).",
+          highlights: ["Templo Blanco (Wat Rong Khun · Chiang Rai)", "Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar"],
           hotel: {
             name: "POR Thapae Gate",
             zone: "Ciudad Antigua (a pasos de Tha Phae Gate)",
@@ -1594,7 +1594,7 @@ const TRIP_DATA = {
         { day: 12, date: "Mar 27 jul 2027", cityId: "cnx", location: "Bangkok → Chiang Mai (Tailandia)", title: "Vuelo al norte y Ciudad Antigua", transport: "Vuelo doméstico DMK → CNX (09:30–10:45, 1h 15m) + Grab (15 min)", details: "Check-in en POR Thapae Gate (4 noches). Templos de la Ciudad Antigua (Wat Chedi Luang y Wat Phra Singh) y cena de Khao Soi." },
         { day: 13, date: "Mié 28 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Templo Doi Suthep y barrio Nimman", transport: "Auto privado / Grab (~40 min)", details: "Subida en funicular/elevador a Wat Phra That Doi Suthep. Tarde de cafés y artesanías en Nimman o Night Bazaar." },
         { day: 14, date: "Jue 29 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Santuario ético de elefantes", transport: "Traslado incluido (Elephant Nature Park)", details: "Experiencia ética de observación en las montañas verdes del norte." },
-        { day: 15, date: "Vie 30 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Día extra: Doi Inthanon o clase de cocina y spa", transport: "Excursión con A/C o día local tranquilo", details: "Día adicional para conocer el pico más alto de Tailandia (pagodas gemelas y cascadas) o disfrutar clase de cocina y masaje tradicional." },
+        { day: 15, date: "Vie 30 jul 2027", cityId: "cnx", location: "Chiang Mai → Chiang Rai (Excursión)", title: "Templo Blanco (Wat Rong Khun) y Templo Azul en Chiang Rai", transport: "Van privada con A/C (~3 h por trayecto, salida 07:30)", details: "Día completo dedicado al espectacular Templo Blanco (Wat Rong Khun) y Templo Azul (Wat Rong Suea Ten) en Chiang Rai, con parada en aguas termales y regreso a Chiang Mai para cenar." },
         { day: 16, date: "Sáb 31 jul 2027", cityId: "hkt", location: "Chiang Mai → Phuket (Tailandia)", title: "Vuelo directo al sur y Kata Beach", transport: "Vuelo directo CNX → HKT (10:15–12:20, 2h 05m) + traslado a Kata (~1h 10m)", details: "Check-in en Alura Boutique (3 noches). Tarde de descanso en Kata Beach." },
         { day: 17, date: "Dom 1 ago 2027", cityId: "hkt", location: "Phuket (Tailandia)", title: "Bahía de Phang Nga y Mercado Dominical", transport: "Tour en barco en aguas protegidas", details: "Excursión por Bahía de Phang Nga (ideal en julio–agosto) y caminata nocturna por el Mercado Dominical de Phuket Old Town." },
         { day: 18, date: "Lun 2 ago 2027", cityId: "hkt", location: "Phuket (Tailandia)", title: "Phuket Old Town, miradores y playa", transport: "Grab / taxi local por horas", details: "Thalang Road, Wat Chalong, miradores Karon/Promthep y tarde libre de playa." },
@@ -1835,7 +1835,7 @@ const TRIP_DATA = {
           coords: [18.7883, 98.9853],
           hotelCoords: [18.7877, 98.9931],
           weatherNote: "Cierre fresco y relajado en las montañas después de la playa (23–31 °C).",
-          highlights: ["Wat Phra That Doi Suthep (con funicular)", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar", "Compras artesanales finales"],
+          highlights: ["Templo Blanco (Wat Rong Khun · Chiang Rai)", "Wat Phra That Doi Suthep (con funicular)", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar"],
           hotel: {
             name: "POR Thapae Gate",
             zone: "Ciudad Antigua (a pasos de Tha Phae Gate)",
@@ -1870,7 +1870,7 @@ const TRIP_DATA = {
         { day: 18, date: "Lun 2 ago 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Phuket Old Town, miradores y descanso", transport: "Grab / taxi por horas", details: "Thalang Road, Wat Chalong, miradores Karon/Promthep y última tarde de playa." },
         { day: 19, date: "Mar 3 ago 2027", cityId: "cnx", location: "Phuket → Chiang Mai (Cierre post-playa)", title: "Vuelo directo al norte y Ciudad Antigua", transport: "Vuelo directo HKT → CNX (11:00–13:05, 2h 05m) + Grab (15 min)", details: "Check-in en POR Thapae Gate (3 noches). Caminata tranquila por Wat Chedi Luang y Wat Phra Singh + cena de Khao Soi." },
         { day: 20, date: "Mié 4 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre)", title: "Templo Doi Suthep y barrio Nimman", transport: "Auto privado / Grab (~40 min)", details: "Subida cómoda en funicular/elevador a Doi Suthep y tarde de cafés/artesanías en Nimman." },
-        { day: 21, date: "Jue 5 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre)", title: "Santuario ético de elefantes y Night Bazaar", transport: "Traslado incluido (Elephant Nature Park)", details: "Último día completo entre montañas y elefantes; compras artesanales finales en el Night Bazaar." },
+        { day: 21, date: "Jue 5 ago 2027", cityId: "cnx", location: "Chiang Mai / Chiang Rai (Cierre)", title: "Templo Blanco (Wat Rong Khun · Chiang Rai) o Santuario de Elefantes", transport: "Van privada con A/C a Chiang Rai (~3 h) o traslado a Elephant Nature Park", details: "Último día completo para elegir entre la excursión al famoso Templo Blanco (Wat Rong Khun) y Templo Azul en Chiang Rai, o el santuario ético de elefantes; cierre con compras en Night Bazaar." },
         { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Chiang Mai (CNX) → CDMX (MEX)", title: "Regreso internacional desde Chiang Mai", transport: "Vuelo Open-Jaw CNX → TPE (EVA Air) / ICN (Korean Air) / BKK → MEX", details: "Traslado a CNX (solo 15 min del hotel, súper cómodo). Llegada a CDMX el mismo viernes 6 (vía Pacífico) o sábado 7." }
       ]
     },
@@ -2000,7 +2000,7 @@ const TRIP_DATA = {
           coords: [18.7883, 98.9853],
           hotelCoords: [18.7877, 98.9931],
           weatherNote: "Más fresco y montañoso (23–31 °C).",
-          highlights: ["Wat Phra That Doi Suthep", "Ciudad Antigua", "Santuario ético de elefantes", "Night Bazaar"],
+          highlights: ["Templo Blanco (Wat Rong Khun · Chiang Rai)", "Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar"],
           hotel: {
             name: "POR Thapae Gate",
             zone: "Ciudad Antigua (a pasos de Tha Phae Gate)",
@@ -2077,7 +2077,7 @@ const TRIP_DATA = {
         { day: 12, date: "Mar 27 jul 2027", cityId: "bkk", location: "Bangkok (Tailandia)", title: "Ayutthaya (o Mercado del Tren) e ICONSIAM", transport: "Excursión medio día + ferry por el río", details: "Visita matutina a Ayutthaya o Casa de Jim Thompson; tarde con aire acondicionado en ICONSIAM." },
         { day: 13, date: "Mié 28 jul 2027", cityId: "cnx", location: "Bangkok → Chiang Mai (Tailandia)", title: "Vuelo al norte y Ciudad Antigua", transport: "Vuelo doméstico DMK → CNX (09:30–10:45) + Grab (15 min)", details: "Check-in en POR Thapae Gate (3 noches). Templos de la Ciudad Antigua y cena de Khao Soi." },
         { day: 14, date: "Jue 29 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Templo Doi Suthep y barrio Nimman", transport: "Auto privado / Grab (~40 min)", details: "Subida en funicular/elevador a Doi Suthep y tarde en Nimman o Night Bazaar." },
-        { day: 15, date: "Vie 30 jul 2027", cityId: "cnx", location: "Chiang Mai (Tailandia)", title: "Santuario ético de elefantes", transport: "Traslado incluido (Elephant Nature Park)", details: "Experiencia ética de observación en las montañas verdes del norte." },
+        { day: 15, date: "Vie 30 jul 2027", cityId: "cnx", location: "Chiang Mai / Chiang Rai (Tailandia)", title: "Templo Blanco (Wat Rong Khun · Chiang Rai) o Santuario de Elefantes", transport: "Van privada con A/C a Chiang Rai (~3 h) o traslado a Elephant Nature Park", details: "Excursión de día completo al icónico Templo Blanco (Wat Rong Khun) y Templo Azul en Chiang Rai, o experiencia ética de elefantes en las montañas verdes." },
         { day: 16, date: "Sáb 31 jul 2027", cityId: "hkt", location: "Chiang Mai → Phuket (Tailandia)", title: "Vuelo directo al sur y Kata Beach", transport: "Vuelo directo CNX → HKT (10:15–12:20) + traslado a Kata", details: "Check-in en Alura Boutique (3 noches). Tarde de descanso en Kata Beach." },
         { day: 17, date: "Dom 1 ago 2027", cityId: "hkt", location: "Phuket (Tailandia)", title: "Bahía de Phang Nga y Mercado Dominical", transport: "Excursión en barco en aguas protegidas", details: "Navegación por Bahía de Phang Nga y Mercado Dominical de Phuket Old Town." },
         { day: 18, date: "Lun 2 ago 2027", cityId: "hkt", location: "Phuket (Tailandia)", title: "Phuket Old Town, miradores y playa", transport: "Grab / taxi por horas", details: "Thalang Road, Wat Chalong, miradores y última tarde de playa." },
@@ -2161,8 +2161,8 @@ const TRIP_DATA = {
           nights: 4,
           coords: [18.7883, 98.9853],
           hotelCoords: [18.7852, 98.9865],
-          weatherNote: "4 noches en el norte fresco (23–31 °C) con Doi Suthep y santuario de elefantes.",
-          highlights: ["Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Doi Inthanon / cascadas", "Ciudad Antigua"],
+          weatherNote: "4 noches en el norte fresco (23–31 °C) con Templo Blanco (Chiang Rai), Doi Suthep y elefantes.",
+          highlights: ["Templo Blanco (Wat Rong Khun · Chiang Rai)", "Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar"],
           hotel: {
             name: "Nine Hotel Chiangmai",
             zone: "Ciudad Antigua (excelente acceso a templos y mercados)",
@@ -2396,8 +2396,8 @@ const TRIP_DATA = {
           nights: 3,
           coords: [18.7883, 98.9853],
           hotelCoords: [18.7852, 98.9865],
-          weatherNote: "Más fresco (23–31 °C) y excelente para artesanías y ropa en Night Bazaar.",
-          highlights: ["Wat Phra That Doi Suthep", "Ciudad Antigua", "Santuario ético de elefantes", "Night Bazaar"],
+          weatherNote: "Más fresco (23–31 °C) con opción al Templo Blanco (Chiang Rai) y compras en Night Bazaar.",
+          highlights: ["Templo Blanco (Wat Rong Khun · Chiang Rai)", "Wat Phra That Doi Suthep", "Santuario ético de elefantes", "Ciudad Antigua y Night Bazaar"],
           hotel: {
             name: "Nine Hotel Chiangmai",
             zone: "Ciudad Antigua (excelente acceso a templos y mercados)",
@@ -2917,8 +2917,8 @@ const TRIP_DATA = {
           nights: 4,
           coords: [18.7883, 98.9853],
           hotelCoords: [18.7852, 98.9865],
-          weatherNote: "4 noches frescas al final del viaje (tatuaje 100% seguro sin mar después).",
-          highlights: ["Santuario Ético de Elefantes", "Wat Phra That Doi Suthep (funicular)", "Clase de cocina y Night Bazaar", "Cita de tatuaje sin riesgo marino"],
+          weatherNote: "4 noches frescas al final del viaje: Templo Blanco (Chiang Rai), elefantes, Doi Suthep y tatuaje 100% seguro sin mar después.",
+          highlights: ["Templo Blanco (Wat Rong Khun · Chiang Rai)", "Santuario Ético de Elefantes", "Wat Phra That Doi Suthep (funicular)", "Cita de tatuaje sin riesgo marino"],
           hotel: {
             name: "Nine Hotel Chiangmai",
             zone: "Ciudad Antigua (excelente acceso a templos y mercados)",
@@ -2992,8 +2992,8 @@ const TRIP_DATA = {
         { day: 15, date: "Vie 30 jul 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Bahía de Phang Nga (aguas protegidas)", transport: "Excursión en barco cómodo", details: "Navegación por Bahía de Phang Nga (Isla James Bond y cuevas marinas) antes de viajar a Chiang Mai." },
         { day: 16, date: "Sáb 31 jul 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Día de playa en Kata Beach y miradores", transport: "Grab / taxi por horas", details: "Playa Kata, miradores Karon/Promthep y masaje tailandés (disfrutando el mar ANTES del tatuaje)." },
         { day: 17, date: "Dom 1 ago 2027", cityId: "hkt", location: "Phuket (Playa)", title: "Wat Chalong, playa y Mercado Dominical de Old Town", transport: "Local / caminata", details: "Último día de playa y cierre festivo en el famoso Mercado Dominical a pasos del hotel." },
-        { day: 18, date: "Lun 2 ago 2027", cityId: "cnx", location: "Phuket → Chiang Mai (Cierre Post-Playa)", title: "Vuelo directo al norte con 2 maletas de 20 kg", transport: "Thai AirAsia / VietJet HKT → CNX (11:00–13:05, 2h 05m)", details: "Check-in en Nine Hotel Chiangmai (4 noches). Templos de la Ciudad Antigua y cena de Khao Soi." },
-        { day: 19, date: "Mar 3 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre)", title: "Templo Doi Suthep (funicular) y barrio Nimman", transport: "Auto privado con A/C (~40 min)", details: "Subida cómoda en funicular al templo dorado y tarde de cafés/artesanías en Nimman." },
+        { day: 18, date: "Lun 2 ago 2027", cityId: "cnx", location: "Phuket → Chiang Mai (Cierre Post-Playa)", title: "Vuelo directo al norte + Doi Suthep por la tarde", transport: "Thai AirAsia / VietJet HKT → CNX (11:00–13:05, 2h 05m)", details: "Check-in en Nine Hotel Chiangmai (4 noches). Por la tarde subida cómoda en funicular a Doi Suthep o caminata por la Ciudad Antigua + cena de Khao Soi." },
+        { day: 19, date: "Mar 3 ago 2027", cityId: "cnx", location: "Chiang Mai → Chiang Rai (Día completo)", title: "Excursión al Templo Blanco (Wat Rong Khun) y Templo Azul", transport: "Van privada con A/C (~3 h por trayecto, salida 07:30)", details: "Día completo para admirar el espectacular Templo Blanco (Wat Rong Khun) y el Templo Azul (Wat Rong Suea Ten) en Chiang Rai, regresando a Chiang Mai para cenar." },
         { day: 20, date: "Mié 4 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre)", title: "Santuario Ético de Elefantes (Elephant Nature Park)", transport: "Traslado incluido en van con A/C", details: "Observación ética de elefantes en montañas verdes (sin montar) y noche de Jazz." },
         { day: 21, date: "Jue 5 ago 2027", cityId: "cnx", location: "Chiang Mai (Cierre · Tatuaje Seguro)", title: "Cita de tatuaje + últimas compras en Night Bazaar", transport: "Caminata / Grab local", details: "Día perfecto para el tatuaje en Chiang Mai (sin mar ni albercas después!) + empaque de las 2 maletas de 20 kg." },
         { day: 22, date: "Vie 6 ago 2027", cityId: "flight", location: "Chiang Mai (CNX) → BKK → Estambul → CDMX", title: "Regreso internacional en Turkish Airlines (Star Alliance)", transport: "CNX → BKK → IST → MEX (equipaje 23–30 kg incluido hasta CDMX)", details: "Aeropuerto CNX a solo 15 min del hotel; maletas documentadas directo a CDMX." }
